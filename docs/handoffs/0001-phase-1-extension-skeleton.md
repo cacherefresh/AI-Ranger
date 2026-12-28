@@ -162,13 +162,51 @@ Temporary add-ons are removed when Firefox restarts, which is fine for developme
 
 ## Claude report
 
-_Claude Code fills in this section._
+- **Date finished:** 2026-12-28
 
-- Date finished:
-- Commits (sha and message):
-- Files added or changed:
-- How it was checked (Firefox version, about:debugging results, console output):
-- Permissions requested, and why:
-- Deviations from this handoff, and why:
-- Open questions for the owner:
-- Acceptance criteria not met, if any:
+- **Commits (sha and message):**
+  - `5d356a6` Add Fenrir phase 1 extension skeleton
+  - The commit after it, "Fill in Claude report for handoff 0001", holds this report.
+
+- **Files added or changed:**
+  - Added `CacheRefresh-AI-Ranger-Fenrir/manifest.json`
+  - Added `CacheRefresh-AI-Ranger-Fenrir/icons/icon.svg`
+  - Added `CacheRefresh-AI-Ranger-Fenrir/src/background.js`
+  - Added `CacheRefresh-AI-Ranger-Fenrir/src/lib/browser-api.js`
+  - Added `CacheRefresh-AI-Ranger-Fenrir/src/sidebar/sidebar.html`, `sidebar.css`, and `sidebar.js`
+  - Changed `CacheRefresh-AI-Ranger-Fenrir/README.md`: added the status, the file layout, and the "Load and check" section. The planned description is kept.
+  - Changed this handoff file (this report only).
+
+- **How it was checked:**
+  - Loaded as a temporary add-on in Firefox 161.0 on Linux, run headless and driven through geckodriver 0.37.1. This is the same install path as **Load Temporary Add-on** on `about:debugging`. It was not clicked through by hand on `about:debugging`; the owner should do the "Load and check" steps in the Fenrir README once.
+  - Firefox reported no manifest warnings and no errors for the extension.
+  - Firefox listed no permissions and no host permissions for the extension. Its only origin is its own `moz-extension://` pages.
+  - The sidebar opened and a screenshot showed the heading, the status line, the version, the disabled instruction area and Start button, and the disabled Pause, Review, Proceed, and Confirm to submit buttons. A script run in the sidebar page confirmed all six are disabled, and that the page has no inline scripts and no inline event handlers.
+  - The background page was running and had loaded `src/lib/browser-api.js` and `src/background.js` with no errors. The console line itself was not read, because headless Firefox did not pass the background console through. The owner can see it with **Inspect** on `about:debugging`.
+  - The sidebar page loaded nothing from the network. The code contains no `fetch`, no `XMLHttpRequest`, no `eval`, and no `new Function`.
+  - Mozilla's linter (`web-ext lint`, version 10.10.0, run with `npx` and not added to the repo) reported 0 errors, 0 notices, and 1 warning. The warning is about Firefox for Android; see the open questions.
+  - Checked the new and changed files for em-dashes: none.
+
+- **Permissions requested, and why:** none. The manifest has no `permissions`, no `host_permissions`, no `content_scripts`, and no `web_accessible_resources`.
+
+- **Deviations from this handoff, and why:**
+  - `strict_min_version` is `140.0`. Manifest V3 has worked in Firefox since version 109, but 140 is the first desktop version that supports the `data_collection_permissions` key (see the next item). 140 is also an Extended Support Release.
+  - The manifest has a key the handoff did not list: `browser_specific_settings.gecko.data_collection_permissions`, set to `"required": ["none"]`. Mozilla requires new extensions to declare what data they collect, and Fenrir collects none. It is not a permission and grants nothing.
+  - The manifest has an `icons` entry pointing at the placeholder icon.
+  - The browser API wrapper is a plain script that sets one global, `fenrirBrowserApi`. It is not a JavaScript module. This lets the same file be listed in the manifest's background scripts and loaded in the sidebar with a script tag, without setting `background.type`.
+  - The toolbar button that opens the sidebar was left out. It needs `sidebarAction.toggle()`, which is a Firefox-only API, and section 8 says to avoid those in phase 1.
+  - The instruction text area is disabled, as well as the Start button. Section 6 only says the start control is disabled, but the acceptance criteria say "disabled instruction area".
+  - The sidebar also shows the extension version, read through the wrapper. This is the only thing `sidebar.js` does.
+  - No pull request was opened. Section 13 says one "is then opened" without saying who opens it, so that is left to the owner.
+
+- **Open questions for the owner:**
+  1. `docs/PLAN.md` on this branch, and on `development`, names specific laptop hardware in section 7. The workspace rules say not to list the owner's computer hardware in this public repo. This handoff says not to change `docs/PLAN.md`, so it is unchanged.
+  2. The plan merged to `development` is the one from `feature/initial-plan`. A later revision of the plan exists only on the owner's local branch `feature/init` and was never pushed. It replaces the hardware list with a suggested minimum, adds the bot tab with platform adapters and marked `ranger` instruction blocks, and adds a `HUMAN_DEVELOPER_INSTRUCTIONS/` folder. Should that revision be brought into `development`?
+  3. The root `README.md` still says "No extension code exists yet", and its setup step 6 says the folder is a placeholder. Both are out of date after this phase. The root README is outside this handoff's scope, so it is unchanged.
+  4. The linter warning: the manifest does not say whether Fenrir supports Firefox for Android, so the linter checks Android too, where `data_collection_permissions` needs version 142. Fenrir is a desktop sidebar extension. The warning can stay, or a later phase can state the Android position in the manifest.
+  5. The add-on id `fenrir@cacherefresh-ai-ranger` is a placeholder. It needs confirming before any signing or publishing.
+
+- **Acceptance criteria not met, if any:**
+  - "The background console shows the startup message": the background script was confirmed running with no errors, but the console line was not read directly (see above).
+  - "The extension loads through `about:debugging`": checked through the equivalent temporary install, not by hand on that page.
+  - All other criteria are met.
