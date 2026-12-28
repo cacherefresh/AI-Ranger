@@ -210,3 +210,14 @@ Temporary add-ons are removed when Firefox restarts, which is fine for developme
   - "The background console shows the startup message": the background script was confirmed running with no errors, but the console line was not read directly (see above).
   - "The extension loads through `about:debugging`": checked through the equivalent temporary install, not by hand on that page.
   - All other criteria are met.
+
+### Follow-up on this branch, at the owner's request
+
+After reading the report, the owner asked for the open questions to be fixed on this branch. This goes beyond the handoff's scope, which said not to change `docs/PLAN.md`, so it is recorded here.
+
+- Open question 1 (hardware): fixed. `docs/PLAN.md` now gives only a suggested minimum, and `AGENTS.md` has a rule against listing the owner's hardware.
+- Open question 2 (plan revision): fixed. The revised plan, the revised root `README.md`, and the `HUMAN_DEVELOPER_INSTRUCTIONS/` folder from the owner's local `feature/init` branch are brought in and updated to match this branch: the handoff process, `docs/github-setup/branch-rules.json`, and the finished phase 1. `AGENTS.md` gains the matching rules (marked blocks, platform adapters, local-only page content).
+- Open question 3 (root README): fixed. Its status now says the skeleton exists.
+- The plan also records decisions for the phases ahead: no build step, the `navigate` and `press_enter` actions and how the submit guard treats them, website access asked for when the driving tab starts, blocks already in a conversation held until the user runs them, a localhost-only Lemonade address, and Firefox 140 as the minimum.
+- Open questions 4 (Android lint warning) and 5 (add-on id) are still open. The add-on id is now also listed in the plan's open questions.
+- The plan's phases changed with the revision. Phase 2 is now the driving tab, plus unit tests, lint, and the QA workflow. The quadrant layout moved to phase 10. The permission table in section 5 of this handoff still reflects the old phases; `docs/PLAN.md` wins.

@@ -45,11 +45,21 @@ Notes:
 
 These come in later phases.
 
-- A Firefox WebExtension using Manifest V3, written with Chrome portability in mind.
-- A controller sidebar or tab that reads the user's instructions.
+- Working pause, review, proceed, and confirm-to-submit controls in the panel. The bot never presses submit.
+- A bot tab adapter that reads marked `ranger` instruction blocks from the assistant's replies. Grok first, then Meta AI. The core stays platform agnostic.
 - Calls to a local model served by AMD Lemonade Server (OpenAI-compatible endpoint) to decide the next action.
-- Content scripts that read the driven page (DOM and accessibility tree) and click, type, scroll, and read.
-- The driven tab runs in its own Firefox Multi-Account Container so its cookies and logins stay separate.
-- A panel with manual pause, review, proceed, and confirm-to-submit controls. The bot never presses submit.
+- A content script that reads the driving tab and navigates, clicks, types, scrolls, and reads.
+- The driving tab runs in its own Firefox container so its cookies and logins stay separate.
+- Result summaries drafted into the bot's chat box, for the user to send.
 
-See [../docs/PLAN.md](../docs/PLAN.md) for the full plan. Building starts only when the owner hands off the extension work.
+Planned additions to the folder:
+
+```
+src/
+  background/          Controller, action loop, submit guard, Lemonade client
+  content/             Driving tab content script (page reading and actions)
+  adapters/            One bot tab adapter per assistant platform
+tests/                 Unit tests
+```
+
+See [../docs/PLAN.md](../docs/PLAN.md) for the full plan. Each phase is built when the owner hands it off.
