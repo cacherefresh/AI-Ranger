@@ -19,6 +19,11 @@ async function ensureContainer(api, spec) {
   return (await findContainer(api, spec)) ?? api.contextualIdentities.create(spec);
 }
 
+// The tabs in one of the extension's containers.
+export async function findTabs(api, spec) {
+  return tabsIn(api, await findContainer(api, spec));
+}
+
 async function tabsIn(api, container) {
   return container ? api.tabs.query({ cookieStoreId: container.cookieStoreId }) : [];
 }
@@ -34,7 +39,7 @@ export async function glowIfSummoned(api, tab) {
   try {
     await api.scripting.insertCSS({
       target: { tabId: tab.id },
-      files: ['src/summons/glow.css'],
+      files: ['/src/summons/glow.css'],
       origin: 'USER',
     });
     return true;

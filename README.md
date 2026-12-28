@@ -4,7 +4,7 @@ AI-Ranger is a self-driving browser setup. Your chat assistant's bot says what t
 
 The first deliverable is **Fenrir**, a Firefox WebExtension (Manifest V3) in the [`CacheRefresh-AI-Ranger-Fenrir/`](CacheRefresh-AI-Ranger-Fenrir/) folder. A Chrome extension is planned later and will live in its own subfolder.
 
-> **Status: early build.** Fenrir loads in Firefox, and its Activate button opens the bot tab and the summons window in their two containers. It does not drive any page or call any model yet. Everything below describes the planned product. See [docs/PLAN.md](docs/PLAN.md) for the full plan and where each phase stands.
+> **Status: early build.** Fenrir loads in Firefox, and its Activate button opens the bot tab and the summons window in their two containers. You can type an instruction in the panel and the local model drives the summons tab, with every submit waiting for your click. Reading instructions from the bot tab is not built yet. Everything below describes the planned product. See [docs/PLAN.md](docs/PLAN.md) for the full plan and where each phase stands.
 
 ## How it works
 

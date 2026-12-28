@@ -70,7 +70,7 @@ If it does, use it. Write new code only for what none of these provide, and do n
 
 ## Build stage
 
-Phases 1 and 2 are built. Build later extension work only when the owner hands it off, for example through a handoff in [docs/handoffs/](docs/handoffs/). Build only the phase the handoff describes. See [docs/PLAN.md](docs/PLAN.md) for the phases and where each one stands.
+Phases 1 to 5 are built. Build later extension work only when the owner hands it off, for example through a handoff in [docs/handoffs/](docs/handoffs/). Build only the phase the handoff describes. See [docs/PLAN.md](docs/PLAN.md) for the phases and where each one stands.
 
 ## Agent handoffs (Grok and Claude)
 

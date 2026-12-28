@@ -1,6 +1,6 @@
 # AI-Ranger Plan
 
-Status: building has started. Phases 1 and 2 are done: the extension skeleton, and Activate with the two containers and the summons window. Each later phase is built when the owner hands it off, for example through a handoff in [docs/handoffs/](handoffs/). Section 8 shows where each phase stands.
+Status: building has started. Phases 1 to 5 are done. The user can activate the extension, type an instruction in the panel, and have the local model drive the summons tab, with every submit waiting for the user's click. The bot tab is not read yet (phase 6). Each later phase is built when the owner hands it off, for example through a handoff in [docs/handoffs/](handoffs/). Section 8 shows where each phase stands.
 
 ## 1. Goal
 
@@ -68,7 +68,8 @@ The repo is white-labeled and uses placeholder role names, so it works for anyon
 - **No build step:** plain JavaScript, HTML, and CSS. The extension folder loads directly, with no bundler, compiler, or installed packages. Unit tests use the test runner built into Node.js.
 - **Panel:** a sidebar that shows the current instruction, progress, and the approval controls. It also has a box where the user can type an instruction directly, which is how the driving loop is tested before the bot tab is connected.
 - **Bot tab adapter:** reads instructions from the bot tab. One adapter per assistant platform.
-- **Local model:** the controller asks the local model, served by Lemonade, what to do next.
+- **Controller:** the action loop runs inside the panel, not in the background script. The manual controls are therefore on screen whenever a task runs, and closing the panel stops the task.
+- **Local model:** the controller asks the local model, served by Lemonade, what to do next. It tries tool calling first and falls back to asking for a JSON reply if the model refuses tools.
 - **Driving tab content script:** reads the page (DOM plus ARIA roles and labels) and performs click, type, scroll, and read actions.
 - **Containers:** two containers (`contextualIdentities` / `cookieStoreId`), one for the bot tab and one for the driven tabs. See "Two containers" below.
 - **Summons window:** driven tabs open in their own browser window, apart from the bot tab's window.
@@ -97,7 +98,7 @@ The extension stays idle until the user wants it. The user clicks the extension'
 4. Opens the bot tab in a window of its own, in the bot container, on the assistant platform chosen in the settings (Grok for the MVP). The first time, the user signs in there.
 5. Opens the panel.
 
-If the extension is already active, clicking the button brings the bot tab and the summons window back to the front and does not open them twice. From phase 4, when there is something to stop, the panel has a **Deactivate** control that stops any running task and stops listening to the bot tab. Closing the bot tab or the summons window also deactivates that side.
+If the extension is already active, clicking the button brings the bot tab and the summons window back to the front and does not open them twice. The panel's **Stop** button stops a running task. From phase 6, when the bot tab is read, the panel also has a **Deactivate** control that stops listening to the bot tab. Closing the bot tab or the summons window also deactivates that side.
 
 ### Two containers
 
@@ -215,10 +216,10 @@ Operating system: Windows or Linux. The extension itself does not depend on the 
 | 0 | Plan and repo setup | Done. README, plan, agent conventions, human developer instructions, Fenrir placeholder. |
 | 1 | Extension skeleton | Done. Manifest, sidebar panel shell with disabled controls, background script, browser API wrapper. No permissions. See [handoff 0001](handoffs/0001-phase-1-extension-skeleton.md). |
 | 2 | Activate, containers, and summons window | Done. The Activate toolbar button. Create the bot container and the summons container. Open the bot tab in the bot container, and one driving tab in the summons window with the glowing border and badge. Also unit tests, lint, and the QA workflow for GitHub Actions. |
-| 3 | Page reading | Page snapshot with stable element ids. |
-| 4 | Lemonade connection and action loop | Settings, the Deactivate control, local model calls, tool-calling schema, step limits. Instructions typed in the panel. |
-| 5 | Approval panel and submit guard | Pause, review, proceed, confirm-to-submit. |
-| 6 | Bot tab with the Grok adapter | Read marked blocks from the bot tab into the queue. **The MVP is complete at the end of this phase.** |
+| 3 | Page reading | Done. Page snapshot with stable element ids. |
+| 4 | Lemonade connection and action loop | Done. Settings, local model calls, tool-calling schema, step limits. Instructions typed in the panel. |
+| 5 | Approval panel and submit guard | Done. Pause, review, proceed, confirm-to-submit, plus stop and skip. Not yet tried with a real model: see open questions 2 and 4. |
+| 6 | Bot tab with the Grok adapter | Read marked blocks from the bot tab into the queue. The Deactivate control. **The MVP is complete at the end of this phase.** |
 | 7 | Report back | Draft result summaries into the bot chat box. The user sends them. |
 | 8 | Second adapter | Meta AI. Proves the core is platform agnostic. |
 | 9 | Several driving tabs | Several tabs in the summons container driven at once. A block can name which driving tab it is for. |
@@ -250,6 +251,8 @@ Each phase is built when the owner hands it off. The MVP is phases 1 to 6.
 | What happens to blocks already in the conversation when the bot tab loads? | They join the queue on hold until the user clicks to run them. |
 | Where can the Lemonade address point? | Only at the same computer (`localhost`). |
 | Which Firefox versions? | Firefox 140 or later. |
+| Where does the action loop run? | In the panel. Closing the panel stops the task. |
+| What can the user do with a step that is waiting? | Approve it (Proceed, or Confirm to submit for a submit-like step) or skip it. A skipped step is not run, and the model is told. |
 
 ## 10. Open questions
 

@@ -12,7 +12,7 @@ test('the version has the form #.#.#', () => {
 // Adding a permission is a deliberate decision. Change this list in the same
 // commit, and say why in the plan or the handoff.
 test('the manifest asks only for the agreed permissions', () => {
-  assert.deepEqual(manifest.permissions, ['contextualIdentities', 'cookies', 'scripting']);
+  assert.deepEqual(manifest.permissions, ['contextualIdentities', 'cookies', 'scripting', 'storage']);
   assert.deepEqual(manifest.optional_host_permissions, ['<all_urls>']);
   assert.equal(manifest.host_permissions, undefined);
   assert.equal(manifest.content_scripts, undefined);
