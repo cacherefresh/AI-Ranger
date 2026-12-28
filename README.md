@@ -8,7 +8,7 @@ The first deliverable is **Fenrir**, a Firefox WebExtension (Manifest V3) in the
 
 ## How it works
 
-1. You keep a **bot tab** open on your chat assistant and sign in yourself.
+1. You click **Activate** in Firefox. The extension opens a **bot tab** on your chat assistant, in its own AI-Ranger Bot container, and a separate summons window for the websites it drives. You sign into your assistant yourself, the first time.
 2. Your bot marks an instruction in its reply.
 3. The extension reads the marked instruction and asks the local model on Lemonade Server for the next step.
 4. The extension performs that step on the **driving tab**. Driven tabs live in the **AI-Ranger Summons** container, in their own window, apart from your bot tab.
@@ -21,7 +21,9 @@ The first version (the MVP) uses one Grok bot tab and one driving tab.
 - **Works with your assistant.** AI-Ranger is platform agnostic. Grok is supported first, Meta AI next, and other assistants can be added with a small adapter.
 - **Talk from your phone, act on your laptop.** You talk to your assistant, and Lemonade Server and the Fenrir extension drive the browser on the laptop.
 - **Only marked instructions are acted on.** The bot wraps an instruction in a `ranger` block. Ordinary conversation is ignored, and text on the driven website is never treated as an instruction.
-- **Two separate containers.** Your bot tab is in one Firefox container and the driven websites are in another, the AI-Ranger Summons container. A driven website cannot see your assistant login or your main browsing.
+- **Idle until you activate it.** The extension does nothing until you click Activate. Then it brings up its bot tab and its summons window.
+- **Two separate containers.** The bot tab is in the AI-Ranger Bot container and the driven websites are in the AI-Ranger Summons container. A driven website cannot see your assistant login or your main browsing.
+- **Only its own bot tab counts.** If you have your assistant open in other tabs, the extension ignores them.
 - **You can see what is being driven.** Driven tabs open in their own summons window, and each driven page has a glowing border and an "AI-RANGER SUMMONS" badge.
 - **You approve every consequential step.** The extension panel gives you manual pause, review, proceed, and confirm-to-submit controls. The bot never presses submit.
 - **Results go back as a draft.** The extension can write a result summary into your bot's chat box. You press send.
@@ -56,9 +58,9 @@ These are planned steps for the finished product. They will be updated as the ex
 2. **Install AMD Lemonade Server** and start it so its local OpenAI-compatible endpoint is available.
 3. **Pull a Google Gemma 3 model** in Lemonade. If Gemma 3 is not suitable, use a Meta Llama or Microsoft Phi model. Do not use Chinese models such as Qwen or DeepSeek, even if Lemonade lists them as defaults.
 4. **Install the Fenrir extension.** It needs Firefox 140 or later. Until it is listed on Firefox Add-ons, load it as a temporary add-on. See [HUMAN_DEVELOPER_INSTRUCTIONS/A_install_and_test_firefox_extension.md](HUMAN_DEVELOPER_INSTRUCTIONS/A_install_and_test_firefox_extension.md).
-5. **Open your bot tab** and sign in yourself. The extension never handles your passwords.
+5. **Click Activate** on the Fenrir toolbar button. In the bot tab it opens, sign into your assistant yourself. This is needed once, because the bot tab is in its own container. The extension never handles your passwords.
 6. **Teach your bot the instruction format** by pasting the setup prompt into the conversation once. (The prompt ships with the extension build.)
-7. **Open the Fenrir panel** and start the driving tab.
+7. **Give your bot a task.** The driven website appears in the summons window.
 
 Recommended: run AI-Ranger under a dedicated local user account.
 

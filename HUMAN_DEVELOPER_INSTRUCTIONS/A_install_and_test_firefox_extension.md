@@ -73,9 +73,11 @@ Run the items that exist in the build you are testing. For the phase 1 skeleton,
 
 ### Driving tab
 
-- [ ] Starting a session opens one driving tab in the AI-Ranger Summons container, in its own window.
+- [ ] Before you click **Activate**, the extension opens nothing and drives nothing.
+- [ ] Clicking **Activate** opens the bot tab in the AI-Ranger Bot container, and one driving tab in the AI-Ranger Summons container, in its own window.
+- [ ] Clicking **Activate** again brings both back to the front and does not open them twice.
+- [ ] **Deactivate** stops a running task.
 - [ ] The driven page shows the glowing border and the "AI-RANGER SUMMONS" badge, and the page can still be clicked and typed in by hand.
-- [ ] The bot tab is in a different container from the driving tab.
 - [ ] A site you are signed into in normal tabs shows as signed out in the driving tab.
 - [ ] An instruction typed in the panel is carried out on the driving tab, one visible step at a time.
 - [ ] **Pause** stops the next step. **Proceed** continues.
@@ -92,7 +94,9 @@ Run the items that exist in the build you are testing. For the phase 1 skeleton,
 
 ### Bot tab
 
+- [ ] After you sign in once in the bot tab, the login is still there the next time you activate.
 - [ ] With the bot tab open and signed in, a `ranger` block in the bot's reply appears in the panel's queue.
+- [ ] A `ranger` block in a bot reply in another tab on the same assistant, outside the bot container, does nothing.
 - [ ] Ordinary bot replies with no `ranger` block do nothing.
 - [ ] A `ranger` block in your own message does nothing.
 - [ ] A `ranger` block in a bot reply shown in a tab inside the summons container does nothing.

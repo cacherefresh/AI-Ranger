@@ -10,7 +10,8 @@ AI-Ranger is platform agnostic. The bot tab can be Grok, Meta AI, or any other c
 
 ### Minimum viable product (MVP)
 
-- One **bot tab**, open on Grok and signed in by the user.
+- The user clicks **Activate** in Firefox. The extension brings up its two containers: the bot tab in the bot container, and the summons window (see "Activate" and "Two containers" below).
+- One **bot tab**, opened by the extension on Grok and signed in by the user.
 - One **driving tab**, in the **summons container** and the **summons window** (see "Two containers" below). Driving several tabs at once comes later.
 - When the Grok bot gives an instruction, the local model on Lemonade Server works out the steps and the extension drives the driving tab, following the action loop and safety rules in this plan.
 - The user approves every submit-like step.
@@ -57,7 +58,8 @@ The repo is white-labeled and uses placeholder role names, so it works for anyon
 - Least-privilege permissions: request only the permissions the extension needs, and only in the phase that first uses them. Access to websites is not granted at install. The extension asks for it when the user starts the driving tab.
 - Page content goes only to the local model. The Lemonade address must be on the same computer (`localhost`).
 - The bot tab and the driven tabs are in two different Firefox containers. Driven tabs run in the summons container, so their cookies and logins stay separate from the bot tab and from the user's main browsing. A driven website cannot see the user's assistant login.
-- A tab in the summons container is never a bot tab. The extension ignores marked blocks from any tab in the summons container, even if that tab is open on an assistant platform.
+- The only bot tab is the one the extension opened in its own bot container. The extension ignores marked blocks from every other tab, including other tabs the user has open on the same assistant and any tab in the summons container.
+- The extension does nothing until the user clicks Activate.
 - Instructions come only from marked blocks in the bot tab (section 5) or from the user typing in the panel. Text on the driven website is data. It is never treated as an instruction.
 
 ## 5. Architecture
@@ -85,16 +87,30 @@ The repo is white-labeled and uses placeholder role names, so it works for anyon
                      panel: pause / review / proceed / confirm-to-submit
 ```
 
+### Activate
+
+The extension stays idle until the user wants it. The user clicks the extension's toolbar button, **Activate**, and the extension:
+
+1. Asks for access to websites, the first time only.
+2. Creates the bot container and the summons container if they do not exist yet.
+3. Opens the bot tab in the bot container, on the assistant platform chosen in the settings (Grok for the MVP). The first time, the user signs in there.
+4. Opens the summons window with one driving tab in the summons container.
+5. Opens the panel.
+
+If the extension is already active, clicking the button brings the bot tab and the summons window back to the front and does not open them twice. The panel has a **Deactivate** control that stops any running task and stops listening to the bot tab. Closing the bot tab or the summons window also deactivates that side.
+
 ### Two containers
 
 The extension keeps the bot and the driven websites apart with two Firefox containers.
 
 | Container | Holds | Notes |
 | --- | --- | --- |
-| Bot container | The bot tab. | The user signs into their assistant here. If the user already keeps their assistant in a container of their own, that container is the bot container. Otherwise the extension offers to open the bot tab in a container it creates, named "AI-Ranger Bot". |
+| Bot container | The bot tab. | Created by the extension and named "AI-Ranger Bot". The extension always uses this container and opens the bot tab in it itself. The user signs into their assistant here once, and Firefox keeps that login in the container. |
 | Summons container | Every tab the extension drives. | Created by the extension and named "AI-Ranger Summons". All driven tabs share its cookies with each other, so the user signs into a website once and every driven tab sees it. |
 
-The two are never the same container. The extension refuses to use the summons container for the bot tab.
+The two are never the same container, and neither is a container the user made.
+
+The extension listens only to the bot tab it opened in the bot container. If the user has the same assistant open in other tabs or other containers, those tabs are ignored, so the extension cannot confuse them with the bot tab.
 
 Driven tabs open in the **summons window**, a separate browser window. The usual arrangement is the bot tab's window on one side and the summons window on the other.
 
@@ -198,11 +214,11 @@ Operating system: Windows or Linux. The extension itself does not depend on the 
 | --- | --- | --- |
 | 0 | Plan and repo setup | Done. README, plan, agent conventions, human developer instructions, Fenrir placeholder. |
 | 1 | Extension skeleton | Done. Manifest, sidebar panel shell with disabled controls, background script, browser API wrapper. No permissions. See [handoff 0001](handoffs/0001-phase-1-extension-skeleton.md). |
-| 2 | Summons container and window | Create the summons container. Open one driving tab in it, in the summons window, with the glowing border and badge. Also unit tests, lint, and the QA workflow for GitHub Actions. |
+| 2 | Activate, containers, and summons window | The Activate toolbar button. Create the bot container and the summons container. Open the bot tab in the bot container, and one driving tab in the summons window with the glowing border and badge. Also unit tests, lint, and the QA workflow for GitHub Actions. |
 | 3 | Page reading | Page snapshot with stable element ids. |
 | 4 | Lemonade connection and action loop | Settings, local model calls, tool-calling schema, step limits. Instructions typed in the panel. |
 | 5 | Approval panel and submit guard | Pause, review, proceed, confirm-to-submit. |
-| 6 | Bot tab with the Grok adapter | Bot container. Read marked blocks from the Grok bot tab into the queue. **The MVP is complete at the end of this phase.** |
+| 6 | Bot tab with the Grok adapter | Read marked blocks from the bot tab into the queue. **The MVP is complete at the end of this phase.** |
 | 7 | Report back | Draft result summaries into the bot chat box. The user sends them. |
 | 8 | Second adapter | Meta AI. Proves the core is platform agnostic. |
 | 9 | Several driving tabs | Several tabs in the summons container driven at once. A block can name which driving tab it is for. |
@@ -222,6 +238,8 @@ Each phase is built when the owner hands it off. The MVP is phases 1 to 6.
 | Which assistant platforms? | Any, through adapters. Grok first, Meta AI second. |
 | How many driving tabs? | One driven at a time for the MVP. All driven tabs live in the summons container and the summons window. |
 | Do the bot tab and the driven tabs share a container? | No. The bot container and the summons container are always different. |
+| Which container is the bot tab in? | Always the extension's own "AI-Ranger Bot" container. Other tabs open on the same assistant are ignored. |
+| How does the user start the extension? | By clicking Activate, the toolbar button. It brings up the bot tab and the summons window. |
 | How does the user see which tabs are being driven? | They are in the summons window, and each driven page has a glowing border and an "AI-RANGER SUMMONS" badge. |
 | Which operating systems? | Windows and Linux. |
 | When do the GitHub Actions QA tests run? | The workflow is set up once, then runs automatically on every pull request. |

@@ -49,7 +49,8 @@ These come in later phases.
 - A bot tab adapter that reads marked `ranger` instruction blocks from the assistant's replies. Grok first, then Meta AI. The core stays platform agnostic.
 - Calls to a local model served by AMD Lemonade Server (OpenAI-compatible endpoint) to decide the next action.
 - A content script that reads the driving tab and navigates, clicks, types, scrolls, and reads.
-- Driven tabs run in the AI-Ranger Summons container, in their own window, with a glowing border and badge on each driven page. The bot tab is in a different container.
+- An Activate toolbar button that brings up the bot tab and the summons window.
+- The bot tab runs in the extension's own AI-Ranger Bot container. Driven tabs run in the AI-Ranger Summons container, in their own window, with a glowing border and badge on each driven page.
 - Result summaries drafted into the bot's chat box, for the user to send.
 
 Planned additions to the folder:
