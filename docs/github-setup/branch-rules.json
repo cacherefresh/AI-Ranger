@@ -1,0 +1,93 @@
+{
+  "repo": "cacherefresh/AI-Ranger",
+  "license": "Apache-2.0 (current LICENSE file; owner decision pending on PolyForm-Noncommercial-1.0.0)",
+  "default_branch": "sanctuary",
+  "main_branch": null,
+  "hierarchy": [
+    {
+      "tier": 1,
+      "name": "sanctuary",
+      "role": "production",
+      "long_lived": true,
+      "created_from": null,
+      "pr_target": null
+    },
+    {
+      "tier": 2,
+      "pattern": "development|development/*",
+      "role": "development",
+      "created_from": "sanctuary",
+      "pr_target": "sanctuary"
+    },
+    {
+      "tier": 3,
+      "pattern": "feature/*",
+      "role": "feature",
+      "created_from": "development branch",
+      "pr_target": "its development branch"
+    },
+    {
+      "tier": 3,
+      "pattern": "bugfix/*",
+      "role": "bugfix",
+      "created_from": "development branch",
+      "pr_target": "its development branch"
+    }
+  ],
+  "never_branch_directly_off": {
+    "feature/*": "sanctuary",
+    "bugfix/*": "sanctuary"
+  },
+  "protected_branches": {
+    "sanctuary": {
+      "direct_push": false,
+      "force_push": false,
+      "deletion": false,
+      "changes_via": "pull_request_only"
+    },
+    "development|development/*": {
+      "direct_push": false,
+      "force_push": false,
+      "deletion": false,
+      "changes_via": "pull_request_only"
+    }
+  },
+  "protected_tags": {
+    "v*": {
+      "format": "v#.#.#",
+      "deletion": false,
+      "force_update": false,
+      "move": false,
+      "creation": "repo_admin_only",
+      "created_on": "sanctuary, after a development PR merges"
+    }
+  },
+  "owner": "Rob Coffman",
+  "bots": {
+    "allowed": [
+      "create_branch",
+      "open_pull_request"
+    ],
+    "forbidden_without_owner_go_ahead": [
+      "merge",
+      "push_to_sanctuary",
+      "push_to_development",
+      "create_tag",
+      "delete_tag",
+      "move_tag",
+      "upload",
+      "publish",
+      "sign_up",
+      "send_messages",
+      "spend_money"
+    ],
+    "merges": "owner reviews and merges manually"
+  },
+  "never_commit": [
+    "secrets",
+    "passwords",
+    "tokens",
+    "keys",
+    "network topology"
+  ]
+}
