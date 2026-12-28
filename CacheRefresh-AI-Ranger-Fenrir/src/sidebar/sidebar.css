@@ -64,6 +64,22 @@ section {
   background: var(--panel);
 }
 
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 0 0 8px;
+}
+
+dt {
+  color: var(--muted);
+}
+
+dd {
+  margin: 0;
+  font-weight: 600;
+}
+
 label {
   display: block;
   margin-bottom: 4px;

@@ -49,7 +49,7 @@ In the description, say what changed and paste your test results from step 2.
 
 ## 5. Wait for the checks
 
-Once the QA workflow exists (plan phase 2), it runs on every pull request. Wait for it to finish and read any failure. Do not merge with failing checks.
+The QA workflow runs on every pull request. Wait for it to finish and read any failure. Do not merge with failing checks.
 
 ## 6. Merge
 

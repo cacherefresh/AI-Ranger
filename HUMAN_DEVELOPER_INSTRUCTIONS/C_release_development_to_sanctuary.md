@@ -10,11 +10,10 @@ Use this when `development` holds everything for the next release. There are thr
 
 The QA workflow is set up once. After that it runs by itself on every pull request.
 
-The workflow file, `.github/workflows/qa.yml`, arrives in plan phase 2. It will run:
+The workflow file is `.github/workflows/qa.yml`. It runs:
 
+- The unit tests. They include a check that `manifest.json` is valid, that its version is well formed, and that it asks only for the agreed permissions. The submit guard tests join them in phase 5.
 - `web-ext lint` on the extension.
-- A check that `manifest.json` is valid and its version is well formed.
-- The unit tests, including the submit guard tests.
 - `web-ext build`, to prove the extension packages cleanly.
 
 Do these steps once, after the workflow file has been merged to `development`:

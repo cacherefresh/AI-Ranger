@@ -17,7 +17,8 @@ The extension is built in phases. Lemonade and a model are needed only once the 
    curl http://localhost:PORT/api/v1/models
    ```
 
-5. Optional: install Node.js and Mozilla's `web-ext` tool. It reloads the extension automatically when files change.
+5. Install Node.js 22 or later. The unit tests need it and nothing else: run `node --test` in `CacheRefresh-AI-Ranger-Fenrir/`.
+6. Optional: install Mozilla's `web-ext` tool. It reloads the extension automatically when files change.
 
    ```
    npm install --global web-ext
@@ -62,7 +63,7 @@ web-ext run
 
 ## Manual test checklist
 
-Run the items that exist in the build you are testing. For the phase 1 skeleton, that is the first two items under "Setup and settings", plus a check that every control in the panel is disabled. Use test sites you do not mind filling in. Never test purchases with real payment details.
+Run the items that exist in the build you are testing. For phase 2, that is the first two items under "Setup and settings", the first five under "Driving tab" (all but **Deactivate**), and a check that every control in the panel is disabled. Use test sites you do not mind filling in. Never test purchases with real payment details.
 
 ### Setup and settings
 
@@ -74,10 +75,11 @@ Run the items that exist in the build you are testing. For the phase 1 skeleton,
 ### Driving tab
 
 - [ ] Before you click **Activate**, the extension opens nothing and drives nothing.
-- [ ] Clicking **Activate** opens the bot tab in the AI-Ranger Bot container, and one driving tab in the AI-Ranger Summons container, in its own window.
+- [ ] Clicking **Activate** (the Fenrir toolbar button) opens two windows: the bot tab in the AI-Ranger Bot container, and one driving tab in the AI-Ranger Summons container.
 - [ ] Clicking **Activate** again brings both back to the front and does not open them twice.
+- [ ] A website opened in the summons window shows the glowing border and the "AI-RANGER SUMMONS" badge, and the page can still be clicked and typed in by hand.
+- [ ] The same website in a normal tab has no glow.
 - [ ] **Deactivate** stops a running task.
-- [ ] The driven page shows the glowing border and the "AI-RANGER SUMMONS" badge, and the page can still be clicked and typed in by hand.
 - [ ] A site you are signed into in normal tabs shows as signed out in the driving tab.
 - [ ] An instruction typed in the panel is carried out on the driving tab, one visible step at a time.
 - [ ] **Pause** stops the next step. **Proceed** continues.

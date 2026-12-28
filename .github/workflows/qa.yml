@@ -1,0 +1,33 @@
+# QA checks for the Fenrir extension. Runs on every pull request.
+name: QA
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  qa:
+    name: QA
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: CacheRefresh-AI-Ranger-Fenrir
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Covers the manifest (valid, version form, agreed permissions) and the
+      # unit tests. The tests use only what ships with Node.
+      - name: Unit tests
+        run: node --test
+
+      - name: Lint the extension
+        run: npx --yes web-ext@10.10.0 lint --ignore-files tests
+
+      - name: Build the package
+        run: npx --yes web-ext@10.10.0 build --ignore-files tests

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "AI-Ranger Fenrir",
-  "version": "0.1.0",
-  "description": "Controller panel for AI-Ranger. Phase 1 skeleton: it does not drive any page or call any model yet.",
+  "version": "0.2.0",
+  "description": "Controller for AI-Ranger. Activate opens a bot tab and a summons window in separate containers. It does not drive any page or call any model yet.",
   "icons": {
     "48": "icons/icon.svg",
     "96": "icons/icon.svg"
@@ -16,8 +16,16 @@
       }
     }
   },
+  "permissions": ["contextualIdentities", "cookies", "scripting"],
+  "optional_host_permissions": ["<all_urls>"],
   "background": {
-    "scripts": ["src/lib/browser-api.js", "src/background.js"]
+    "scripts": ["src/background/main.js"],
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Activate AI-Ranger Fenrir",
+    "default_icon": "icons/icon.svg",
+    "default_area": "navbar"
   },
   "sidebar_action": {
     "default_title": "AI-Ranger Fenrir",

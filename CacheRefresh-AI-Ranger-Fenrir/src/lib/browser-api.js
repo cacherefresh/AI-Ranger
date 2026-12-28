@@ -1,23 +1,14 @@
 // Browser API wrapper.
 //
 // Firefox exposes the extension API as `browser`; Chrome exposes it as
-// `chrome`. Everything else in the extension reads the API from
-// `fenrirBrowserApi.api`, so a later Chrome port only has to change this file.
-//
-// This is a plain script, not a module, so the same file can be listed in the
-// manifest's background scripts and loaded by the sidebar with a script tag.
+// `chrome`. Everything else in the extension imports `api` from here, so a
+// later Chrome port starts with this file.
 
-'use strict';
+export const api = globalThis.browser ?? globalThis.chrome;
 
-(function (root) {
-  const api = typeof root.browser !== 'undefined' ? root.browser : root.chrome;
-
-  root.fenrirBrowserApi = Object.freeze({
-    api,
-
-    // Name, version, and so on, read from manifest.json.
-    getManifest() {
-      return api.runtime.getManifest();
-    },
-  });
-})(globalThis);
+// Open the controller panel. It must be called straight from a user action,
+// such as a click on the toolbar button. Firefox has a sidebar; a Chrome port
+// would open its side panel here.
+export function openPanel() {
+  return api.sidebarAction.open();
+}

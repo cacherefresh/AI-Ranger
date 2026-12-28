@@ -19,7 +19,8 @@ The rules are recorded in [docs/github-setup/branch-rules.json](docs/github-setu
 - README and documentation live at the repo root and in `docs/`.
 - `docs/handoffs/` holds handoffs between agents. See "Agent handoffs" below.
 - `HUMAN_DEVELOPER_INSTRUCTIONS/` holds the steps the owner performs by hand. Keep these files current when a change affects installing, testing, merging, releasing, or listing the extension.
-- `CacheRefresh-AI-Ranger-Fenrir/` is the Firefox extension (Fenrir). It is plain JavaScript, HTML, and CSS with no build step.
+- `CacheRefresh-AI-Ranger-Fenrir/` is the Firefox extension (Fenrir). It is plain JavaScript, HTML, and CSS with no build step. Its unit tests are in `tests/` and run with `node --test` from that folder.
+- `.github/workflows/qa.yml` runs the unit tests, the linter, and a package build on every pull request.
 - A future Chrome extension will live in its own subfolder.
 
 ## Write less code
@@ -69,7 +70,7 @@ If it does, use it. Write new code only for what none of these provide, and do n
 
 ## Build stage
 
-Phase 1 (the extension skeleton) is built. Build later extension work only when the owner hands it off, for example through a handoff in [docs/handoffs/](docs/handoffs/). Build only the phase the handoff describes. See [docs/PLAN.md](docs/PLAN.md) for the phases and where each one stands.
+Phases 1 and 2 are built. Build later extension work only when the owner hands it off, for example through a handoff in [docs/handoffs/](docs/handoffs/). Build only the phase the handoff describes. See [docs/PLAN.md](docs/PLAN.md) for the phases and where each one stands.
 
 ## Agent handoffs (Grok and Claude)
 

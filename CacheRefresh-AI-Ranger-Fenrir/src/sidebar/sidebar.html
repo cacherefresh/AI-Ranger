@@ -10,12 +10,26 @@
     <header>
       <h1>AI-Ranger Fenrir</h1>
       <p id="status" class="status">
-        Phase 1 skeleton: not connected to a model, not driving any page.
+        Not connected to a model, not driving any page.
       </p>
       <p id="version" class="version"></p>
     </header>
 
     <main>
+      <section aria-labelledby="tabs-heading">
+        <h2 id="tabs-heading">Tabs</h2>
+        <dl>
+          <dt>Bot tab</dt>
+          <dd id="bot-status">Checking</dd>
+          <dt>Summons window</dt>
+          <dd id="summons-status">Checking</dd>
+        </dl>
+        <p class="hint">
+          Click the AI-Ranger Fenrir toolbar button to activate. It opens the
+          bot tab and the summons window, each in its own container.
+        </p>
+      </section>
+
       <section aria-labelledby="instructions-heading">
         <h2 id="instructions-heading">Instructions</h2>
         <label for="instructions">What should the webrunner bot do?</label>
@@ -50,7 +64,6 @@
       </section>
     </main>
 
-    <script src="../lib/browser-api.js"></script>
-    <script src="sidebar.js"></script>
+    <script type="module" src="sidebar.js"></script>
   </body>
 </html>

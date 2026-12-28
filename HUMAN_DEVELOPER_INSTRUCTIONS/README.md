@@ -11,4 +11,4 @@ These are the steps a person performs by hand. Agents do not do them.
 
 The usual order for a change is A, then B. For a release it is C, then D.
 
-The extension is still being built, so some steps refer to things a later phase will add, such as the QA workflow and most of the manual test checklist. Use the parts that exist in the build you have.
+The extension is still being built, so some steps refer to things a later phase will add, such as most of the manual test checklist. Use the parts that exist in the build you have.

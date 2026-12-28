@@ -1,6 +1,6 @@
 # AI-Ranger Plan
 
-Status: building has started. Phase 1 (the extension skeleton) is done. Each later phase is built when the owner hands it off, for example through a handoff in [docs/handoffs/](handoffs/). Section 8 shows where each phase stands.
+Status: building has started. Phases 1 and 2 are done: the extension skeleton, and Activate with the two containers and the summons window. Each later phase is built when the owner hands it off, for example through a handoff in [docs/handoffs/](handoffs/). Section 8 shows where each phase stands.
 
 ## 1. Goal
 
@@ -93,11 +93,11 @@ The extension stays idle until the user wants it. The user clicks the extension'
 
 1. Asks for access to websites, the first time only.
 2. Creates the bot container and the summons container if they do not exist yet.
-3. Opens the bot tab in the bot container, on the assistant platform chosen in the settings (Grok for the MVP). The first time, the user signs in there.
-4. Opens the summons window with one driving tab in the summons container.
+3. Opens the summons window with one driving tab in the summons container.
+4. Opens the bot tab in a window of its own, in the bot container, on the assistant platform chosen in the settings (Grok for the MVP). The first time, the user signs in there.
 5. Opens the panel.
 
-If the extension is already active, clicking the button brings the bot tab and the summons window back to the front and does not open them twice. The panel has a **Deactivate** control that stops any running task and stops listening to the bot tab. Closing the bot tab or the summons window also deactivates that side.
+If the extension is already active, clicking the button brings the bot tab and the summons window back to the front and does not open them twice. From phase 4, when there is something to stop, the panel has a **Deactivate** control that stops any running task and stops listening to the bot tab. Closing the bot tab or the summons window also deactivates that side.
 
 ### Two containers
 
@@ -114,7 +114,7 @@ The extension listens only to the bot tab it opened in the bot container. If the
 
 Driven tabs open in the **summons window**, a separate browser window. The usual arrangement is the bot tab's window on one side and the summons window on the other.
 
-Each driven page shows that it is being driven: a glowing animated border around the page and an "AI-RANGER SUMMONS" badge. The extension draws these over the page. They do not block clicks and do not change the page's own content. Firefox also marks every tab in the summons container with the container's color and name. Firefox does not let an extension make that marker glow, which is why the glow is drawn inside the page.
+Each driven page shows that it is being driven: a glowing animated border around the page and an "AI-RANGER SUMMONS" badge. The extension draws these with a stylesheet added to each tab in the summons container. No script runs in the page for it, no elements are added to the page, and it does not block clicks. If the user declines access to websites, everything still opens, but websites in the summons window have no glow. Firefox also marks every tab in the summons container with the container's color and name. Firefox does not let an extension make that marker glow, which is why the glow is drawn inside the page.
 
 A later option is to pulse the color of the summons window's own frame. It needs the `theme` permission and replaces the user's Firefox theme in that window, so it is left out unless the in-page border is not enough.
 
@@ -214,9 +214,9 @@ Operating system: Windows or Linux. The extension itself does not depend on the 
 | --- | --- | --- |
 | 0 | Plan and repo setup | Done. README, plan, agent conventions, human developer instructions, Fenrir placeholder. |
 | 1 | Extension skeleton | Done. Manifest, sidebar panel shell with disabled controls, background script, browser API wrapper. No permissions. See [handoff 0001](handoffs/0001-phase-1-extension-skeleton.md). |
-| 2 | Activate, containers, and summons window | The Activate toolbar button. Create the bot container and the summons container. Open the bot tab in the bot container, and one driving tab in the summons window with the glowing border and badge. Also unit tests, lint, and the QA workflow for GitHub Actions. |
+| 2 | Activate, containers, and summons window | Done. The Activate toolbar button. Create the bot container and the summons container. Open the bot tab in the bot container, and one driving tab in the summons window with the glowing border and badge. Also unit tests, lint, and the QA workflow for GitHub Actions. |
 | 3 | Page reading | Page snapshot with stable element ids. |
-| 4 | Lemonade connection and action loop | Settings, local model calls, tool-calling schema, step limits. Instructions typed in the panel. |
+| 4 | Lemonade connection and action loop | Settings, the Deactivate control, local model calls, tool-calling schema, step limits. Instructions typed in the panel. |
 | 5 | Approval panel and submit guard | Pause, review, proceed, confirm-to-submit. |
 | 6 | Bot tab with the Grok adapter | Read marked blocks from the bot tab into the queue. **The MVP is complete at the end of this phase.** |
 | 7 | Report back | Draft result summaries into the bot chat box. The user sends them. |
