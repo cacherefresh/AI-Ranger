@@ -47,4 +47,17 @@ The rules are recorded in [branch-rules.json](branch-rules.json).
 
 ## Plan stage
 
-The project is in the plan stage. Do not start building the extension until the owner hands off the work. See [docs/PLAN.md](docs/PLAN.md).
+The plan is merged. Build extension work only when the owner hands it off, for example through a handoff in [docs/handoffs/](docs/handoffs/). Build only the phase the handoff describes. See [docs/PLAN.md](docs/PLAN.md).
+
+## Agent handoffs (Grok and Claude)
+
+The owner may have the Grok lead engineer plan a piece of work and have Claude Code build it. Handoffs make that split clear to both.
+
+- A handoff is a written brief from the Grok lead engineer to Claude Code: "here is what I was going to do; Claude, do it." It lives in [docs/handoffs/](docs/handoffs/) and is named `NNNN-short-name.md`. See [docs/handoffs/README.md](docs/handoffs/README.md).
+- The Grok lead engineer writes the handoff on a `feature/` or `bugfix/` branch created off a development branch.
+- Claude Code builds the work on that same branch, following the handoff, this file, and [branch-rules.json](branch-rules.json).
+- Claude Code then records what it did, how it checked the work, and any deviations in the "Claude report" section at the bottom of the handoff, and pushes to the same branch.
+- A pull request from the feature branch into its development branch is then opened for the owner to review and merge manually.
+- A handoff covers only the work it describes. Later phases need their own handoff or the owner's go-ahead.
+- If a handoff and this file disagree, this file wins, and the disagreement is recorded in the Claude report.
+- Claude Code reads [CLAUDE.md](CLAUDE.md), which points here and to the active handoff.
