@@ -73,7 +73,9 @@ Run the items that exist in the build you are testing. For the phase 1 skeleton,
 
 ### Driving tab
 
-- [ ] Starting a session opens one driving tab in its own container.
+- [ ] Starting a session opens one driving tab in the AI-Ranger Summons container, in its own window.
+- [ ] The driven page shows the glowing border and the "AI-RANGER SUMMONS" badge, and the page can still be clicked and typed in by hand.
+- [ ] The bot tab is in a different container from the driving tab.
 - [ ] A site you are signed into in normal tabs shows as signed out in the driving tab.
 - [ ] An instruction typed in the panel is carried out on the driving tab, one visible step at a time.
 - [ ] **Pause** stops the next step. **Proceed** continues.
@@ -93,6 +95,7 @@ Run the items that exist in the build you are testing. For the phase 1 skeleton,
 - [ ] With the bot tab open and signed in, a `ranger` block in the bot's reply appears in the panel's queue.
 - [ ] Ordinary bot replies with no `ranger` block do nothing.
 - [ ] A `ranger` block in your own message does nothing.
+- [ ] A `ranger` block in a bot reply shown in a tab inside the summons container does nothing.
 - [ ] Each block runs once. Reloading the bot tab does not run it again.
 - [ ] A block that was already in the conversation when the bot tab loaded joins the queue on hold, and runs only after you click to run it.
 - [ ] A reply sent to the bot from your phone shows up in the laptop's bot tab and is picked up. Note whether a reload was needed.

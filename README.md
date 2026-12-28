@@ -11,7 +11,7 @@ The first deliverable is **Fenrir**, a Firefox WebExtension (Manifest V3) in the
 1. You keep a **bot tab** open on your chat assistant and sign in yourself.
 2. Your bot marks an instruction in its reply.
 3. The extension reads the marked instruction and asks the local model on Lemonade Server for the next step.
-4. The extension performs that step on the **driving tab**, which runs in its own Firefox container.
+4. The extension performs that step on the **driving tab**. Driven tabs live in the **AI-Ranger Summons** container, in their own window, apart from your bot tab.
 5. Anything that submits, buys, sends, or signs in waits for your click.
 
 The first version (the MVP) uses one Grok bot tab and one driving tab.
@@ -21,7 +21,8 @@ The first version (the MVP) uses one Grok bot tab and one driving tab.
 - **Works with your assistant.** AI-Ranger is platform agnostic. Grok is supported first, Meta AI next, and other assistants can be added with a small adapter.
 - **Talk from your phone, act on your laptop.** You talk to your assistant, and Lemonade Server and the Fenrir extension drive the browser on the laptop.
 - **Only marked instructions are acted on.** The bot wraps an instruction in a `ranger` block. Ordinary conversation is ignored, and text on the driven website is never treated as an instruction.
-- **Separate container for the driving tab.** The driven website runs in its own Firefox container, so its cookies and logins stay separate from your main browsing.
+- **Two separate containers.** Your bot tab is in one Firefox container and the driven websites are in another, the AI-Ranger Summons container. A driven website cannot see your assistant login or your main browsing.
+- **You can see what is being driven.** Driven tabs open in their own summons window, and each driven page has a glowing border and an "AI-RANGER SUMMONS" badge.
 - **You approve every consequential step.** The extension panel gives you manual pause, review, proceed, and confirm-to-submit controls. The bot never presses submit.
 - **Results go back as a draft.** The extension can write a result summary into your bot's chat box. You press send.
 - **Clear bot roles.** Lead engineer of division bots never drive a webpage. Webrunner bots only drive websites.
@@ -31,7 +32,7 @@ The first version (the MVP) uses one Grok bot tab and one driving tab.
 
 Planned after the MVP:
 
-- **Several driving tabs.**
+- **Several tabs driven at once.**
 - **2x2 quadrant layout.** Bot tab top left, driving tab top right, Lemonade bottom left, and a monitoring panel bottom right.
 - **Monitoring panel.** Shows which pages are being run and which bot controls which page, with a particle-beam effect from the list of bots to the page each one controls.
 
