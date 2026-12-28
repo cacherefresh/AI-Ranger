@@ -22,6 +22,16 @@ The rules are recorded in [docs/github-setup/branch-rules.json](docs/github-setu
 - `CacheRefresh-AI-Ranger-Fenrir/` is the Firefox extension (Fenrir). It is plain JavaScript, HTML, and CSS with no build step.
 - A future Chrome extension will live in its own subfolder.
 
+## Write less code
+
+Before writing new code, check whether the feature already exists in:
+
+1. The JavaScript standard library.
+2. The platform: the browser and the WebExtension APIs.
+3. Dependencies already installed in the project.
+
+If it does, use it. Write new code only for what none of these provide, and do not add a new dependency for something a few lines of platform code can do. The result is less code to write, review, and maintain.
+
 ## Product safety rules
 
 - The bot never presses submit. Any submit, purchase, send, or sign-in step requires the user's explicit click in the extension panel. This includes the send button in the bot tab's chat.
