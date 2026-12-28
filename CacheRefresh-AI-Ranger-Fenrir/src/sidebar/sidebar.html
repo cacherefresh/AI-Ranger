@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI-Ranger Fenrir</title>
+    <link rel="stylesheet" href="sidebar.css">
+  </head>
+  <body>
+    <header>
+      <h1>AI-Ranger Fenrir</h1>
+      <p id="status" class="status">
+        Phase 1 skeleton: not connected to a model, not driving any page.
+      </p>
+      <p id="version" class="version"></p>
+    </header>
+
+    <main>
+      <section aria-labelledby="instructions-heading">
+        <h2 id="instructions-heading">Instructions</h2>
+        <label for="instructions">What should the webrunner bot do?</label>
+        <textarea
+          id="instructions"
+          rows="5"
+          placeholder="Not available yet. Nothing typed here is sent anywhere."
+          disabled
+        ></textarea>
+        <button id="start" type="button" disabled>Start</button>
+      </section>
+
+      <section aria-labelledby="controls-heading">
+        <h2 id="controls-heading">Manual controls</h2>
+        <div class="controls">
+          <button id="pause" type="button" disabled>Pause</button>
+          <button id="review" type="button" disabled>Review</button>
+          <button id="proceed" type="button" disabled>Proceed</button>
+          <button id="confirm-submit" type="button" class="confirm" disabled>
+            Confirm to submit
+          </button>
+        </div>
+        <p class="hint">These controls are placeholders until a later phase.</p>
+      </section>
+
+      <section class="safety" aria-labelledby="safety-heading">
+        <h2 id="safety-heading">You stay in control</h2>
+        <p>
+          The bot never presses submit. Any submit, purchase, send, or sign-in
+          step needs your explicit click. You do every sign-in yourself.
+        </p>
+      </section>
+    </main>
+
+    <script src="../lib/browser-api.js"></script>
+    <script src="sidebar.js"></script>
+  </body>
+</html>
