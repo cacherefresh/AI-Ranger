@@ -4,7 +4,7 @@ Conventions for agents working in this repository. Read this before creating or 
 
 ## Branching
 
-The rules are recorded in [branch-rules.json](branch-rules.json).
+The rules are recorded in [docs/github-setup/branch-rules.json](docs/github-setup/branch-rules.json).
 
 - There is no `main` branch. `sanctuary` is the only long-lived production branch and the default branch.
 - Development branches (`development` or `development/<name>`) are created off `sanctuary`.
@@ -55,7 +55,7 @@ The owner may have the Grok lead engineer plan a piece of work and have Claude C
 
 - A handoff is a written brief from the Grok lead engineer to Claude Code: "here is what I was going to do; Claude, do it." It lives in [docs/handoffs/](docs/handoffs/) and is named `NNNN-short-name.md`. See [docs/handoffs/README.md](docs/handoffs/README.md).
 - The Grok lead engineer writes the handoff on a `feature/` or `bugfix/` branch created off a development branch.
-- Claude Code builds the work on that same branch, following the handoff, this file, and [branch-rules.json](branch-rules.json).
+- Claude Code builds the work on that same branch, following the handoff, this file, and [docs/github-setup/branch-rules.json](docs/github-setup/branch-rules.json).
 - Claude Code then records what it did, how it checked the work, and any deviations in the "Claude report" section at the bottom of the handoff, and pushes to the same branch.
 - A pull request from the feature branch into its development branch is then opened for the owner to review and merge manually.
 - A handoff covers only the work it describes. Later phases need their own handoff or the owner's go-ahead.

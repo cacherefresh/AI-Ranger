@@ -51,10 +51,11 @@ Recommended: run AI-Ranger under a dedicated local Windows user account on the l
 AI-Ranger/
   README.md                          This file
   AGENTS.md                          Conventions for agents working in this repo
-  branch-rules.json                  Branch and tag rules
   LICENSE                            License
   docs/
     PLAN.md                          Full plan
+    github-setup/
+      branch-rules.json              Branch and tag rules
     images/                          Screenshots (placeholders for now)
   CacheRefresh-AI-Ranger-Fenrir/     Firefox extension (Fenrir)
   (future)                           Chrome extension, in its own subfolder
@@ -62,7 +63,7 @@ AI-Ranger/
 
 ## Branching
 
-See [branch-rules.json](branch-rules.json) and [AGENTS.md](AGENTS.md). `sanctuary` is the default and production branch. Development branches are created off `sanctuary`, and `feature/*` and `bugfix/*` branches are created off a development branch.
+See [docs/github-setup/branch-rules.json](docs/github-setup/branch-rules.json) and [AGENTS.md](AGENTS.md). `sanctuary` is the default and production branch. Development branches are created off `sanctuary`, and `feature/*` and `bugfix/*` branches are created off a development branch.
 
 ## License
 

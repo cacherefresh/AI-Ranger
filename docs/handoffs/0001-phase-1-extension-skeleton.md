@@ -32,7 +32,7 @@ Create the starting code for **Fenrir**, the AI-Ranger Firefox extension, inside
 - No driving of pages: no content scripts, no clicking, typing, scrolling, or reading of web pages.
 - No containers, no window placement, no host permissions.
 - No Chrome extension folder.
-- Do not change `LICENSE`. Do not change `docs/PLAN.md` or `branch-rules.json`.
+- Do not change `LICENSE`. Do not change `docs/PLAN.md` or `docs/github-setup/branch-rules.json`.
 
 ## 3. Suggested file layout
 

@@ -17,7 +17,7 @@ The laptop screen uses a 2x2 quadrant layout:
 
 ## 2. Repository layout
 
-- `README.md`, `AGENTS.md`, `branch-rules.json`, and `docs/` live at the repo root.
+- `README.md`, `AGENTS.md`, and `docs/` live at the repo root. The branch rules live in `docs/github-setup/branch-rules.json`.
 - `CacheRefresh-AI-Ranger-Fenrir/` holds the Firefox extension (Fenrir).
 - A Chrome extension is planned later and will get its own subfolder.
 
