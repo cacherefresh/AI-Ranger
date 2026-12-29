@@ -10,7 +10,7 @@ The extension is built in phases. Driving a page needs Lemonade and a model.
 
 1. Install Firefox (current release).
 2. Install AMD Lemonade Server and start it.
-3. In Lemonade, pull a Google Gemma 3 model. Use Meta Llama or Microsoft Phi if Gemma 3 is not suitable. Do not use Qwen or DeepSeek.
+3. In Lemonade, pull a Google Gemma model: Gemma 4 26B A4B if the computer has 64 GB of memory or more, otherwise Gemma 3 4B. Use Meta Llama or Microsoft Phi if Gemma is not suitable. Do not use Qwen or DeepSeek.
 4. Check that Lemonade answers. Open its local address in a browser, or list its models from a terminal. Replace `PORT` with the port Lemonade shows when it starts:
 
    ```

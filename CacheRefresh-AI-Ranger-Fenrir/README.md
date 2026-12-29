@@ -60,7 +60,7 @@ There is no build step and no package manager. The folder loads directly.
 5. Click the **AI-Ranger Fenrir** button in the toolbar. Firefox asks for access to websites the first time. Allow it.
 6. Check that two new windows open: one on the assistant, in the "AI-Ranger Bot" container, and one titled "AI-Ranger Summons", in the "AI-Ranger Summons" container. The panel shows both as open.
 7. In the summons window, go to any website. The page has a glowing orange border and an "AI-RANGER SUMMONS" badge, and you can still click and type in it.
-8. Start Lemonade Server and download a Gemma 3 model in it. In the panel, under "Local model", click **Check Lemonade**. It finds Lemonade on its usual ports and lists the Gemma, Llama, and Phi models. Other models are not listed.
+8. Start Lemonade Server and download a Gemma model in it. In the panel, under "Lemonade and the local model", click **Check Lemonade**. It finds Lemonade on its usual ports and lists the Gemma, Llama, and Phi models. Other models are not listed.
 9. Type an instruction that names a website, such as "Go to example.com and read me the heading", and click **Start**. The steps appear in the panel as they run.
 10. Try the controls: **Pause** then **Proceed**; **Review** to approve every step; **Stop**. A step that submits a form waits for **Confirm to submit**, and **Skip this step** refuses it.
 

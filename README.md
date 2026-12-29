@@ -29,7 +29,7 @@ The first version uses one bot tab and up to four driving tabs.
 - **Results go back as a draft.** The extension can write a result summary into your bot's chat box. You press send.
 - **Clear bot roles.** Lead engineer of division bots never drive a webpage. Webrunner bots only drive websites.
 - **Local and private.** The model runs locally through Lemonade's OpenAI-compatible endpoint. No remote code is loaded, and the extension does not handle your credentials.
-- **American models only.** Google Gemma 3 by default, with Meta Llama or Microsoft Phi as fallbacks.
+- **American models only.** Google Gemma by default, with Meta Llama or Microsoft Phi as fallbacks.
 - **Works for anyone.** When you are signed into your assistant, it uses your own bots.
 
 Also built:
@@ -54,12 +54,15 @@ The planned Chrome extension would get its own name in the same way. The names o
 
 ## Hardware
 
-| | Minimum | Recommended for speed |
+| | Minimum | Recommended |
 | --- | --- | --- |
 | Processor | A recent AMD Ryzen with built-in graphics | The same |
-| Memory (RAM) | 32 GB | 32 GB or more. More memory fits larger models, but does not make them faster. |
-| Graphics | Built-in graphics | A graphics card with 8 GB of its own memory (VRAM), AMD Radeon or NVIDIA. The default model fits in it completely. |
+| Memory (RAM) | 32 GB | 64 GB or more |
+| Model | Gemma 3 4B (about 3.5 GB). It works, but it makes mistakes. | Gemma 4 26B A4B (about 18 GB). In tests it carried out every task correctly, at about 4 seconds a step on built-in graphics. |
+| Graphics | Built-in graphics | Built-in graphics. A graphics card with 8 GB of its own memory (VRAM) speeds up the small model, but the recommended model does not fit in it. |
 | NPU | Not needed | Optional. Handy mostly for using less power, such as on battery, rather than for speed. |
+
+The panel has a setting for how much of the computer's memory a model may take, and suggests the largest downloaded model within it.
 
 The setup steps do not use the NPU. Lemonade needs its separate NPU engine, and a model made for it, before it can run a model there.
 
@@ -73,7 +76,7 @@ In short:
 
 1. **Install Firefox** (current release).
 2. **Install AMD Lemonade Server** and start it so its local OpenAI-compatible endpoint is available.
-3. **Pull a Google Gemma 3 model** in Lemonade. If Gemma 3 is not suitable, use a Meta Llama or Microsoft Phi model. Do not use Chinese models such as Qwen or DeepSeek, even if Lemonade lists them as defaults.
+3. **Pull a Google Gemma model** in Lemonade. If Gemma is not suitable, use a Meta Llama or Microsoft Phi model. Do not use Chinese models such as Qwen or DeepSeek, even if Lemonade lists them as defaults.
 4. **Install the Fenrir extension.** It needs Firefox 140 or later. Until it is listed on Firefox Add-ons, load it as a temporary add-on. See [HUMAN_DEVELOPER_INSTRUCTIONS/A_install_and_test_firefox_extension.md](HUMAN_DEVELOPER_INSTRUCTIONS/A_install_and_test_firefox_extension.md).
 5. **Click Activate** on the Fenrir toolbar button. In the bot tab it opens, sign into your assistant yourself. This is needed once, because the bot tab is in its own container. The extension never handles your passwords.
 6. **Teach your bot the instruction format** by pasting the [setup prompt](docs/BOT_SETUP_PROMPT.md) into the conversation once.

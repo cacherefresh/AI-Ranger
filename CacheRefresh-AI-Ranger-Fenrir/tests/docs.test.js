@@ -34,7 +34,7 @@ const panel = read('CacheRefresh-AI-Ranger-Fenrir/src/sidebar/sidebar.html');
 // The help page is a short version of the setup files and the guide.
 test('the help page gives the same Lemonade commands as the setup files', () => {
   const commands = (text) => [...new Set(text.match(/lemonade-server (?:status|pull \S+?|list --downloaded)(?=[<`\s])/g))].sort();
-  assert.equal(commands(setup).length, 3);
+  assert.equal(commands(setup).length, 4);
   assert.deepEqual(commands(help), commands(setup));
 });
 

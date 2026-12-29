@@ -87,7 +87,7 @@ If it does, use it. Write new code only for what none of these provide, and do n
 ## Models
 
 - American models only.
-- Default: Google Gemma 3. Fallbacks: Meta Llama or Microsoft Phi.
+- Default: Google Gemma (Gemma 4 26B A4B where memory allows, Gemma 3 4B on smaller computers). Fallbacks: Meta Llama or Microsoft Phi.
 - Never use Chinese models such as Qwen or DeepSeek, even if Lemonade lists them as defaults.
 
 ## White-labeling

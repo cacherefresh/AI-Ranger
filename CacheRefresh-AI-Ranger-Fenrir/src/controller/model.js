@@ -76,6 +76,10 @@ export async function askModel({ endpoint, model, instruction, snap, history, si
       temperature: 0,
       messages: buildMessages({ instruction, snap, history }),
       response_format: replyFormat(snap, history),
+      // One step is a short reply. Models that can think first, such as
+      // Gemma 4, take three times as long that way and choose no better.
+      max_tokens: 400,
+      chat_template_kwargs: { enable_thinking: false },
     }),
   });
   if (!response.ok) throw new Error(`Lemonade answered with an error (${response.status}).`);

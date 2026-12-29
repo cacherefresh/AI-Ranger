@@ -63,6 +63,7 @@ test('asking the model sends the page and the reply format, and returns the acti
   assert.equal(request.url, 'http://localhost:13305/api/v1/chat/completions');
   assert.match(request.body.messages[0].content, /Reply with one JSON object/);
   assert.deepEqual(request.body.response_format, replyFormat(snap));
+  assert.deepEqual(request.body.chat_template_kwargs, { enable_thinking: false });
 });
 
 test('the reply format offers only elements the action can use', () => {

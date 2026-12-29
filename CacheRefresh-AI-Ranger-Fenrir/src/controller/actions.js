@@ -11,7 +11,7 @@ const ACTIONS = [
   tool('scroll', 'Scroll the page.', { direction: { type: 'string', enum: ['up', 'down', 'top', 'bottom'] }, amount: { type: 'number', description: 'Pages to scroll. Default 1.' } }, ['direction']),
   tool('read', 'Read more of the page text, when the text under PAGE is cut off.'),
   tool('wait', 'Wait a moment for the page to change.'),
-  tool('done', 'Finish the task. The summary tells the user what was done, or answers their question.', { summary: { type: 'string' } }),
+  tool('done', 'Finish the task. The summary states the result itself: what was done, or the full answer to the question.', { summary: { type: 'string' } }),
   tool('ask_user', 'Ask the user a question when the task does not give the information needed.', { question: { type: 'string' } }),
 ];
 

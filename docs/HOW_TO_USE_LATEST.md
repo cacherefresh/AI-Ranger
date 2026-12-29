@@ -30,7 +30,7 @@ When it is running you will see three things:
 - Every step that submits, buys, sends, or signs in waits for your click.
 - **Arrange windows** puts everything in the four corners of the screen.
 
-**The small model makes mistakes.** It can skip a field, try to submit too early, or give a wrong answer. Check the page before you click **Confirm to submit**, and check answers that matter.
+**Models make mistakes.** Gemma 4 26B A4B carried out every test task correctly. The small Gemma 3 4B can skip a field, try to submit too early, or give a wrong answer. With either, check the page before you click **Confirm to submit**, and check answers that matter.
 
 Not checked yet on the real sites:
 
@@ -74,6 +74,16 @@ Click **Arrange windows** at the top of the panel.
 - The panel moves out of the sidebar into its own window. Arrange the windows before you start a task, because moving the panel ends the tasks it is running.
 - Only one panel is in control at a time. If the sidebar says AI-Ranger is being controlled from another panel or window, use that one, or close it.
 - On some Linux desktops, programs are not allowed to place their own windows. The windows then open at the right size, and you move them yourself.
+
+## Model and memory
+
+Under **Lemonade and the local model** in the panel:
+
+- **Model** lists the Gemma, Llama, and Phi models you have downloaded, with their sizes.
+- **Memory a model may take** is a tenth, a quarter, or half of the computer's memory. The panel then suggests the largest downloaded model that fits. A larger model usually chooses better steps. Choose a smaller share if the computer feels slow while a model is loaded.
+- **How much page text the model can hold** also costs memory. Medium is enough for most pages.
+
+The panel tells Lemonade to load the model with these settings when a task starts.
 
 ## Writing instructions
 
@@ -132,7 +142,7 @@ The summons window keeps its own logins, separate from the bot window and from y
 | --- | --- |
 | The Fenrir button or panel is gone | Firefox was restarted. Load the extension again (see "Starting up"). |
 | "Could not reach Lemonade" | Run `lemonade-server status` in a terminal. Start Lemonade if it is not running, then click **Check Lemonade** again. |
-| "Lemonade has no Gemma, Llama, or Phi model" | Download a model with `lemonade-server pull Gemma-3-4b-it-GGUF`, then click **Check Lemonade** again. |
+| "Lemonade has no Gemma, Llama, or Phi model" | Download a model as in the setup file `1_set_up_laptop_with_lemonade.md`, then click **Check Lemonade** again. |
 | "Choose a Gemma, Llama, or Phi model in the settings first" | Click **Check Lemonade** and pick a model in the **Model** list. |
 | The panel says it is being controlled from another panel or window | The panel is also open in its own window. Use that one, or close it. |
 | The bot's instruction does not reach the queue | Check that **Bot tab** says "Open, listening". Send the setup prompt again. If it still does not arrive, type the instruction in the panel. |
@@ -142,7 +152,7 @@ The summons window keeps its own logins, separate from the bot window and from y
 | The task says a page "cannot be read or driven" | Firefox protects some pages, such as its own settings and the Add-ons store. Use a normal website. |
 | The task stops with "the same step repeated" | The model got stuck. Rewrite the instruction with more detail, or try a larger model. |
 | The task stops at the step limit | Tasks stop after 25 steps. Split the work into smaller instructions. |
-| Steps are very slow | The model is too large for the laptop. Try a smaller one. |
+| Steps are very slow | The model is too large for the laptop. Choose a smaller one, or a smaller memory share, under **Lemonade and the local model**. |
 | The model clicks the wrong things | Turn on **Review** to approve each step, give more detail in the instruction, or try a larger model. |
 | It will not fill in a field | Password and code fields are never filled in. For anything else, type it yourself in the summons window. The task picks up from the page as it is. |
 
@@ -162,7 +172,7 @@ To see error details: on `about:debugging#/runtime/this-firefox`, click **Inspec
 
 1. On `about:debugging#/runtime/this-firefox`, click **Remove** next to AI-Ranger Fenrir, or just close Firefox.
 2. To remove the two containers and their logins: Firefox **Settings**, **General**, **Tabs**, **Container Tabs**, **Settings**, and remove "AI-Ranger Bot" and "AI-Ranger Summons".
-3. Uninstall Lemonade Server the way you uninstall any program. To delete a downloaded model first: `lemonade-server delete Gemma-3-4b-it-GGUF`.
+3. Uninstall Lemonade Server the way you uninstall any program. To delete a downloaded model first: `lemonade-server delete` and the model's name.
 
 ## More detail
 

@@ -71,7 +71,7 @@ The repo is white-labeled and uses placeholder role names, so it works for anyon
 - **Panel:** a sidebar that shows the current instruction, progress, and the approval controls. It also has a box where the user can type an instruction directly, which is how the driving loop is tested before the bot tab is connected.
 - **Bot tab adapter:** reads instructions from the bot tab. One adapter per assistant platform.
 - **Controller:** the action loop runs inside the panel, not in the background script. The manual controls are therefore on screen whenever a task runs, and closing the panel stops the task.
-- **Local model:** the controller asks the local model, served by Lemonade, what to do next. It asks for a JSON reply in a fixed format, which Lemonade enforces. It does not use tool calling, because Gemma 3 accepts tools through Lemonade but answers in plain text.
+- **Local model:** the controller asks the local model, served by Lemonade, what to do next. It asks for a JSON reply in a fixed format, which Lemonade enforces. It does not use tool calling, because Gemma 3 accepts tools through Lemonade but answers in plain text. It also turns off the thinking step of models that have one.
 - **Driving tab content script:** reads the page (DOM plus ARIA roles and labels) and performs click, type, scroll, and read actions.
 - **Containers:** two containers (`contextualIdentities` / `cookieStoreId`), one for the bot tab and one for the driven tabs. See "Two containers" below.
 - **Summons window:** driven tabs open in their own browser window, apart from the bot tab's window.
@@ -200,18 +200,21 @@ The guard also checks `navigate`. Only `http` and `https` addresses are allowed.
 ## 6. Models
 
 - American models only.
-- Default: Google Gemma 3.
+- Default: Google Gemma. Gemma 4 26B A4B where the computer has the memory for it, and Gemma 3 4B on smaller computers.
 - Fallbacks: Meta Llama or Microsoft Phi.
 - Never use Chinese models such as Qwen or DeepSeek, even if Lemonade lists them as defaults.
 
 ## 7. Hardware and operating system
 
-| | Minimum | Recommended for speed |
+| | Minimum | Recommended |
 | --- | --- | --- |
 | Processor | A recent AMD Ryzen with built-in graphics | The same |
-| Memory (RAM) | 32 GB | 32 GB or more. More memory fits larger models, but does not make them faster. |
-| Graphics | Built-in graphics | A graphics card with 8 GB of its own memory (VRAM), AMD Radeon or NVIDIA. The default model fits in it completely. |
+| Memory (RAM) | 32 GB | 64 GB or more |
+| Model | Gemma 3 4B (about 3.5 GB). It works, but it makes mistakes. | Gemma 4 26B A4B (about 18 GB). In tests it carried out every task correctly, at about 4 seconds a step on built-in graphics. |
+| Graphics | Built-in graphics | Built-in graphics. A graphics card with 8 GB of its own memory (VRAM) speeds up the small model, but the recommended model does not fit in it. |
 | NPU | Not needed | Optional. Handy mostly for using less power, such as on battery, rather than for speed. |
+
+The panel has a setting for how much of the computer's memory a model may take, and suggests the largest downloaded model within it.
 
 The setup steps do not use the NPU. Lemonade needs its separate NPU engine, and a model made for it, before it can run a model there.
 
@@ -264,11 +267,12 @@ Each phase is built when the owner hands it off. The MVP is phases 1 to 6.
 | What add-on ID does Fenrir use? | `ai-ranger-summon-fenrir@cacherefresh.com`. It is permanent once the extension is listed. |
 | How are later drivers named? | `ai-ranger-summon-` and the driver's own name. Fenrir is only the Firefox extension. |
 | Is AI-Ranger only for forms? | No. It drives any website interaction: opening pages, clicking, reading, and filling in. Forms are one use. |
+| Which model? | Gemma 4 26B A4B where memory allows, with its thinking step turned off: thinking made each step three times slower and no better. |
 
 ## 10. Open questions
 
 1. When the user talks to the bot from their phone, does the bot tab on the laptop show the new replies without a reload? If it does not, the options are to reload the bot tab on a timer or to talk to the bot in the laptop tab. This needs a test with Grok before phase 6.
-2. Which Gemma model works well on the minimum hardware? Gemma 3 4B is not reliable enough. In tests it filled in and sent a form correctly in some runs, but in others it skipped a field, tried to submit too early, or did not notice that it already had the answer. A larger Gemma model needs testing.
+2. Which model suits a computer with 32 GB of memory? Gemma 3 4B makes mistakes: it can skip a field, try to submit too early, or miss that it already has the answer. Gemma 4 26B A4B carried out every test task correctly but takes about 18 GB. Gemma 4 E4B and 12B were slower and no better than it.
 3. What Lemonade port should the extension use by default? Lemonade's default port differs between versions (13305 in newer ones, 8000 in older ones). The plan is to try both and keep the address as a setting. This needs a check against the installed Lemonade in phase 4.
 4. Which license will the listing use? The repository currently carries the Apache-2.0 license file.
 5. Does reading replies work on the real Grok page? The chat box selector was checked against the live site. Reading replies needs a signed-in conversation, so the owner tests it. Meta AI needs the same test.

@@ -44,7 +44,7 @@ The AI-Ranger Fenrir panel opens in the sidebar, and a Fenrir button appears in 
 
 ## Step 5: Connect the panel to Lemonade
 
-1. In the panel, scroll down to **Local model**.
+1. In the panel, scroll down to **Lemonade and the local model**.
 2. Click **Check Lemonade**.
 3. It should say "Connected" and show your Gemma model in the **Model** list.
 

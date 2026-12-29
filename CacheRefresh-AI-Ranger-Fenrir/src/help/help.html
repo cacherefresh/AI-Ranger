@@ -23,7 +23,8 @@
         <ol>
           <li>Install Lemonade Server from <a href="https://lemonade-server.ai" target="_blank" rel="noreferrer">lemonade-server.ai</a>.</li>
           <li>Open a terminal (on Windows: PowerShell) and check that it is running: <code>lemonade-server status</code></li>
-          <li>Download Google Gemma 3, about 3.5 GB: <code>lemonade-server pull Gemma-3-4b-it-GGUF</code></li>
+          <li>Download one model. With 64 GB of memory or more, about 18 GB: <code>lemonade-server pull Gemma-4-26B-A4B-it-GGUF</code></li>
+          <li>With less memory, about 3.5 GB, faster but it makes mistakes: <code>lemonade-server pull Gemma-3-4b-it-GGUF</code></li>
           <li>Check that it arrived: <code>lemonade-server list --downloaded</code></li>
         </ol>
         <p class="hint">You can also use a Meta Llama or Microsoft Phi model. Other models are not listed in the panel.</p>
@@ -35,7 +36,7 @@
           <li>Click the <b>AI-Ranger Fenrir</b> button in the Firefox toolbar. When Firefox asks about access to websites, click <b>Allow</b>.</li>
           <li>Two windows open. The <b>bot window</b> is on your chat assistant. The <b>summons window</b> has a glowing orange border and is where websites are driven.</li>
           <li>In the bot window, sign in to your assistant yourself.</li>
-          <li>In the panel, under <b>Local model</b>, click <b>Check Lemonade</b>. It should say "Connected" and show your model.</li>
+          <li>In the panel, under <b>Lemonade and the local model</b>, click <b>Check Lemonade</b>. It should say "Connected" and show your model. The settings below it limit how much memory a model may take.</li>
         </ol>
         <p class="hint">
           Firefox removes this extension each time it closes, because it is
@@ -53,7 +54,7 @@
         <ul>
           <li>Name the website. For a site you did not name, it stops and waits for you.</li>
           <li>Give it the information it needs to fill in.</li>
-          <li>The small model makes mistakes. Check the page and the answer yourself.</li>
+          <li>Models make mistakes, the small one more often. Check the page and the answer yourself.</li>
           <li>You can correct any field yourself in the summons window. It is then left as you wrote it.</li>
           <li>Say where to stop, for example "Stop before sending."</li>
           <li>Keep the panel open. Closing it stops the task.</li>
