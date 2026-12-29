@@ -21,40 +21,54 @@
     return h.toString(36);
   }
 
-  // Whether the page shows this code block with the label "ranger".
-  function labeled(pre) {
-    const code = pre.querySelector('code') ?? pre;
-    if (/\blang(uage)?-ranger\b/i.test(`${pre.className} ${code.className}`)) return true;
-    for (let box = pre.parentElement, up = 0; box && up < 3; box = box.parentElement, up++) {
-      if (box.querySelectorAll('pre').length > 1) return false;
-      for (const el of box.querySelectorAll('*')) {
-        if (el === pre) break;
-        if (!el.children.length && el.textContent.trim().toLowerCase() === 'ranger') return true;
-      }
+  // Fonts that code is shown in.
+  const MONO = /mono|courier|consolas|menlo/i;
+
+  // The code block under a "ranger" label: the first code after the label, in
+  // the smallest box that holds both. The box must hold little else, so the
+  // word "ranger" in ordinary text is not taken for a label. Pages build code
+  // blocks in many ways, and some show only a preview without a <pre>.
+  function blockAfter(label) {
+    for (let box = label.parentElement, up = 0; box && up < 6; box = box.parentElement, up++) {
+      const code = [...box.querySelectorAll('*')].find(
+        (el) =>
+          label.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING &&
+          !el.closest('button') &&
+          (el.matches('pre, code') || MONO.test(getComputedStyle(el).fontFamily)) &&
+          el.innerText.trim(),
+      );
+      if (code) return box.innerText.length <= code.innerText.length + 80 ? code : null;
     }
-    return false;
+    return null;
   }
 
-  // Every marked block on the page, in page order.
+  // Every marked block on the page, in page order: code blocks labeled
+  // "ranger", by a class such as language-ranger or by the word above them.
   function find(adapter) {
-    const skip = ['form', '[contenteditable]', 'textarea', adapter.own].filter(Boolean).join(', ');
+    const skip = ['form', '[contenteditable]:not([contenteditable="false"])', 'textarea', adapter.own].filter(Boolean).join(', ');
     const scopes = adapter.reply ? [...document.querySelectorAll(adapter.reply)] : [document.body];
-    const found = [];
-    const seen = new Set();
+    const blocks = [];
+    const markers = [];
     for (const scope of scopes) {
       if (!scope || scope.closest(skip)) continue;
-      for (const pre of scope.querySelectorAll('pre')) {
-        if (seen.has(pre) || pre.closest(skip) || !labeled(pre)) continue;
-        seen.add(pre);
-        found.push((pre.querySelector('code') ?? pre).innerText.trim());
+      for (const el of scope.querySelectorAll('pre, code')) {
+        if (/\blang(uage)?-ranger\b/i.test(el.className)) blocks.push(el.closest('pre') ?? el);
+      }
+      const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (node.textContent.trim().toLowerCase() !== 'ranger' || node.parentElement.closest(`pre, p, li, ${skip}`)) continue;
+        const block = blockAfter(node);
+        if (block && !block.closest(skip)) blocks.push(block);
       }
       // Text markers are read only where the adapter can tell replies apart.
-      if (adapter.reply && !seen.has(scope)) {
-        seen.add(scope);
-        for (const match of scope.innerText.matchAll(/\[\[RANGER\]\]([\s\S]*?)\[\[\/RANGER\]\]/g)) found.push(match[1].trim());
+      if (adapter.reply) {
+        for (const match of scope.innerText.matchAll(/\[\[RANGER\]\]([\s\S]*?)\[\[\/RANGER\]\]/g)) markers.push(match[1].trim());
       }
     }
-    return found.filter(Boolean);
+    // One block found two ways counts once.
+    const unique = [...new Set(blocks)].filter((el, i, all) => !all.some((other) => other !== el && other.contains(el)));
+    unique.sort((x, y) => (x.compareDocumentPosition(y) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    return [...unique.map((el) => el.innerText.trim()), ...markers].filter(Boolean);
   }
 
   // The blocks in the conversation. `held` marks one that was there already or

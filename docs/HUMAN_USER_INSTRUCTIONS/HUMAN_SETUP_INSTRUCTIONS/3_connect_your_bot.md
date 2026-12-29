@@ -35,6 +35,7 @@ Do this once for each new conversation. The same text is on the extension's help
 
 Reading the bot's replies has not been checked in a signed-in Grok conversation yet, so this step may not work. You can still type instructions in the panel yourself.
 
+- Make sure you are talking to the bot in the **bot window**. AI-Ranger reads only the assistant tab in the bot window. In the tab bar, that tab has a blue line under it. Your other tabs with the same assistant are never read, and the bot window has its own sign-in.
 - Check that **Bot tab** in the panel says "Open, listening". If it does not, click **Activate**.
 - Look for the instruction in the queue marked "on hold", and click **Run**. Instructions that were already in the conversation when it opened wait for you.
 - If your assistant does not show code blocks, tell the bot to put `[[RANGER]]` on the line before the instruction and `[[/RANGER]]` on the line after it. These markers are read only when you chose **Another assistant** in the panel and filled in **Bot replies**.

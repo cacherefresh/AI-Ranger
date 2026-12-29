@@ -7,8 +7,10 @@ let now = 0;
 let replies = [];
 Date.now = () => now;
 globalThis.location = { pathname: '/' };
+globalThis.NodeFilter = { SHOW_TEXT: 4 };
 globalThis.document = {
   querySelectorAll: () => replies.map((text) => ({ closest: () => null, querySelectorAll: () => [], innerText: `[[RANGER]]${text}[[/RANGER]]` })),
+  createTreeWalker: () => ({ nextNode: () => null }),
 };
 await import('../src/content/bot.js');
 

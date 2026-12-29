@@ -150,6 +150,7 @@ The summons window keeps its own logins, separate from the bot window and from y
 | The bot's instruction does not reach the queue | Check that **Bot tab** says "Open, listening". Send the setup prompt again. If it still does not arrive, type the instruction in the panel. |
 | **Bot tab** says "Open, but not on" your assistant | The bot window is on another website. Go back to your assistant in that window. |
 | "The summons window is not open", or **Bot tab** says "Not open" | Click **Activate** in the panel. |
+| The bot wrote a ranger block, but nothing reached the queue | Talk to the bot in the bot window. AI-Ranger reads only the assistant tab in the bot window. In the tab bar, that tab has a blue line under it. Your other tabs with the same assistant are never read, and the bot window has its own sign-in. |
 | I only see one window after **Arrange windows** | The others are behind it. See "The four-window layout". |
 | No orange glow in the summons window | You did not allow access to websites. Click the toolbar button again and click **Allow**. |
 | The task says a page "cannot be read or driven" | Firefox protects some pages, such as its own settings and the Add-ons store. Use a normal website. |
