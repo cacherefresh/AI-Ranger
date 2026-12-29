@@ -96,6 +96,15 @@ If it does, use it. Write new code only for what none of these provide, and do n
 - Do not put any personal bot names in this repo. Use the placeholder role names: "main bot", "lead engineer of division bot", and "webrunner bot".
 - The project should work for anyone. When a user is signed into their assistant, it uses their own bots.
 
+## Company name: ℂacheℝefresh, with a plain fallback
+
+The publisher's name is written the same way as in the owner's AI-Paladin project.
+
+- In text a person reads (docs, the guide, the help page, the panel, display names, the Firefox Add-ons listing), write **ℂacheℝefresh**. The ℂ is U+2102 and the ℝ is U+211D.
+- In names a computer reads (the add-on ID, web addresses, file and folder names, package names, code, and settings keys), write plain `cacherefresh` or `CacheRefresh`. Never use the two special letters there.
+- In copyright and legal notices, write both: `ℂacheℝefresh (CacheRefresh)`.
+- Where a display name or listing uses ℂacheℝefresh, also give "Cache Refresh" in plain letters nearby, such as in the listing's summary, so a search in plain letters still finds it.
+
 ## Secrets and private information
 
 - Never commit secrets, passwords, tokens, keys, or `.env` files.

@@ -34,7 +34,7 @@ Confirm `CacheRefresh-AI-Ranger-Fenrir/manifest.json` has:
 
 ### 4. Prepare the listing material
 
-- [ ] A summary of up to 250 characters that contains the words people will search for: "AI-Ranger", "Fenrir", and "Cache Refresh". For example: "AI-Ranger Fenrir by Cache Refresh: your bot gives the steps, a local model fills in the website, and you click submit."
+- [ ] A summary of up to 250 characters that contains the words people will search for: "AI-Ranger", "Fenrir", and "Cache Refresh". Write "Cache Refresh" in plain letters here, even though the company name is shown as ℂacheℝefresh elsewhere, because people search in plain letters. For example: "AI-Ranger Fenrir by Cache Refresh: your bot gives the steps, a local model fills in the website, and you click submit."
 - [ ] A description of what the extension does. Use "AI-Ranger" and "Cache Refresh" in it as well.
 - [ ] The homepage link: https://cacherefresh.com. It shows on the listing page so people can reach the website.
 - [ ] Screenshots of the panel and of a driving session.
