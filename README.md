@@ -77,7 +77,7 @@ In short:
 1. **Install Firefox** (current release).
 2. **Install AMD Lemonade Server** and start it so its local OpenAI-compatible endpoint is available.
 3. **Pull a Google Gemma model** in Lemonade. If Gemma is not suitable, use a Meta Llama or Microsoft Phi model. Do not use Chinese models such as Qwen or DeepSeek, even if Lemonade lists them as defaults.
-4. **Install the Fenrir extension.** It needs Firefox 140 or later. Until it is listed on Firefox Add-ons, load it as a temporary add-on. See [HUMAN_DEVELOPER_INSTRUCTIONS/A_install_and_test_firefox_extension.md](HUMAN_DEVELOPER_INSTRUCTIONS/A_install_and_test_firefox_extension.md).
+4. **Install the Fenrir extension.** It needs Firefox 140 or later. Until it is listed on Firefox Add-ons, load it as a temporary add-on. See [docs/HUMAN_DEVELOPER_INSTRUCTIONS/A_install_and_test_firefox_extension.md](docs/HUMAN_DEVELOPER_INSTRUCTIONS/A_install_and_test_firefox_extension.md).
 5. **Click Activate** on the Fenrir toolbar button. In the bot tab it opens, sign into your assistant yourself. This is needed once, because the bot tab is in its own container. The extension never handles your passwords.
 6. **Teach your bot the instruction format** by pasting the [setup message](docs/HUMAN_USER_INSTRUCTIONS/HUMAN_SETUP_INSTRUCTIONS/3_connect_your_bot.md) into the conversation once.
 7. **Give your bot a task.** The driven website appears in the summons window.
@@ -98,24 +98,24 @@ AI-Ranger/
     HUMAN_USER_INSTRUCTIONS/         Start here to set up and use AI-Ranger
       HUMAN_SETUP_INSTRUCTIONS/      1. Laptop with Lemonade, 2. Firefox extension, 3. Your bot
       HUMAN_USE_INSTRUCTIONS/        Quick steps for each use
+    HUMAN_DEVELOPER_INSTRUCTIONS/    Steps the human developer performs by hand
     HUMAN_SYSOPS_INSTRUCTIONS/
       github-setup/                  Branch rules, rulesets, bot account, tagging
     AI_DOCS_INSTRUCTIONS/            What agents work from
       PLAN.md                        Full plan
       handoffs/                      Briefs for work handed from one agent to another
-  HUMAN_DEVELOPER_INSTRUCTIONS/      Steps the human developer performs by hand
   CacheRefresh-AI-Ranger-Fenrir/     Firefox extension (Fenrir)
   (future)                           Chrome extension, in its own subfolder
 ```
 
 ## For the developer
 
-The steps that a person has to do by hand are in [HUMAN_DEVELOPER_INSTRUCTIONS/](HUMAN_DEVELOPER_INSTRUCTIONS/):
+The steps that a person has to do by hand are in [docs/HUMAN_DEVELOPER_INSTRUCTIONS/](docs/HUMAN_DEVELOPER_INSTRUCTIONS/):
 
-- [A. Install and test the Firefox extension during development](HUMAN_DEVELOPER_INSTRUCTIONS/A_install_and_test_firefox_extension.md)
-- [B. Merge a feature branch to development](HUMAN_DEVELOPER_INSTRUCTIONS/B_merge_feature_to_development.md)
-- [C. Test development, merge to sanctuary, and tag a release](HUMAN_DEVELOPER_INSTRUCTIONS/C_release_development_to_sanctuary.md)
-- [D. List the extension on Firefox Add-ons](HUMAN_DEVELOPER_INSTRUCTIONS/D_list_on_firefox_addons.md)
+- [A. Install and test the Firefox extension during development](docs/HUMAN_DEVELOPER_INSTRUCTIONS/A_install_and_test_firefox_extension.md)
+- [B. Merge a feature branch to development](docs/HUMAN_DEVELOPER_INSTRUCTIONS/B_merge_feature_to_development.md)
+- [C. Test development, merge to sanctuary, and tag a release](docs/HUMAN_DEVELOPER_INSTRUCTIONS/C_release_development_to_sanctuary.md)
+- [D. List the extension on Firefox Add-ons](docs/HUMAN_DEVELOPER_INSTRUCTIONS/D_list_on_firefox_addons.md)
 
 ## Branching
 

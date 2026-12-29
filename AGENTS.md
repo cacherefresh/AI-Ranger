@@ -21,7 +21,7 @@ The rules are recorded in [docs/HUMAN_SYSOPS_INSTRUCTIONS/github-setup/branch-ru
 - `docs/HOW_TO_USE_LATEST.md` is the user's guide to using the system day to day, and `docs/versions/` keeps its copies for earlier major releases. See "Keep the how-to-use guide current" below.
 - `docs/HUMAN_SYSOPS_INSTRUCTIONS/` holds what the owner sets up on GitHub: branch rules, rulesets, the bot account, and tagging, in `github-setup/`.
 - Anything a person has to know or do goes in one of the `HUMAN_` folders, and anything only agents need goes in `docs/AI_DOCS_INSTRUCTIONS/`. Do not put loose files in `docs/`: only the how-to-use guide lives there directly.
-- `HUMAN_DEVELOPER_INSTRUCTIONS/` holds the steps the owner performs by hand. Keep these files current when a change affects installing, testing, merging, releasing, or listing the extension.
+- `docs/HUMAN_DEVELOPER_INSTRUCTIONS/` holds the steps the owner performs by hand. Keep these files current when a change affects installing, testing, merging, releasing, or listing the extension.
 - `CacheRefresh-AI-Ranger-Fenrir/` is the Firefox extension (Fenrir). It is plain JavaScript, HTML, and CSS with no build step. Its unit tests are in `tests/` and run with `node --test` from that folder.
 - `.github/workflows/qa.yml` runs the unit tests, the linter, and a package build on every pull request, plus a release check on pull requests into `sanctuary`.
 - `.github/workflows/ci.yml` checks the branch flow of a pull request, the manifest, and the linter.

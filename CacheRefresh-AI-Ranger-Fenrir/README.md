@@ -66,7 +66,7 @@ There is no build step and no package manager. The folder loads directly.
 
 A temporary add-on is removed when Firefox closes. Load it again after each restart. The two containers stay, and so does a login made in the bot tab.
 
-The full manual checklist is in [../HUMAN_DEVELOPER_INSTRUCTIONS/A_install_and_test_firefox_extension.md](../HUMAN_DEVELOPER_INSTRUCTIONS/A_install_and_test_firefox_extension.md).
+The full manual checklist is in [../HUMAN_DEVELOPER_INSTRUCTIONS/A_install_and_test_firefox_extension.md](../docs/HUMAN_DEVELOPER_INSTRUCTIONS/A_install_and_test_firefox_extension.md).
 
 ## Run the tests
 

@@ -182,4 +182,4 @@ In the `AI-Ranger` folder:
 - `docs/HUMAN_USER_INSTRUCTIONS/` has the setup steps.
 - `README.md` and `docs/AI_DOCS_INSTRUCTIONS/PLAN.md` say what the project is and where it is going.
 - `docs/versions/` has this guide as it was for earlier major versions.
-- `HUMAN_DEVELOPER_INSTRUCTIONS/` has the testing and release steps for the developer.
+- `docs/HUMAN_DEVELOPER_INSTRUCTIONS/` has the testing and release steps for the developer.

@@ -22,4 +22,4 @@ There are no files here yet, because there has been no major release.
 - The QA checks refuse a major release to `sanctuary` if the copy is missing or differs from the latest guide.
 - Never edit a file in this folder after its release. To correct the guide, change `HOW_TO_USE_LATEST.md`.
 
-The full release steps are in [../../HUMAN_DEVELOPER_INSTRUCTIONS/C_release_development_to_sanctuary.md](../../HUMAN_DEVELOPER_INSTRUCTIONS/C_release_development_to_sanctuary.md).
+The full release steps are in [../../HUMAN_DEVELOPER_INSTRUCTIONS/C_release_development_to_sanctuary.md](../HUMAN_DEVELOPER_INSTRUCTIONS/C_release_development_to_sanctuary.md).
