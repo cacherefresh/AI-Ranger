@@ -27,6 +27,30 @@ The longer-term layout is a 2x2 quadrant:
 | Bottom left | Lemonade, visible so it can be monitored. |
 | Bottom right | Reserved for a future control panel. It shows the user's bots, the Lemonade server, and the pages being run, and the user interacts with all of them from there. It shows which bot controls which page (usually just one), with a particle-beam effect from the list of bots to the page each one controls. |
 
+### Open issue: window placement (come back to this after the MVP)
+
+**The bug.** On Ubuntu with GNOME on Wayland, **Arrange windows** gives the four windows the right size but does not move them. They end up cascaded on top of each other. The desktop ignores the place a program asks for (`left` and `top` in `windows.update`). This is the desktop's rule for every program, so the extension cannot change it.
+
+**What the user does today.** The panel says when this happens. The user puts each window in its corner by hand: click it, then the Windows key with 7, 9, 1, or 3 on the number pad. The quick use steps and the guide explain it.
+
+**The fix the owner chose: SplitView-Window Mode (phase 14, not built).** A toggle in the panel.
+
+- On: the bot tab and the first driven tab sit side by side in one Firefox window, using Firefox's split view. Lemonade and the panel do not need to be in it.
+- Off: the four quadrants, as now.
+
+What was found, so the next agent does not look it up again (Firefox 161):
+
+- A split view holds two tabs, no more.
+- An extension can only read split views. Each tab has `splitViewId`, and `tabs.query` and `tabs.onUpdated` know it. There is no call that makes a split view. Check newer Firefox for one before building.
+- Without such a call, the extension can still do most of the work: put the bot tab and the first driven tab next to each other in one window and select both with `tabs.highlight`. The user then right-clicks one of them and chooses **Open in Split View**. `splitViewId` tells the extension when that is done.
+- Moving one tab of a split view to another window moves the whole split view. Going back to the quadrants needs **Separate Split View** first, or code that allows for it.
+- Each tab keeps its own container in a shared window, so the bot container and the summons container stay apart.
+
+Other ways that were looked at:
+
+- **Firefox in X11 mode.** Starting Firefox with `MOZ_ENABLE_WAYLAND=0` uses the older display mode, where programs may place their own windows. **Arrange windows** should then work as it is. This is not verified: it needs a try on a real desktop. If it works, it can be a setup option.
+- **One page with four frames.** Ruled out. Assistant sites such as Grok forbid being shown inside another page, all frames would share one container, and taking away a site's protection goes against section 4.
+
 ## 2. Repository layout
 
 - `README.md`, `AGENTS.md`, `CLAUDE.md`, and `docs/` live at the repo root.
@@ -257,10 +281,11 @@ Operating system: Windows or Linux. The extension itself does not depend on the 
 | 7 | Report back | Built. Results, and questions when the user chooses, are put in the bot's chat box as drafts. The user sends them. |
 | 8 | Second adapter | Built, not checked on the live site. A Meta AI entry, and "Another assistant", which the user describes with a web address and selectors. |
 | 9 | Several driving tabs | Built. Up to four tabs in the summons container, one task each. A block names its tab with a first line such as `tab: 2`. |
-| 10 | Quadrant layout | Built. **Arrange windows** tiles the four windows. Desktops that do not let programs place windows only get the sizes. |
+| 10 | Quadrant layout | Built. **Arrange windows** tiles the four windows. Known bug: desktops that do not let programs place windows, such as GNOME on Wayland, only get the sizes. See "Open issue: window placement" in section 1. |
 | 11 | Listing on Firefox Add-ons | See [docs/HUMAN_DEVELOPER_INSTRUCTIONS/D_list_on_firefox_addons.md](../HUMAN_DEVELOPER_INSTRUCTIONS/D_list_on_firefox_addons.md). |
 | 12 | Control panel | Built, first version. The panel shows the bot, the queue, the driven tabs, and Lemonade with its model and memory settings, and it draws a moving beam from the bots to each tab a bot task drives. In the quadrant layout it has a window of its own. It shows the one bot tab, not a list of several bots. |
 | 13 | Model choices | After the MVP. The panel offers **Low memory**, **Fast**, and **Max reasoning**, each picked for the user's own computer, tells the user about new models, and has **Browse better models**. See "Model choices" in section 6. |
+| 14 | SplitView-Window Mode | After the MVP. A toggle in the panel: the bot tab and the first driven tab side by side in one window, or the four quadrants. It is the answer to the window placement bug. See "Open issue: window placement" in section 1. |
 | Later | Chrome port | Chrome extension in its own subfolder. |
 
 Each phase is built when the owner hands it off. The MVP is phases 1 to 6.
@@ -301,4 +326,4 @@ Each phase is built when the owner hands it off. The MVP is phases 1 to 6.
 3. What Lemonade port should the extension use by default? Lemonade's default port differs between versions (13305 in newer ones, 8000 in older ones). The plan is to try both and keep the address as a setting. This needs a check against the installed Lemonade in phase 4.
 4. Which license will the listing use? The repository currently carries the Apache-2.0 license file.
 5. Does reading replies work on the real Grok page? The chat box selector was checked against the live site. Reading replies needs a signed-in conversation, so the owner tests it. Meta AI needs the same test.
-6. On desktops that do not let programs place windows, should the quadrant layout be done another way?
+6. Answered: on desktops that do not let programs place windows, the layout will be SplitView-Window Mode (phase 14). Still open: does Firefox in X11 mode let **Arrange windows** work on such a desktop? It needs a try on a real desktop.
