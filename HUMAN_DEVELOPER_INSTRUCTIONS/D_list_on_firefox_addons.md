@@ -17,7 +17,7 @@ Mozilla changes its submission pages and rules from time to time. If a screen di
 
 These are hard or impossible to change later.
 
-- [ ] **Add-on ID.** Set in `manifest.json` under `browser_specific_settings.gecko.id`. It is permanent. The manifest currently has the placeholder `fenrir@cacherefresh-ai-ranger`. Confirm or change it before the first submission.
+- [ ] **Add-on ID.** Set in `manifest.json` under `browser_specific_settings.gecko.id`. It is `ai-ranger-summon-fenrir@cacherefresh.com`, and it is permanent after the first submission.
 - [ ] **Name and summary** for the listing.
 - [ ] **License.** The listing asks for one. It should match the `LICENSE` file in the repository.
 

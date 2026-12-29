@@ -255,6 +255,8 @@ Each phase is built when the owner hands it off. The MVP is phases 1 to 6.
 | Which Firefox versions? | Firefox 140 or later. |
 | Where does the action loop run? | In the panel. Closing the panel stops the task. |
 | What can the user do with a step that is waiting? | Approve it (Proceed, or Confirm to submit for a submit-like step) or skip it. A skipped step is not run, and the model is told. |
+| What add-on ID does Fenrir use? | `ai-ranger-summon-fenrir@cacherefresh.com`. It is permanent once the extension is listed. |
+| How are later drivers named? | `ai-ranger-summon-` and the driver's own name. Fenrir is only the Firefox extension. |
 
 ## 10. Open questions
 
@@ -262,6 +264,5 @@ Each phase is built when the owner hands it off. The MVP is phases 1 to 6.
 2. Which Gemma 3 size works well on the minimum hardware?
 3. What Lemonade port should the extension use by default? Lemonade's default port differs between versions (13305 in newer ones, 8000 in older ones). The plan is to try both and keep the address as a setting. This needs a check against the installed Lemonade in phase 4.
 4. Does the chosen Gemma 3 model follow the tool-calling schema reliably through Lemonade? If not, the fallback is to ask the model for a JSON reply. This needs a test in phase 4.
-5. What add-on ID should Fenrir use? The manifest has the placeholder `fenrir@cacherefresh-ai-ranger`. It is permanent once the extension is listed.
-6. Which license will the listing use? The repository currently carries the Apache-2.0 license file.
-7. Do the Grok adapter's page selectors match the real Grok page? They can only be checked in a signed-in bot tab, so the owner tests this in phase 6.
+5. Which license will the listing use? The repository currently carries the Apache-2.0 license file.
+6. Do the Grok adapter's page selectors match the real Grok page? They can only be checked in a signed-in bot tab, so the owner tests this in phase 6.

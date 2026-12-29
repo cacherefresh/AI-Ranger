@@ -40,6 +40,18 @@ Planned after the MVP:
 
 Screenshots will be added once the extension exists.
 
+## Notes about future plans
+
+AI-Ranger is the whole project. **Fenrir** is only its Firefox extension. Each program that drives something for AI-Ranger is a separate "summon" with its own name, and later ones do not have to be browser extensions.
+
+| Summon | What it is | Status |
+| --- | --- | --- |
+| `ai-ranger-summon-fenrir` | Firefox extension | Being built |
+| `ai-ranger-summon-<name>` | VS Code extension | Idea |
+| `ai-ranger-summon-<name>` | Desktop app, such as a C++ app for Linux | Idea |
+
+The planned Chrome extension would get its own name in the same way. The names of later summons are not chosen yet.
+
 ## Minimum hardware
 
 Suggested minimum:

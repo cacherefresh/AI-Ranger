@@ -76,7 +76,7 @@ Notes:
 
 - The extension needs Firefox 140 or later (`strict_min_version` in the manifest).
 - The page driver reads and drives the top page only. Content inside frames is not reached yet.
-- <!-- Placeholder: confirm this id before any signing or publishing. It cannot be changed once the extension is listed. --> The add-on id in the manifest, `fenrir@cacherefresh-ai-ranger`, is a placeholder. Confirm it before any signing or publishing, because it cannot be changed once the extension is listed.
+- The add-on id in the manifest is `ai-ranger-summon-fenrir@cacherefresh.com`. It cannot be changed once the extension is listed.
 
 ## Planned
 
