@@ -28,6 +28,8 @@ const STATUS = {
   question: 'Waiting for your answer.',
 };
 
+let shown = null;
+
 function render() {
   const { status, task } = loop;
   const idle = status === 'idle';
@@ -45,10 +47,14 @@ function render() {
 
   const pending = task?.pending;
   $('pending').hidden = !pending;
-  $('pending').textContent = pending ? [pending.text, pending.reason].filter(Boolean).join('. ') : '';
+  $('pending').textContent = pending ? [pending.text, pending.reason, pending.about && `Why: ${pending.about}`].filter(Boolean).join('\n') : '';
+  $('edit').hidden = pending?.typing == null;
+  // Fill the box once, so a redraw does not undo what the user typed.
+  if (pending !== shown) $('edit-text').value = pending?.typing ?? '';
+  shown = pending;
 
   $('log').replaceChildren(
-    ...(task?.history ?? []).map((entry) => Object.assign(document.createElement('li'), { textContent: `${entry.text}: ${entry.result}` }))
+    ...(task?.history ?? []).map((entry) => Object.assign(document.createElement('li'), { textContent: `${entry.text}: ${entry.result}${entry.about ? `\nWhy: ${entry.about}` : ''}` }))
   );
   $('result').textContent = task?.result?.summary ?? '';
 }
@@ -59,7 +65,7 @@ $('start').addEventListener('click', () => {
 });
 $('stop').addEventListener('click', () => loop.stop());
 $('pause').addEventListener('click', () => loop.pause());
-$('proceed').addEventListener('click', () => loop.proceed());
+$('proceed').addEventListener('click', () => loop.proceed($('edit').hidden ? undefined : $('edit-text').value));
 $('confirm-submit').addEventListener('click', () => loop.confirm());
 $('skip').addEventListener('click', () => loop.skip());
 $('review').addEventListener('click', () => {

@@ -46,6 +46,31 @@
     true
   );
 
+  // Fields the user filled in or changed by hand are left alone afterward.
+  // `acting` is set while the extension itself changes the page.
+  const byUser = new WeakSet();
+  let acting = false;
+  for (const type of ['input', 'change']) {
+    addEventListener(type, (event) => event.isTrusted && !acting && byUser.add(event.target), true);
+  }
+  function act(change) {
+    acting = true;
+    try {
+      return change();
+    } finally {
+      acting = false;
+    }
+  }
+
+  function show(id) {
+    const el = elements.get(id)?.deref();
+    if (!el?.isConnected) return;
+    el.scrollIntoView({ block: 'center' });
+    // An animation leaves nothing behind in the page.
+    const on = { outline: '4px solid #ff9d1f', outlineOffset: '2px' };
+    el.animate([on, { ...on, offset: 0.8 }, { outline: '4px solid transparent', outlineOffset: '2px' }], 2500);
+  }
+
   const clean = (text, max = 80) => (text ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
 
   function nameOf(el) {
@@ -84,6 +109,7 @@
       item.value = clean(el.selectedOptions[0]?.textContent);
       item.options = [...el.options].slice(0, 20).map((o) => clean(o.textContent, 40));
     } else if ('value' in el && !el.matches('button, input[type=submit], input[type=button]')) item.value = clean(el.value);
+    if (byUser.has(el)) item.byUser = true;
     if (el.disabled) item.disabled = true;
     if (submits(el)) item.submits = true;
     if (el.tagName === 'A') item.href = el.href.slice(0, 200);
@@ -148,7 +174,7 @@
         return { error: 'refused: the extension never fills in passwords, codes, or files. The user does that.' };
       }
       if (el.matches('input[type=checkbox], input[type=radio]')) return { error: 'use click for this element' };
-      return typeInto(el, action.text);
+      return act(() => typeInto(el, action.text));
     }
 
     // click and press_enter can submit.
@@ -158,7 +184,7 @@
     else guardUntil = Date.now() + GUARD_MS;
 
     el.scrollIntoView({ block: 'center' });
-    if (action.name === 'click') el.click();
+    if (action.name === 'click') act(() => el.click());
     else if (el.form) el.form.requestSubmit();
     else for (const type of ['keydown', 'keyup']) el.dispatchEvent(new KeyboardEvent(type, { key: 'Enter', code: 'Enter', bubbles: true }));
 
@@ -166,5 +192,5 @@
     return blocked ? { needsConfirm: true } : {};
   }
 
-  globalThis.fenrirDriver = { snapshot, perform };
+  globalThis.fenrirDriver = { snapshot, perform, show };
 })();

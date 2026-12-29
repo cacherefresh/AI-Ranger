@@ -128,6 +128,24 @@ test('review makes every action wait for proceed', async () => {
   assert.equal(performed.length, 2);
 });
 
+test('the user can change the text of a waiting type step', async () => {
+  const script = [{ name: 'type', element: 'e1', text: 'Ada', about: 'The name is empty.' }, { name: 'done', summary: 'ok' }];
+  const { loop, performed, seen, waitingFor } = setup(script);
+  loop.reviewEachStep = true;
+  const finished = loop.start('Fill in');
+  await waitingFor('review');
+  assert.equal(loop.task.pending.typing, 'Ada');
+  assert.equal(loop.task.pending.about, 'The name is empty.');
+  loop.proceed('Ada Lovelace');
+  await finished;
+  assert.deepEqual(performed, [{ name: 'type', element: 'e1', text: 'Ada Lovelace', confirmed: false }]);
+  assert.match(seen[1].history[0].text, /"Ada Lovelace".*the user changed the text/);
+});
+
+test('a field the user filled in by hand is never typed into', () => {
+  assert.equal(checkAction({ name: 'type', element: 'e1', text: 'x' }, { role: 'textbox', name: 'Name', byUser: true }, '').verdict, 'refuse');
+});
+
 test('opening a site the instruction does not name waits for proceed', async () => {
   const { loop, performed, waitingFor } = setup([{ name: 'navigate', url: 'https://other.test/' }, { name: 'done', summary: 'ok' }]);
   const finished = loop.start('Open example.com');

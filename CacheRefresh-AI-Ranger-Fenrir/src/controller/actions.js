@@ -25,11 +25,11 @@ function invalid(message) {
 // every action.
 //
 // "about" makes the model look at the page before it chooses. Lemonade writes
-// the keys in alphabetical order, so its name must sort before "action". It
-// is not used for anything else.
+// the keys in alphabetical order, so its name must sort before "action". The
+// panel shows it as the reason for the step.
 export function replyFormat(snap, history = []) {
   const enabled = snap.elements.filter((el) => !el.disabled);
-  const field = (el) => ['textbox', 'list', 'combobox', 'searchbox', 'element'].includes(el.role) && !el.sensitive;
+  const field = (el) => ['textbox', 'list', 'combobox', 'searchbox', 'element'].includes(el.role) && !el.sensitive && !el.byUser;
   // Clicking a list does nothing useful. An option is chosen with "type".
   const usable = (name) => enabled.filter(name === 'click' ? (el) => el.role !== 'list' : field).map((el) => el.id);
   const anyOf = ACTIONS.flatMap(({ name, properties, required }) => {
@@ -63,6 +63,7 @@ export function parseAction(message) {
   if (!spec) throw invalid(`unknown action "${name}"`);
 
   const action = { name };
+  if (typeof args.about === 'string' && args.about) action.about = args.about;
   for (const [key, { type }] of Object.entries(spec.properties)) {
     const value = args?.[key];
     if (value == null || value === '') {
@@ -97,6 +98,7 @@ function elementLine(el) {
   let line = `[${el.id}] ${el.role} "${el.name}"`;
   if (el.sensitive) line += ' (private: never read or filled in)';
   if (el.value) line += ` value="${el.value}"`;
+  if (el.byUser) line += ' (filled in by the user: leave it as it is)';
   if (el.checked != null) line += el.checked ? ' (checked)' : ' (not checked)';
   if (el.options) line += ` options: ${el.options.join(' | ')}`;
   if (el.submits) line += ' (submits a form)';

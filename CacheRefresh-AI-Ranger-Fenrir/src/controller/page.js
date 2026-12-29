@@ -48,6 +48,12 @@ export function createPage(api) {
       }
     },
 
+    // Scroll to the element and flash it, so the user can see what is next.
+    async show(action) {
+      const tab = await drivingTab();
+      await Promise.race([drive(tab.id, 'show', [action.element]), sleep(1000)]).catch(() => {});
+    },
+
     async perform(action, confirmed) {
       const tab = await drivingTab();
       if (action.name === 'wait') return sleep(1500).then(() => ({}));

@@ -57,6 +57,13 @@ Not built yet: the extension does not read instructions from your chat assistant
 | **Confirm to submit** | Approves a step that submits, buys, sends, or signs in. |
 | **Skip this step** | Refuses the step that is waiting. The task carries on without it. |
 
+### Watching and correcting
+
+- The field being worked on flashes orange in the summons window. The panel lists every step under **Steps**, with the model's reason for it.
+- **To change text before it is typed:** turn on **Review**. When a step is about to type, the text appears in a box in the panel. Change it, then click **Proceed**.
+- **To change a field afterward:** edit it yourself in the summons window. The extension leaves a field alone once you have changed it by hand.
+- Before a submit, you can still change anything on the page. Then click **Confirm to submit**.
+
 Keep the panel open while a task runs. Closing the panel stops the task.
 
 ### What the extension will not do

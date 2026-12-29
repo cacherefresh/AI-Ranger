@@ -86,7 +86,8 @@ Run the items that exist in the build you are testing. For phases 1 to 5, that i
 - [ ] A site you are signed into in normal tabs shows as signed out in the driving tab.
 - [ ] An instruction typed in the panel is carried out on the driving tab, one visible step at a time.
 - [ ] **Pause** stops the next step. **Proceed** continues.
-- [ ] With **Review** on, every step waits for **Proceed**.
+- [ ] With **Review** on, every step waits for **Proceed**. Text changed in the panel's box is what gets typed.
+- [ ] A field you change by hand in the summons window is not overwritten.
 - [ ] **Stop** ends the task. Closing the panel also ends it.
 - [ ] When the model asks a question, the panel shows it and your answer is used.
 - [ ] A task stops by itself at the step limit, and when it repeats an action with no change on the page.

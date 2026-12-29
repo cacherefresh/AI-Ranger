@@ -42,6 +42,7 @@ export function checkAction(action, element, instruction) {
       if (element?.sensitive) {
         return { verdict: 'refuse', reason: 'The extension never fills in passwords or codes. The user does that.' };
       }
+      if (element?.byUser) return { verdict: 'refuse', reason: 'The user filled in this field. Leave it as it is.' };
       return { verdict: 'allow' };
     case 'press_enter':
       return { verdict: 'confirm', reason: 'Pressing Enter can submit a form.' };

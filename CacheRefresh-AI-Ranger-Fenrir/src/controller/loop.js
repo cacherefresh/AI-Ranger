@@ -21,7 +21,8 @@ export class Loop {
   #waiting = null;
   #abort = null;
 
-  // deps: nextAction(context, signal), page { snapshot(), perform(action, confirmed) },
+  // deps: nextAction(context, signal), page { snapshot(), perform(action, confirmed),
+  // and optionally show(action) },
   // check(action, element, instruction), and optionally onChange, sleep,
   // maxSteps, settleMs.
   constructor(deps) {
@@ -52,9 +53,10 @@ export class Loop {
     this.#deps.onChange();
   }
 
-  proceed() {
+  // `text` replaces what a waiting "type" action would type.
+  proceed(text) {
     this.pauseRequested = false;
-    this.#answer(['paused', 'review'], 'go');
+    this.#answer(['paused', 'review'], { text });
   }
 
   confirm() {
@@ -121,14 +123,15 @@ export class Loop {
       const snap = await page.snapshot();
       signal.throwIfAborted();
       task.step++;
+      let about;
       const note = (text, result) => {
-        task.history.push({ step: task.step, text, result });
+        task.history.push({ step: task.step, text, result, about });
         this.#deps.onChange();
       };
 
       let action;
       try {
-        action = await nextAction({ instruction: task.instruction, snap, history: task.history }, signal);
+        ({ about, ...action } = await nextAction({ instruction: task.instruction, snap, history: task.history }, signal));
       } catch (error) {
         if (!error.invalidAction || ++invalidReplies >= 3) throw error;
         note('(no action)', `the model's reply could not be used: ${error.message}`);
@@ -146,7 +149,7 @@ export class Loop {
       if (action.name === 'done') return this.#finish('done', action.summary);
 
       const element = action.element ? snap.elements.find((el) => el.id === action.element) : null;
-      const text = describe(action, element);
+      let text = describe(action, element);
       if (action.name === 'ask_user') {
         note(text, `the user answered: ${await this.#wait('question', { text })}`);
         continue;
@@ -164,9 +167,17 @@ export class Loop {
       }
       const confirmed = verdict === 'confirm';
       const gate = confirmed ? 'confirm' : verdict === 'review' || this.reviewEachStep ? 'review' : this.pauseRequested ? 'paused' : null;
-      if (gate && (await this.#wait(gate, { text, reason })) === 'skip') {
-        note(text, 'not done: the user skipped this step');
-        continue;
+      if (action.element) await page.show?.(action);
+      if (gate) {
+        const choice = await this.#wait(gate, { text, reason, about, typing: action.name === 'type' ? action.text : undefined });
+        if (choice === 'skip') {
+          note(text, 'not done: the user skipped this step');
+          continue;
+        }
+        if (action.name === 'type' && choice.text != null && choice.text !== action.text) {
+          action.text = choice.text;
+          text = `${describe(action, element)} (the user changed the text)`;
+        }
       }
 
       let result = await page.perform(action, confirmed);
