@@ -1,6 +1,8 @@
-# Setup instructions for a new laptop
+# How to use AI-Ranger
 
-This guide takes a laptop with nothing installed to a working AI-Ranger: you type an instruction, and a model running on the laptop carries it out on a website while you approve every submit.
+This guide describes version **0.3.0**.
+
+It takes a laptop with nothing installed to a working AI-Ranger: you type an instruction, and a model running on the laptop carries it out on a website while you approve every submit.
 
 It takes about 30 minutes, most of it waiting for a model to download.
 
@@ -202,5 +204,8 @@ To see error details: on `about:debugging#/runtime/this-firefox`, click **Inspec
 
 ## More detail
 
-- What the project is and where it is going: [README.md](README.md) and [docs/PLAN.md](docs/PLAN.md).
-- Testing and release steps for the developer: [HUMAN_DEVELOPER_INSTRUCTIONS/](HUMAN_DEVELOPER_INSTRUCTIONS/).
+In the `AI-Ranger` folder:
+
+- `README.md` and `docs/PLAN.md` say what the project is and where it is going.
+- `docs/versions/` has this guide as it was for earlier major versions.
+- `HUMAN_DEVELOPER_INSTRUCTIONS/` has the testing and release steps for the developer.

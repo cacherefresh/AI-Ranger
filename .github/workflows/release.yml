@@ -1,7 +1,8 @@
 name: Release
 
 # Only the repository owner creates and pushes release tags.
-# This workflow builds an unsigned zip and creates a draft GitHub Release.
+# This workflow builds an unsigned zip and creates a draft GitHub Release with
+# the zip and the how-to-use guide for that version attached.
 # It does not sign the extension and does not publish to any extension store.
 
 on:
@@ -78,6 +79,10 @@ jobs:
           node .github/scripts/validate-manifest.cjs "$TAG"
           echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
 
+      - name: Unit tests
+        working-directory: CacheRefresh-AI-Ranger-Fenrir
+        run: node --test
+
       - name: Install web-ext
         run: npm install --global --ignore-scripts --no-audit --no-fund "web-ext@$WEB_EXT_VERSION"
 
@@ -94,7 +99,7 @@ jobs:
             --source-dir CacheRefresh-AI-Ranger-Fenrir \
             --artifacts-dir "$RUNNER_TEMP/release" \
             --filename "$zipname" \
-            --ignore-files '.env' '.env.*' '**/*.pem' '**/*.key'
+            --ignore-files tests '.env' '.env.*' '**/*.pem' '**/*.key'
 
           unzip -p "$RUNNER_TEMP/release/$zipname" manifest.json > "$RUNNER_TEMP/zipped-manifest.json"
           node -e '
@@ -105,8 +110,10 @@ jobs:
               process.exit(1);
             }
           ' "$RUNNER_TEMP/zipped-manifest.json" "$GITHUB_REF_NAME"
+          guide="HOW_TO_USE_v$version.md"
+          cp docs/HOW_TO_USE_LATEST.md "$RUNNER_TEMP/release/$guide"
           cd "$RUNNER_TEMP/release"
-          sha256sum "$zipname" > SHA256SUMS
+          sha256sum "$zipname" "$guide" > SHA256SUMS
 
       - uses: actions/upload-artifact@v7
         with:
@@ -142,7 +149,7 @@ jobs:
           set -euo pipefail
           sha256sum --check SHA256SUMS
           zipname="cacherefresh-ai-ranger-fenrir-v$VERSION.zip"
-          gh release create "$TAG" "$zipname" SHA256SUMS \
+          gh release create "$TAG" "$zipname" "HOW_TO_USE_v$VERSION.md" SHA256SUMS \
             --draft \
             --verify-tag \
             --title "$TAG" \

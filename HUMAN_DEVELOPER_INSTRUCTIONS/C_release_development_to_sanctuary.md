@@ -12,9 +12,12 @@ The QA workflow is set up once. After that it runs by itself on every pull reque
 
 The workflow file is `.github/workflows/qa.yml`. It runs:
 
-- The unit tests. They include a check that `manifest.json` is valid, that its version is well formed, and that it asks only for the agreed permissions. The submit guard tests join them in phase 5.
+- The unit tests. They include a check that the how-to-use guide names the same version as `manifest.json`. They also include a check that `manifest.json` is valid, that its version is well formed, and that it asks only for the agreed permissions. The submit guard tests join them in phase 5.
 - `web-ext lint` on the extension.
 - `web-ext build`, to prove the extension packages cleanly.
+- On pull requests into `sanctuary` only, a **Release check**: the version has not been released before, and a major release has its copy of the how-to-use guide (see step 1).
+
+A second workflow, `.github/workflows/release.yml`, runs when you push a release tag. It is described in step 6.
 
 Do these steps once, after the workflow file has been merged to `development`:
 
@@ -30,7 +33,24 @@ From then on, a pull request cannot merge until QA passes.
 
 Versions use the form `#.#.#`, for example `0.1.0`. The tag is the same number with a `v` in front: `v0.1.0`.
 
-The `version` in `CacheRefresh-AI-Ranger-Fenrir/manifest.json` must match. If it does not, fix it through a feature branch and [B](B_merge_feature_to_development.md) before going on. A version number can never be reused on Firefox Add-ons, so each release needs a higher one.
+A version number can never be reused on Firefox Add-ons, so each release needs a higher one.
+
+The version is written in two places, and they must match:
+
+- `version` in `CacheRefresh-AI-Ranger-Fenrir/manifest.json`.
+- The line "This guide describes version ..." near the top of `docs/HOW_TO_USE_LATEST.md`.
+
+Before changing them, read the how-to-use guide against the build and correct anything that is out of date. It is the guide users get with this release.
+
+**For a major release only** (`1.0.0`, `2.0.0`, and so on), also keep a copy of the guide in `docs/versions/`. Do this last, after the guide is final:
+
+```
+cp docs/HOW_TO_USE_LATEST.md docs/versions/HOW_TO_USE_v1.0.0.md
+```
+
+Other releases get no copy in the repo. Their guide is attached to the release on GitHub instead (step 6).
+
+Make these changes through a feature branch and [B](B_merge_feature_to_development.md) before going on.
 
 ### 2. Test development by hand
 
@@ -56,6 +76,7 @@ In the description, list what is in the release and paste your manual test resul
 ### 4. Check both gates
 
 - [ ] The **QA** check on the pull request is green.
+- [ ] The **Release check** on the pull request is green. If it fails, its message says what to fix: a version that was already released, or a missing or out-of-date copy of the guide for a major release.
 - [ ] Your manual test results are in the pull request, and every item passed.
 
 ### 5. Merge
@@ -75,10 +96,16 @@ git push origin v0.1.0
 
 Check the tag before you push it. Release tags are protected and cannot be moved or deleted afterward.
 
-### 7. Optional: create a GitHub release
+Pushing the tag starts the **Release** workflow. It checks that the tag is on `sanctuary` and matches the manifest version, builds the extension package, and creates the release on GitHub with two files attached: the package (`.zip`) and the how-to-use guide for this version (`HOW_TO_USE_v0.1.0.md`). Open the **Actions** tab to watch it, then check the release under **Releases**.
+
+One-time setup for this workflow: on GitHub, open **Settings**, then **Actions**, then **General**, and under **Workflow permissions** choose **Read and write permissions**. Without it the workflow cannot create the release.
+
+### 7. If the Release workflow failed
+
+Read its error on the **Actions** tab. If the tag itself is right and only the workflow went wrong, create the release by hand:
 
 ```
-gh release create v0.1.0 --title "v0.1.0" --generate-notes
+gh release create v0.1.0 --title "v0.1.0" --generate-notes docs/HOW_TO_USE_LATEST.md
 ```
 
 ### 8. Bring development up to date

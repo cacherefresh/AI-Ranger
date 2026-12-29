@@ -52,7 +52,7 @@ Windows and Linux are both supported.
 
 ## Setup
 
-For a step-by-step guide to what works today, see [SETUP_INSTRUCTIONS_FOR_NEW_LAPTOP.md](SETUP_INSTRUCTIONS_FOR_NEW_LAPTOP.md).
+For a step-by-step guide to setting up a new laptop and using what works today, see [docs/HOW_TO_USE_LATEST.md](docs/HOW_TO_USE_LATEST.md). Guides for earlier major versions are in [docs/versions/](docs/versions/).
 
 The steps below are the planned steps for the finished product.
 
@@ -71,12 +71,13 @@ Recommended: run AI-Ranger under a dedicated local user account.
 ```
 AI-Ranger/
   README.md                          This file
-  SETUP_INSTRUCTIONS_FOR_NEW_LAPTOP.md  Step-by-step setup and use on a new laptop
   AGENTS.md                          Conventions for agents working in this repo
   CLAUDE.md                          Pointer to AGENTS.md for Claude Code
   LICENSE                            License
   docs/
     PLAN.md                          Full plan
+    HOW_TO_USE_LATEST.md             Setup and use, for the current version
+    versions/                        The how-to-use guide at each earlier major release
     handoffs/                        Briefs for work handed from one agent to another
     github-setup/
       branch-rules.json              Branch and tag rules

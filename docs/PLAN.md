@@ -32,6 +32,7 @@ The longer-term layout is a 2x2 quadrant:
 - `README.md`, `AGENTS.md`, `CLAUDE.md`, and `docs/` live at the repo root.
 - `docs/handoffs/` holds the written briefs for work handed from one agent to another.
 - `docs/github-setup/branch-rules.json` records the branch and tag rules.
+- `docs/HOW_TO_USE_LATEST.md` is the user's guide to setup and use for the current version. `docs/versions/` keeps a copy of it for each major release.
 - `HUMAN_DEVELOPER_INSTRUCTIONS/` holds the steps the human developer performs by hand.
 - `CacheRefresh-AI-Ranger-Fenrir/` holds the Firefox extension (Fenrir).
 - A Chrome extension is planned later and will get its own subfolder.

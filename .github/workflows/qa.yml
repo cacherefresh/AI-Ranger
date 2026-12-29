@@ -21,7 +21,8 @@ jobs:
         with:
           node-version: 22
 
-      # Covers the manifest (valid, version form, agreed permissions) and the
+      # Covers the manifest (valid, version form, agreed permissions), the
+      # how-to-use guide (names the same version as the manifest), and the
       # unit tests. The tests use only what ships with Node.
       - name: Unit tests
         run: node --test
@@ -31,3 +32,14 @@ jobs:
 
       - name: Build the package
         run: npx --yes web-ext@10.10.0 build --ignore-files tests
+
+  # A pull request into sanctuary is a release.
+  release-check:
+    name: Release check
+    if: github.base_ref == 'sanctuary'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: New version, and a major release has its how-to-use copy
+        run: bash .github/scripts/release-check.sh
