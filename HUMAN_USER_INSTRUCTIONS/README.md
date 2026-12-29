@@ -10,6 +10,7 @@ Do these once, in this order:
 | --- | --- | --- |
 | 1 | [1_set_up_laptop_with_lemonade.md](HUMAN_SETUP_INSTRUCTIONS/1_set_up_laptop_with_lemonade.md) | Lemonade Server running on your laptop, with a Google Gemma model. |
 | 2 | [2_set_up_firefox_extension.md](HUMAN_SETUP_INSTRUCTIONS/2_set_up_firefox_extension.md) | The Fenrir extension in Firefox, connected to that model. |
+| 3 | [3_connect_your_bot.md](HUMAN_SETUP_INSTRUCTIONS/3_connect_your_bot.md) | Your chat assistant's bot giving the instructions. |
 
 Together they take about 30 minutes, most of it waiting for the model to download.
 

@@ -16,5 +16,5 @@ Handoffs live in this folder and are named `NNNN-short-name.md`, where `NNNN` is
 ## Rules
 
 - Work only on the branch named in the handoff. Never push to `sanctuary` or any development branch, never merge, and never create, move, or delete tags.
-- Follow [AGENTS.md](../../AGENTS.md) and [branch-rules.json](../../docs/github-setup/branch-rules.json). If a handoff and AGENTS.md disagree, AGENTS.md wins, and the disagreement goes in the Claude report.
+- Follow [AGENTS.md](../../AGENTS.md) and [branch-rules.json](../../HUMAN_SYSOPS_INSTRUCTIONS/github-setup/branch-rules.json). If a handoff and AGENTS.md disagree, AGENTS.md wins, and the disagreement goes in the Claude report.
 - A handoff covers only the work it describes. Do not start later phases from it.

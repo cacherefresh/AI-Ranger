@@ -149,7 +149,7 @@ The commands below use `0.1.0` as an example. Replace it with your version.
 
 1. Bring `development` up to date. If `sanctuary` has commits that `development` lacks, open a pull request from `sanctuary` into `development` and merge it first.
 2. Create a feature branch from `development`, for example `feature/version-0-1-0`.
-3. Edit `"version"` in `CacheRefresh-AI-Ranger-Fenrir/manifest.json`, and the version named in `docs/HOW_TO_USE_LATEST.md`. A major release also needs a copy of the guide in `docs/versions/` (see [docs/versions/README.md](../versions/README.md)). For the first release, keep the existing version if it already has the version you want and has never been tagged.
+3. Edit `"version"` in `CacheRefresh-AI-Ranger-Fenrir/manifest.json`, and the version named in `docs/HOW_TO_USE_LATEST.md`. A major release also needs a copy of the guide in `docs/versions/` (see [docs/versions/README.md](../../docs/versions/README.md)). For the first release, keep the existing version if it already has the version you want and has never been tagged.
 4. The owner tests locally. Claude Code never pushes.
 5. Push the branch, open a pull request into `development`, review it, and merge it.
 

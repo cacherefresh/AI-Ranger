@@ -100,11 +100,11 @@ Check the tag before you push it. Release tags are protected and cannot be moved
 
 Pushing the tag starts the **Release** workflow. It checks that you pushed the tag, that the tag is annotated and on `sanctuary`, and that it matches the manifest version. Then it runs the tests, builds the extension package, and creates a **draft** release on GitHub with the package (`.zip`), the how-to-use guide for this version (`HOW_TO_USE_v0.1.0.md`), and their checksums (`SHA256SUMS`). Open the **Actions** tab to watch it.
 
-The release is not public until you check the draft under **Releases** and click **Publish release**. The steps are in [docs/github-setup/README.md](../docs/github-setup/README.md), under "Verify and publish the draft".
+The release is not public until you check the draft under **Releases** and click **Publish release**. The steps are in [HUMAN_SYSOPS_INSTRUCTIONS/github-setup/README.md](../HUMAN_SYSOPS_INSTRUCTIONS/github-setup/README.md), under "Verify and publish the draft".
 
 ### 7. If the Release workflow failed
 
-Read its error on the **Actions** tab, then follow "If something goes wrong" in [docs/github-setup/README.md](../docs/github-setup/README.md).
+Read its error on the **Actions** tab, then follow "If something goes wrong" in [HUMAN_SYSOPS_INSTRUCTIONS/github-setup/README.md](../HUMAN_SYSOPS_INSTRUCTIONS/github-setup/README.md).
 
 ### 8. Bring development up to date
 

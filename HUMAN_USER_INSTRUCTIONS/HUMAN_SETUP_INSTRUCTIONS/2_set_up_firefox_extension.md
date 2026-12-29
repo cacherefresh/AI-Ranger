@@ -61,19 +61,10 @@ If it says "Could not reach Lemonade", run `lemonade-server status` in a termina
 2. Click **Start**.
 3. Watch the summons window open the page. The steps appear in the panel under **Steps**, and the answer appears below them when the task ends.
 
-## Step 7: Connect your bot
-
-1. In the panel, click **How to set up and use**. Copy the text under "Connect your bot".
-2. In the bot window, paste it into the conversation and send it.
-3. Ask the bot: "Use AI-Ranger to go to example.com and tell me what the heading says."
-4. The instruction appears under **Queue** in the panel and runs. The result is put in the bot's chat box, and you press send.
-
-Reading the bot's replies has not been checked in a signed-in Grok conversation yet. If nothing reaches the queue, the rest still works with typed instructions.
-
 ## Done when
 
 - [ ] The panel shows **Bot tab** and **Summons window** as open.
 - [ ] **Check Lemonade** says "Connected" and a model is chosen.
 - [ ] The first task gave you an answer.
 
-Next: [how to use it day to day](../../docs/HOW_TO_USE_LATEST.md), including what each button does and what to do if something goes wrong.
+Next: [3_connect_your_bot.md](3_connect_your_bot.md).

@@ -12,6 +12,6 @@ Do the [setup](../README.md) first. Then, each time you want to use AI-Ranger:
 6. When a step submits, buys, sends, or signs in, it waits for you. Read the page, then click **Confirm to submit** to allow it or **Skip this step** to refuse it.
 7. Click **Stop** to end the task at any time.
 
-The first time in a conversation, paste the bot setup prompt from the help page so the bot knows how to mark instructions.
+In each new conversation, first paste the setup message from [3_connect_your_bot.md](../HUMAN_SETUP_INSTRUCTIONS/3_connect_your_bot.md), so the bot knows how to mark instructions.
 
 If a website needs a password or a code, type it yourself in the summons window.

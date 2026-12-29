@@ -4,7 +4,7 @@ Conventions for agents working in this repository. Read this before creating or 
 
 ## Branching
 
-The rules are recorded in [docs/github-setup/branch-rules.json](docs/github-setup/branch-rules.json).
+The rules are recorded in [HUMAN_SYSOPS_INSTRUCTIONS/github-setup/branch-rules.json](HUMAN_SYSOPS_INSTRUCTIONS/github-setup/branch-rules.json).
 
 - There is no `main` branch. `sanctuary` is the only long-lived production branch and the default branch.
 - Development branches (`development` or `development/<name>`) are created off `sanctuary`.
@@ -16,10 +16,11 @@ The rules are recorded in [docs/github-setup/branch-rules.json](docs/github-setu
 
 ## Repository layout
 
-- README and documentation live at the repo root and in `docs/`.
-- `docs/handoffs/` holds handoffs between agents. See "Agent handoffs" below.
+- `AI_DOCS_INSTRUCTIONS/` holds what agents work from: the plan (`PLAN.md`) and `handoffs/`, the handoffs between agents. See "Agent handoffs" below.
 - `HUMAN_USER_INSTRUCTIONS/` holds the steps a user follows to set the system up, numbered in the order to do them.
 - `docs/HOW_TO_USE_LATEST.md` is the user's guide to using the system day to day, and `docs/versions/` keeps its copies for earlier major releases. See "Keep the how-to-use guide current" below.
+- `HUMAN_SYSOPS_INSTRUCTIONS/` holds what the owner sets up on GitHub: branch rules, rulesets, the bot account, and tagging, in `github-setup/`.
+- Anything a person has to know or do goes in one of the `HUMAN_` folders. `docs/` holds only the how-to-use guide and its earlier versions.
 - `HUMAN_DEVELOPER_INSTRUCTIONS/` holds the steps the owner performs by hand. Keep these files current when a change affects installing, testing, merging, releasing, or listing the extension.
 - `CacheRefresh-AI-Ranger-Fenrir/` is the Firefox extension (Fenrir). It is plain JavaScript, HTML, and CSS with no build step. Its unit tests are in `tests/` and run with `node --test` from that folder.
 - `.github/workflows/qa.yml` runs the unit tests, the linter, and a package build on every pull request, plus a release check on pull requests into `sanctuary`.
@@ -29,10 +30,9 @@ The rules are recorded in [docs/github-setup/branch-rules.json](docs/github-setu
 
 ## Keep the how-to-use guide current
 
-User instructions live in five places, each with its own job:
+User instructions live in four places, each with its own job:
 
-- [HUMAN_USER_INSTRUCTIONS/HUMAN_SETUP_INSTRUCTIONS/](HUMAN_USER_INSTRUCTIONS/HUMAN_SETUP_INSTRUCTIONS/): setup only, in numbered files.
-- [docs/BOT_SETUP_PROMPT.md](docs/BOT_SETUP_PROMPT.md): the text the user pastes to teach their bot the instruction format. The help page repeats it word for word, and a unit test checks that.
+- [HUMAN_USER_INSTRUCTIONS/HUMAN_SETUP_INSTRUCTIONS/](HUMAN_USER_INSTRUCTIONS/HUMAN_SETUP_INSTRUCTIONS/): setup only, in numbered files. The help page repeats the bot setup message from `3_connect_your_bot.md` word for word, and a unit test checks that.
 - [docs/HOW_TO_USE_LATEST.md](docs/HOW_TO_USE_LATEST.md): everything after setup, such as the controls, troubleshooting, updating, and removing. This is "the guide" below.
 - [HUMAN_USER_INSTRUCTIONS/HUMAN_USE_INSTRUCTIONS/](HUMAN_USER_INSTRUCTIONS/HUMAN_USE_INSTRUCTIONS/README.md): the quick steps for each use. Keep it to one short list.
 - `src/help/help.html` in the extension: a short version of the setup files and the guide, opened from the top of the panel.
@@ -99,19 +99,19 @@ If it does, use it. Write new code only for what none of these provide, and do n
 
 - Never commit secrets, passwords, tokens, keys, or `.env` files.
 - Never commit anything describing the owner's network topology.
-- Do not list the owner's computer hardware. The only hardware in this repo is the suggested minimum and recommended hardware in [docs/PLAN.md](docs/PLAN.md).
+- Do not list the owner's computer hardware. The only hardware in this repo is the suggested minimum and recommended hardware in [AI_DOCS_INSTRUCTIONS/PLAN.md](AI_DOCS_INSTRUCTIONS/PLAN.md).
 
 ## Build stage
 
-Phases 1 to 10 and 12 are built. Phase 11, listing on Firefox Add-ons, is done by the owner. Build further extension work only when the owner asks for it or hands it off through [docs/handoffs/](docs/handoffs/). See [docs/PLAN.md](docs/PLAN.md) for the phases and where each one stands.
+Phases 1 to 10 and 12 are built. Phase 11, listing on Firefox Add-ons, is done by the owner. Build further extension work only when the owner asks for it or hands it off through [AI_DOCS_INSTRUCTIONS/handoffs/](AI_DOCS_INSTRUCTIONS/handoffs/). See [AI_DOCS_INSTRUCTIONS/PLAN.md](AI_DOCS_INSTRUCTIONS/PLAN.md) for the phases and where each one stands.
 
 ## Agent handoffs (Grok and Claude)
 
 The owner may have the Grok lead engineer plan a piece of work and have Claude Code build it. Handoffs make that split clear to both.
 
-- A handoff is a written brief from the Grok lead engineer to Claude Code: "here is what I was going to do; Claude, do it." It lives in [docs/handoffs/](docs/handoffs/) and is named `NNNN-short-name.md`. See [docs/handoffs/README.md](docs/handoffs/README.md).
+- A handoff is a written brief from the Grok lead engineer to Claude Code: "here is what I was going to do; Claude, do it." It lives in [AI_DOCS_INSTRUCTIONS/handoffs/](AI_DOCS_INSTRUCTIONS/handoffs/) and is named `NNNN-short-name.md`. See [AI_DOCS_INSTRUCTIONS/handoffs/README.md](AI_DOCS_INSTRUCTIONS/handoffs/README.md).
 - The Grok lead engineer writes the handoff on a `feature/` or `bugfix/` branch created off a development branch.
-- Claude Code builds the work on that same branch, following the handoff, this file, and [docs/github-setup/branch-rules.json](docs/github-setup/branch-rules.json).
+- Claude Code builds the work on that same branch, following the handoff, this file, and [HUMAN_SYSOPS_INSTRUCTIONS/github-setup/branch-rules.json](HUMAN_SYSOPS_INSTRUCTIONS/github-setup/branch-rules.json).
 - Claude Code then records what it did, how it checked the work, and any deviations in the "Claude report" section at the bottom of the handoff, and pushes to the same branch.
 - A pull request from the feature branch into its development branch is then opened for the owner to review and merge manually.
 - A handoff covers only the work it describes. Later phases need their own handoff or the owner's go-ahead.

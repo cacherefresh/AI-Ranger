@@ -83,4 +83,4 @@ Notes:
 - The page driver reads and drives the top page only. Content inside frames is not reached yet.
 - The add-on id in the manifest is `ai-ranger-summon-fenrir@cacherefresh.com`. It cannot be changed once the extension is listed.
 
-See [../docs/PLAN.md](../docs/PLAN.md) for the full plan. Each phase is built when the owner hands it off.
+See [../AI_DOCS_INSTRUCTIONS/PLAN.md](../AI_DOCS_INSTRUCTIONS/PLAN.md) for the full plan. Each phase is built when the owner hands it off.

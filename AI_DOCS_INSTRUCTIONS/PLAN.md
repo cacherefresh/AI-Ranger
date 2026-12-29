@@ -1,6 +1,6 @@
 # AI-Ranger Plan
 
-Status: building has started. Phases 1 to 5 are done. The user can activate the extension, type an instruction in the panel, and have the local model drive the summons tab, with every submit waiting for the user's click. The bot tab is not read yet (phase 6). Each later phase is built when the owner hands it off, for example through a handoff in [docs/handoffs/](handoffs/). Section 8 shows where each phase stands.
+Status: phases 1 to 10 and 12 are built. Phase 11, the Firefox Add-ons listing, is the owner's. Reading the bot's replies on the real Grok and Meta AI sites has not been checked yet. See section 8.
 
 ## 1. Goal
 
@@ -30,9 +30,9 @@ The longer-term layout is a 2x2 quadrant:
 ## 2. Repository layout
 
 - `README.md`, `AGENTS.md`, `CLAUDE.md`, and `docs/` live at the repo root.
-- `docs/handoffs/` holds the written briefs for work handed from one agent to another.
-- `docs/github-setup/branch-rules.json` records the branch and tag rules.
-- `HUMAN_USER_INSTRUCTIONS/` holds the user's setup steps: the laptop with Lemonade, then the Firefox extension. The extension has a short version on its own help page.
+- `AI_DOCS_INSTRUCTIONS/handoffs/` holds the written briefs for work handed from one agent to another.
+- `HUMAN_SYSOPS_INSTRUCTIONS/github-setup/branch-rules.json` records the branch and tag rules.
+- `HUMAN_USER_INSTRUCTIONS/` holds the user's setup steps: the laptop with Lemonade, the Firefox extension, then the bot. The extension has a short version on its own help page.
 - `docs/HOW_TO_USE_LATEST.md` is the user's guide to day-to-day use for the current version. `docs/versions/` keeps a copy of it for each major release.
 - `HUMAN_DEVELOPER_INSTRUCTIONS/` holds the steps the human developer performs by hand.
 - `CacheRefresh-AI-Ranger-Fenrir/` holds the Firefox extension (Fenrir).
@@ -156,7 +156,7 @@ Rules:
 - A block that appears while the bot tab is open starts by itself when its turn comes. A block that was already in the conversation when the bot tab loaded joins the queue on hold, and runs only after the user clicks to run it. This stops old instructions from running when a conversation is opened or reloaded.
 - For platforms that do not show code blocks, the fallback markers are a line containing `[[RANGER]]` before the instruction and `[[/RANGER]]` after it.
 
-The user teaches their bot this format once, by pasting a short setup prompt into the conversation. The prompt is [BOT_SETUP_PROMPT.md](BOT_SETUP_PROMPT.md), and the help page repeats it.
+The user teaches their bot this format once, by pasting a short setup prompt into the conversation. The prompt is in [3_connect_your_bot.md](../HUMAN_USER_INSTRUCTIONS/HUMAN_SETUP_INSTRUCTIONS/3_connect_your_bot.md), and the help page repeats it.
 
 ### Reporting back to the bot
 

@@ -6,12 +6,13 @@ Your bot, or you, give an instruction, and a model running on your laptop carrie
 
 ## Set it up first
 
-Setup is in two files in the `HUMAN_USER_INSTRUCTIONS/HUMAN_SETUP_INSTRUCTIONS/` folder of the AI-Ranger repository. Do them once, in this order:
+Setup is in three files in the `HUMAN_USER_INSTRUCTIONS/HUMAN_SETUP_INSTRUCTIONS/` folder of the AI-Ranger repository. Do them once, in this order:
 
 1. `1_set_up_laptop_with_lemonade.md`: Lemonade Server and a model.
 2. `2_set_up_firefox_extension.md`: Firefox and the extension.
+3. `3_connect_your_bot.md`: teaching your bot to give instructions.
 
-Both are also inside the extension: click **How to set up and use** at the top of the panel.
+They are also inside the extension: click **How to set up and use** at the top of the panel.
 
 ## What you see
 
@@ -39,7 +40,7 @@ Not checked yet on the real sites:
 
 ## Working with your bot
 
-1. In the bot window, paste the setup prompt into the conversation and send it. The prompt is on the help page (**How to set up and use** at the top of the panel) and in `docs/BOT_SETUP_PROMPT.md`.
+1. In the bot window, paste the setup prompt into the conversation and send it. The prompt is on the help page (**How to set up and use** at the top of the panel) and in the setup file `3_connect_your_bot.md`.
 2. Ask the bot for something on a website. It replies with an instruction in a block labeled "ranger".
 3. The instruction appears under **Queue** in the panel and starts by itself when its tab is free. A moving dotted line runs from **Bots** to the tab it is driving.
 4. When the task ends, the result is put in the bot's chat box, starting with "AI-Ranger result". Read it and press send yourself.
@@ -179,6 +180,6 @@ To see error details: on `about:debugging#/runtime/this-firefox`, click **Inspec
 In the `AI-Ranger` folder:
 
 - `HUMAN_USER_INSTRUCTIONS/` has the setup steps.
-- `README.md` and `docs/PLAN.md` say what the project is and where it is going.
+- `README.md` and `AI_DOCS_INSTRUCTIONS/PLAN.md` say what the project is and where it is going.
 - `docs/versions/` has this guide as it was for earlier major versions.
 - `HUMAN_DEVELOPER_INSTRUCTIONS/` has the testing and release steps for the developer.

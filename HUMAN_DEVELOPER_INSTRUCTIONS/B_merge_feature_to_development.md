@@ -23,7 +23,7 @@ Check that:
 
 ## 2. Test it
 
-If the branch was built from a handoff, read the "Claude report" at the bottom of the handoff file in `docs/handoffs/`. It lists what was done, how it was checked, and any open questions.
+If the branch was built from a handoff, read the "Claude report" at the bottom of the handoff file in `AI_DOCS_INSTRUCTIONS/handoffs/`. It lists what was done, how it was checked, and any open questions.
 
 If the branch changes the extension, load it and run the manual checklist in [A](A_install_and_test_firefox_extension.md). A branch that only changes documents needs a read-through.
 
