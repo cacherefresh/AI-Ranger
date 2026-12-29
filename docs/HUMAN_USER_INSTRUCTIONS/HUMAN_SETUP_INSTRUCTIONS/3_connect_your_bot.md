@@ -44,4 +44,4 @@ Reading the bot's replies has not been checked in a signed-in Grok conversation 
 - [ ] A bot instruction appeared under **Queue** and ran.
 - [ ] The result appeared in the bot's chat box, and was not sent until you sent it.
 
-Next: [how to use it day to day](../../docs/HOW_TO_USE_LATEST.md), including what each button does and what to do if something goes wrong.
+Next: [how to use it day to day](../../HOW_TO_USE_LATEST.md), including what each button does and what to do if something goes wrong.

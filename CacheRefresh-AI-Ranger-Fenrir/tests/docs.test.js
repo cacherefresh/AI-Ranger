@@ -26,7 +26,7 @@ test('docs/versions holds only major-release copies of the guide', () => {
 });
 
 const read = (path) => readFileSync(new URL(path, repo), 'utf8');
-const SETUP = 'HUMAN_USER_INSTRUCTIONS/HUMAN_SETUP_INSTRUCTIONS/';
+const SETUP = 'docs/HUMAN_USER_INSTRUCTIONS/HUMAN_SETUP_INSTRUCTIONS/';
 const setup = readdirSync(new URL(SETUP, repo)).map((name) => read(SETUP + name)).join('\n');
 const help = read('CacheRefresh-AI-Ranger-Fenrir/src/help/help.html');
 const panel = read('CacheRefresh-AI-Ranger-Fenrir/src/sidebar/sidebar.html');
@@ -48,7 +48,7 @@ test('the help page and the guide explain every task button in the panel', () =>
 });
 
 test('the help page carries the bot setup prompt word for word', () => {
-  const prompt = /```text\n([\s\S]+?)\n```/.exec(read('HUMAN_USER_INSTRUCTIONS/HUMAN_SETUP_INSTRUCTIONS/3_connect_your_bot.md'))[1];
+  const prompt = /```text\n([\s\S]+?)\n```/.exec(read('docs/HUMAN_USER_INSTRUCTIONS/HUMAN_SETUP_INSTRUCTIONS/3_connect_your_bot.md'))[1];
   const shown = /<pre id="bot-prompt">([\s\S]+?)<\/pre>/.exec(help)[1];
   assert.equal(shown, prompt);
   assert.ok(!/```\s*ranger/.test(prompt), 'the prompt itself must not contain a block that could run');

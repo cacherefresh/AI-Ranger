@@ -4,7 +4,7 @@ This folder records how the repository is protected on GitHub and how the human 
 
 - [branch-rules.json](branch-rules.json): the branch, tag, and bot rules.
 - [rulesets/](rulesets/): GitHub ruleset files that the owner imports by hand.
-- [../../.github/workflows/](../../.github/workflows/): the CI and release workflows.
+- [.github/workflows/](../../../.github/workflows/): the CI and release workflows.
 
 Committing ruleset files does not change GitHub settings. Only the owner creates or changes rulesets, GitHub Apps, and repository settings.
 
@@ -83,16 +83,16 @@ These files do not require status checks yet, because GitHub lists a check only 
 
 | Workflow | Runs when | What it does |
 | --- | --- | --- |
-| [CI](../../.github/workflows/ci.yml) | A pull request is opened or updated against `development`, `development/**`, or `sanctuary` | Checks that the pull request follows the branch model, validates `CacheRefresh-AI-Ranger-Fenrir/manifest.json`, and runs `web-ext lint`. |
-| [Release](../../.github/workflows/release.yml) | A tag matching `v*.*.*` is pushed | Verifies the tag and builds an unsigned zip, then creates a draft GitHub Release. |
+| [CI](../../../.github/workflows/ci.yml) | A pull request is opened or updated against `development`, `development/**`, or `sanctuary` | Checks that the pull request follows the branch model, validates `CacheRefresh-AI-Ranger-Fenrir/manifest.json`, and runs `web-ext lint`. |
+| [Release](../../../.github/workflows/release.yml) | A tag matching `v*.*.*` is pushed | Verifies the tag and builds an unsigned zip, then creates a draft GitHub Release. |
 
-Manifest validation is in [validate-manifest.cjs](../../.github/scripts/validate-manifest.cjs). It checks that the file is valid JSON, uses Manifest V3, has a name, and has a version in the form `X.Y.Z`. If the manifest does not exist yet, CI skips the extension checks and succeeds. Lint errors fail the run. Lint warnings are shown but do not fail it.
+Manifest validation is in [validate-manifest.cjs](../../../.github/scripts/validate-manifest.cjs). It checks that the file is valid JSON, uses Manifest V3, has a name, and has a version in the form `X.Y.Z`. If the manifest does not exist yet, CI skips the extension checks and succeeds. Lint errors fail the run. Lint warnings are shown but do not fail it.
 
 The release workflow uses the workflow file stored in the tagged commit. It must therefore be on `sanctuary` before the first release tag. Merging this setup into `development` and then into `sanctuary` through pull requests puts both workflows on both branches. Merging alone does not create a release.
 
 Neither workflow signs the extension or publishes to addons.mozilla.org or the Chrome Web Store. Neither needs a stored secret. CI and the release build job have only `contents: read`. Only the final release job has `contents: write`, using the temporary `GITHUB_TOKEN`, to create the draft release and attach files.
 
-The [QA](../../.github/workflows/qa.yml) workflow is separate. It runs the unit tests, including the submit guard tests, and a package build on every pull request, plus a release check on pull requests into `sanctuary`.
+The [QA](../../../.github/workflows/qa.yml) workflow is separate. It runs the unit tests, including the submit guard tests, and a package build on every pull request, plus a release check on pull requests into `sanctuary`.
 
 ### Run the checks locally
 
@@ -149,7 +149,7 @@ The commands below use `0.1.0` as an example. Replace it with your version.
 
 1. Bring `development` up to date. If `sanctuary` has commits that `development` lacks, open a pull request from `sanctuary` into `development` and merge it first.
 2. Create a feature branch from `development`, for example `feature/version-0-1-0`.
-3. Edit `"version"` in `CacheRefresh-AI-Ranger-Fenrir/manifest.json`, and the version named in `docs/HOW_TO_USE_LATEST.md`. A major release also needs a copy of the guide in `docs/versions/` (see [docs/versions/README.md](../../docs/versions/README.md)). For the first release, keep the existing version if it already has the version you want and has never been tagged.
+3. Edit `"version"` in `CacheRefresh-AI-Ranger-Fenrir/manifest.json`, and the version named in `docs/HOW_TO_USE_LATEST.md`. A major release also needs a copy of the guide in `docs/versions/` (see [docs/versions/README.md](../../versions/README.md)). For the first release, keep the existing version if it already has the version you want and has never been tagged.
 4. The owner tests locally. Claude Code never pushes.
 5. Push the branch, open a pull request into `development`, review it, and merge it.
 
@@ -241,4 +241,4 @@ Never move, delete, or force push a release tag, and never reuse its version.
 
 ## License
 
-The current license is the one in [LICENSE](../../LICENSE) at the repository root. The project is intended as non-commercial work under PolyForm Noncommercial 1.0.0. Only the owner decides when to change the license.
+The current license is the one in [LICENSE](../../../LICENSE) at the repository root. The project is intended as non-commercial work under PolyForm Noncommercial 1.0.0. Only the owner decides when to change the license.

@@ -30,15 +30,15 @@ The longer-term layout is a 2x2 quadrant:
 ## 2. Repository layout
 
 - `README.md`, `AGENTS.md`, `CLAUDE.md`, and `docs/` live at the repo root.
-- `AI_DOCS_INSTRUCTIONS/handoffs/` holds the written briefs for work handed from one agent to another.
-- `HUMAN_SYSOPS_INSTRUCTIONS/github-setup/branch-rules.json` records the branch and tag rules.
-- `HUMAN_USER_INSTRUCTIONS/` holds the user's setup steps: the laptop with Lemonade, the Firefox extension, then the bot. The extension has a short version on its own help page.
+- `docs/AI_DOCS_INSTRUCTIONS/handoffs/` holds the written briefs for work handed from one agent to another.
+- `docs/HUMAN_SYSOPS_INSTRUCTIONS/github-setup/branch-rules.json` records the branch and tag rules.
+- `docs/HUMAN_USER_INSTRUCTIONS/` holds the user's setup steps: the laptop with Lemonade, the Firefox extension, then the bot. The extension has a short version on its own help page.
 - `docs/HOW_TO_USE_LATEST.md` is the user's guide to day-to-day use for the current version. `docs/versions/` keeps a copy of it for each major release.
 - `HUMAN_DEVELOPER_INSTRUCTIONS/` holds the steps the human developer performs by hand.
 - `CacheRefresh-AI-Ranger-Fenrir/` holds the Firefox extension (Fenrir).
 - A Chrome extension is planned later and will get its own subfolder.
 
-The branch and tag rules are summarized in [AGENTS.md](../AGENTS.md).
+The branch and tag rules are summarized in [AGENTS.md](../../AGENTS.md).
 
 ## 3. Roles
 
@@ -235,7 +235,7 @@ Operating system: Windows or Linux. The extension itself does not depend on the 
 | 8 | Second adapter | Built, not checked on the live site. A Meta AI entry, and "Another assistant", which the user describes with a web address and selectors. |
 | 9 | Several driving tabs | Built. Up to four tabs in the summons container, one task each. A block names its tab with a first line such as `tab: 2`. |
 | 10 | Quadrant layout | Built. **Arrange windows** tiles the four windows. Desktops that do not let programs place windows only get the sizes. |
-| 11 | Listing on Firefox Add-ons | See [HUMAN_DEVELOPER_INSTRUCTIONS/D_list_on_firefox_addons.md](../HUMAN_DEVELOPER_INSTRUCTIONS/D_list_on_firefox_addons.md). |
+| 11 | Listing on Firefox Add-ons | See [HUMAN_DEVELOPER_INSTRUCTIONS/D_list_on_firefox_addons.md](../../HUMAN_DEVELOPER_INSTRUCTIONS/D_list_on_firefox_addons.md). |
 | 12 | Control panel | Built, first version. The panel shows the bot, the queue, the driven tabs, and Lemonade with its model and memory settings, and it draws a moving beam from the bots to each tab a bot task drives. In the quadrant layout it has a window of its own. It shows the one bot tab, not a list of several bots. |
 | Later | Chrome port | Chrome extension in its own subfolder. |
 

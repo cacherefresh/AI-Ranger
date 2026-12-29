@@ -1,6 +1,6 @@
 # Quick use steps
 
-> Placeholder: this is the short version. It will grow as the extension is built. The full guide is [docs/HOW_TO_USE_LATEST.md](../../docs/HOW_TO_USE_LATEST.md).
+> Placeholder: this is the short version. It will grow as the extension is built. The full guide is [docs/HOW_TO_USE_LATEST.md](../../HOW_TO_USE_LATEST.md).
 
 Do the [setup](../README.md) first. Then, each time you want to use AI-Ranger:
 

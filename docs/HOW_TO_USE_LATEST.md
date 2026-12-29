@@ -6,7 +6,7 @@ Your bot, or you, give an instruction, and a model running on your laptop carrie
 
 ## Set it up first
 
-Setup is in three files in the `HUMAN_USER_INSTRUCTIONS/HUMAN_SETUP_INSTRUCTIONS/` folder of the AI-Ranger repository. Do them once, in this order:
+Setup is in three files in the `docs/HUMAN_USER_INSTRUCTIONS/HUMAN_SETUP_INSTRUCTIONS/` folder of the AI-Ranger repository. Do them once, in this order:
 
 1. `1_set_up_laptop_with_lemonade.md`: Lemonade Server and a model.
 2. `2_set_up_firefox_extension.md`: Firefox and the extension.
@@ -179,7 +179,7 @@ To see error details: on `about:debugging#/runtime/this-firefox`, click **Inspec
 
 In the `AI-Ranger` folder:
 
-- `HUMAN_USER_INSTRUCTIONS/` has the setup steps.
-- `README.md` and `AI_DOCS_INSTRUCTIONS/PLAN.md` say what the project is and where it is going.
+- `docs/HUMAN_USER_INSTRUCTIONS/` has the setup steps.
+- `README.md` and `docs/AI_DOCS_INSTRUCTIONS/PLAN.md` say what the project is and where it is going.
 - `docs/versions/` has this guide as it was for earlier major versions.
 - `HUMAN_DEVELOPER_INSTRUCTIONS/` has the testing and release steps for the developer.
