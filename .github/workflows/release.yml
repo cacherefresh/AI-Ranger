@@ -1,0 +1,150 @@
+name: Release
+
+# Only the repository owner creates and pushes release tags.
+# This workflow builds an unsigned zip and creates a draft GitHub Release.
+# It does not sign the extension and does not publish to any extension store.
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  EXTENSION_DIR: CacheRefresh-AI-Ranger-Fenrir
+  WEB_EXT_VERSION: "10.10.0"
+
+jobs:
+  build:
+    name: Verify and build unsigned zip
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    outputs:
+      version: ${{ steps.verify.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Verify tag, sanctuary commit, and manifest version
+        id: verify
+        env:
+          TAG: ${{ github.ref_name }}
+          TAG_ACTOR: ${{ github.actor }}
+          RERUN_ACTOR: ${{ github.triggering_actor }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          if [[ "$TAG_ACTOR" != "$OWNER" || "$RERUN_ACTOR" != "$OWNER" ]]; then
+            echo "::error::Only the repository owner can create or rerun a release."
+            exit 1
+          fi
+          if [[ ! "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::Release tags must have the form vX.Y.Z, for example v0.1.0."
+            exit 1
+          fi
+
+          git fetch --no-tags origin '+refs/heads/sanctuary:refs/remotes/origin/sanctuary' "+refs/tags/$TAG:refs/tags/$TAG"
+          if [[ "$(git cat-file -t "refs/tags/$TAG")" != "tag" ]]; then
+            echo "::error::$TAG is not an annotated tag. Create release tags with git tag -a."
+            exit 1
+          fi
+
+          commit="$(git rev-parse "refs/tags/$TAG^{commit}")"
+          if [[ "$commit" != "$(git rev-parse HEAD)" ]]; then
+            echo "::error::The checked out commit is not the commit that $TAG points to."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$commit" refs/remotes/origin/sanctuary; then
+            echo "::error::$TAG points to $commit, which is not on sanctuary."
+            exit 1
+          fi
+
+          node .github/scripts/validate-manifest.cjs "$TAG"
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Install web-ext
+        run: npm install --global --ignore-scripts --no-audit --no-fund "web-ext@$WEB_EXT_VERSION"
+
+      - name: Lint extension
+        run: npx web-ext lint --source-dir CacheRefresh-AI-Ranger-Fenrir
+
+      - name: Build unsigned zip
+        run: |
+          set -euo pipefail
+          version="$(node -p 'require("./" + process.env.EXTENSION_DIR + "/manifest.json").version')"
+          mkdir -p "$RUNNER_TEMP/release"
+          zipname="cacherefresh-ai-ranger-fenrir-v$version.zip"
+          npx web-ext build \
+            --source-dir CacheRefresh-AI-Ranger-Fenrir \
+            --artifacts-dir "$RUNNER_TEMP/release" \
+            --filename "$zipname" \
+            --ignore-files '.env' '.env.*' '**/*.pem' '**/*.key'
+
+          unzip -p "$RUNNER_TEMP/release/$zipname" manifest.json > "$RUNNER_TEMP/zipped-manifest.json"
+          node -e '
+            const fs = require("fs");
+            const m = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+            if ("v" + m.version !== process.argv[2]) {
+              console.error("::error::The zip manifest version does not match the tag.");
+              process.exit(1);
+            }
+          ' "$RUNNER_TEMP/zipped-manifest.json" "$GITHUB_REF_NAME"
+          cd "$RUNNER_TEMP/release"
+          sha256sum "$zipname" > SHA256SUMS
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: unsigned-extension
+          path: ${{ runner.temp }}/release/
+          if-no-files-found: error
+          retention-days: 7
+
+  draft-release:
+    name: Create draft GitHub Release
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: unsigned-extension
+          path: release/
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.build.outputs.version }}
+        working-directory: release
+        run: |
+          set -euo pipefail
+          sha256sum --check SHA256SUMS
+          zipname="cacherefresh-ai-ranger-fenrir-v$VERSION.zip"
+          gh release create "$TAG" "$zipname" SHA256SUMS \
+            --draft \
+            --verify-tag \
+            --title "$TAG" \
+            --generate-notes \
+            --notes "Unsigned Firefox extension for testing. Load the extracted manifest.json as a temporary add-on in Firefox."
