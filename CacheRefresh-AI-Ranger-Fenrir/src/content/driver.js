@@ -12,6 +12,7 @@
     '[contenteditable=true], [onclick], [role=button], [role=link], [role=checkbox], [role=radio], ' +
     '[role=tab], [role=menuitem], [role=option], [role=switch], [role=combobox], [role=textbox]';
   const MAX_ELEMENTS = 150;
+  const MAX_TEXT = 1500;
   const GUARD_MS = 1000;
 
   // Element ids stay the same for as long as the element lives on the page.
@@ -99,7 +100,8 @@
       title: document.title,
       elements: visible.slice(0, MAX_ELEMENTS).map((el) => describe(el, sensitive)),
       more: Math.max(0, visible.length - MAX_ELEMENTS),
-      text: clean(document.body?.innerText, 1500),
+      text: clean(document.body?.innerText, MAX_TEXT),
+      textCut: clean(document.body?.innerText, MAX_TEXT + 1).length > MAX_TEXT,
     };
   }
 
@@ -131,7 +133,7 @@
     const el = action.element ? elements.get(action.element)?.deref() : null;
     if (action.element && !el?.isConnected) return { error: 'the element is no longer on the page' };
 
-    if (action.name === 'read') return { text: clean((el ?? document.body).innerText, 4000) };
+    if (action.name === 'read') return { text: clean(document.body.innerText, 4000) };
     if (action.name === 'scroll') {
       const page = innerHeight * 0.8 * (action.amount || 1);
       const top = { up: -page, down: page, top: -document.documentElement.scrollHeight, bottom: document.documentElement.scrollHeight };

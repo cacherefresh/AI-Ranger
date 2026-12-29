@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { askModel, checkEndpoint, isAllowedModel, listModels } from '../src/controller/model.js';
-import { buildMessages, parseAction } from '../src/controller/actions.js';
+import { buildMessages, parseAction, replyFormat } from '../src/controller/actions.js';
 
 const reply = (body, status = 200) => new Response(JSON.stringify(body), { status });
 const snap = { url: 'https://example.com/', title: 'Example', elements: [{ id: 'e1', role: 'button', name: 'Go' }], text: 'Hello' };
@@ -25,19 +25,15 @@ test('listing models keeps only allowed ones, Gemma first', async () => {
   assert.deepEqual(await listModels('http://localhost:13305/api/v1', fetch), ['Gemma-3-4b-it-GGUF', 'Phi-4-mini-GGUF']);
 });
 
-test('a tool call becomes an action', () => {
-  const message = { tool_calls: [{ function: { name: 'type', arguments: '{"element":"e4","text":"hello"}' } }] };
-  assert.deepEqual(parseAction(message), { name: 'type', element: 'e4', text: 'hello' });
-});
-
 test('a JSON reply becomes an action, with or without surrounding text', () => {
   assert.deepEqual(parseAction({ content: '{"action":"click","element":"e2"}' }), { name: 'click', element: 'e2' });
   assert.deepEqual(parseAction({ content: 'Sure.\n```json\n{"action": "done", "summary": "Finished"}\n```' }), { name: 'done', summary: 'Finished' });
-  assert.deepEqual(parseAction({ content: '{"name":"scroll","arguments":{"direction":"down"}}' }), { name: 'scroll', direction: 'down' });
 });
 
 test('a web address without a scheme gets https', () => {
   assert.equal(parseAction({ content: '{"action":"navigate","url":"example.com/contact"}' }).url, 'https://example.com/contact');
+  assert.equal(parseAction({ content: '{"action":"navigate","url":"localhost:8000/form"}' }).url, 'http://localhost:8000/form');
+  assert.equal(parseAction({ content: '{"action":"navigate","url":"javascript:alert(1)"}' }).url, 'javascript:alert(1)');
 });
 
 test('replies that are not a valid action are rejected as invalid', () => {
@@ -56,24 +52,37 @@ test('the prompt marks the page as untrusted data and hides private fields', () 
   assert.match(user.content, /1\. click button "Go" -> ok/);
 });
 
-test('asking the model sends tools, and falls back to a JSON reply when tools are refused', async () => {
-  const requests = [];
+test('asking the model sends the page and the reply format, and returns the action', async () => {
+  let request;
   const fetch = async (url, options) => {
-    const body = JSON.parse(options.body);
-    requests.push({ url, body });
-    if (body.tools) return reply({ error: 'tools are not supported' }, 400);
+    request = { url, body: JSON.parse(options.body) };
     return reply({ choices: [{ message: { content: '{"action":"click","element":"e1"}' } }] });
   };
-  const ask = () => askModel({ endpoint: 'http://localhost:13305/api/v1', model: 'Gemma-3-4b-it-GGUF', instruction: 'Go', snap, history: [], signal: new AbortController().signal, fetch });
+  const action = await askModel({ endpoint: 'http://localhost:13305/api/v1', model: 'Gemma-3-4b-it-GGUF', instruction: 'Go', snap, history: [], signal: new AbortController().signal, fetch });
+  assert.deepEqual(action, { name: 'click', element: 'e1' });
+  assert.equal(request.url, 'http://localhost:13305/api/v1/chat/completions');
+  assert.match(request.body.messages[0].content, /Reply with one JSON object/);
+  assert.deepEqual(request.body.response_format, replyFormat(snap));
+});
 
-  assert.deepEqual(await ask(), { name: 'click', element: 'e1' });
-  assert.equal(requests[0].url, 'http://localhost:13305/api/v1/chat/completions');
-  assert.ok(requests[0].body.tools);
-  assert.equal(requests[1].body.tools, undefined);
-  assert.match(requests[1].body.messages[0].content, /Reply with one JSON object/);
-
-  await ask();
-  assert.equal(requests.length, 3, 'tools are not tried again');
+test('the reply format offers only elements the action can use', () => {
+  const elements = [
+    { id: 'e1', role: 'textbox', name: 'Name' },
+    { id: 'e2', role: 'textbox', name: 'Password', sensitive: true },
+    { id: 'e3', role: 'button', name: 'Send' },
+    { id: 'e4', role: 'button', name: 'Old', disabled: true },
+    { id: 'e5', role: 'list', name: 'Topic' },
+  ];
+  const offered = (page, history) => Object.fromEntries(replyFormat(page, history).json_schema.schema.anyOf.map((s) => [s.properties.action.const, s.properties.element?.enum]));
+  for (const { properties } of replyFormat({ elements }).json_schema.schema.anyOf) {
+    assert.equal(Object.keys(properties).sort()[0], 'about', 'the model writes "about" before it chooses');
+  }
+  assert.deepEqual(offered({ elements }).type, ['e1', 'e5']);
+  assert.deepEqual(offered({ elements }).click, ['e1', 'e2', 'e3']);
+  assert.ok(!('read' in offered({ elements })) && 'read' in offered({ elements, textCut: true }));
+  assert.ok('wait' in offered({ elements }) && !('wait' in offered({ elements }, [{ text: 'wait' }])));
+  const empty = offered({ elements: [] });
+  assert.ok(!('click' in empty) && !('type' in empty) && 'navigate' in empty && 'done' in empty);
 });
 
 test('a blocked model is never called', async () => {

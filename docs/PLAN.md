@@ -71,7 +71,7 @@ The repo is white-labeled and uses placeholder role names, so it works for anyon
 - **Panel:** a sidebar that shows the current instruction, progress, and the approval controls. It also has a box where the user can type an instruction directly, which is how the driving loop is tested before the bot tab is connected.
 - **Bot tab adapter:** reads instructions from the bot tab. One adapter per assistant platform.
 - **Controller:** the action loop runs inside the panel, not in the background script. The manual controls are therefore on screen whenever a task runs, and closing the panel stops the task.
-- **Local model:** the controller asks the local model, served by Lemonade, what to do next. It tries tool calling first and falls back to asking for a JSON reply if the model refuses tools.
+- **Local model:** the controller asks the local model, served by Lemonade, what to do next. It asks for a JSON reply in a fixed format, which Lemonade enforces. It does not use tool calling, because Gemma 3 accepts tools through Lemonade but answers in plain text.
 - **Driving tab content script:** reads the page (DOM plus ARIA roles and labels) and performs click, type, scroll, and read actions.
 - **Containers:** two containers (`contextualIdentities` / `cookieStoreId`), one for the bot tab and one for the driven tabs. See "Two containers" below.
 - **Summons window:** driven tabs open in their own browser window, apart from the bot tab's window.
@@ -164,13 +164,13 @@ When a task finishes, pauses, or fails, the extension writes a short result summ
 1. Take the next instruction from the queue (a marked block from the bot tab, or text typed in the panel).
 2. Read the driving tab: a compact view of interactive elements, each with a stable element id.
 3. Send the instruction, the page view, and the recent action history to the local model.
-4. The model replies with one action using a tool-calling schema:
+4. The model replies with one action, as JSON in a fixed format that offers only the elements on the page:
    - `navigate` (url)
    - `click` (element id)
    - `type` (element id, text)
    - `press_enter` (element id)
    - `scroll` (direction, amount)
-   - `read` (element id or whole page)
+   - `read` (more of the page text, when it was cut off)
    - `wait`
    - `done` (summary)
    - `ask_user` (question)
@@ -222,8 +222,8 @@ Operating system: Windows or Linux. The extension itself does not depend on the 
 | 1 | Extension skeleton | Done. Manifest, sidebar panel shell with disabled controls, background script, browser API wrapper. No permissions. See [handoff 0001](handoffs/0001-phase-1-extension-skeleton.md). |
 | 2 | Activate, containers, and summons window | Done. The Activate toolbar button. Create the bot container and the summons container. Open the bot tab in the bot container, and one driving tab in the summons window with the glowing border and badge. Also unit tests, lint, and the QA workflow for GitHub Actions. |
 | 3 | Page reading | Done. Page snapshot with stable element ids. |
-| 4 | Lemonade connection and action loop | Done. Settings, local model calls, tool-calling schema, step limits. Instructions typed in the panel. |
-| 5 | Approval panel and submit guard | Done. Pause, review, proceed, confirm-to-submit, plus stop and skip. Not yet tried with a real model: see open questions 2 and 4. |
+| 4 | Lemonade connection and action loop | Done. Settings, local model calls, JSON reply format, step limits. Instructions typed in the panel. |
+| 5 | Approval panel and submit guard | Done. Pause, review, proceed, confirm-to-submit, plus stop and skip. Tried with a real model: the guard held, but the small model makes mistakes. See open question 2. |
 | 6 | Bot tab with the Grok adapter | Read marked blocks from the bot tab into the queue. The Deactivate control. **The MVP is complete at the end of this phase.** |
 | 7 | Report back | Draft result summaries into the bot chat box. The user sends them. |
 | 8 | Second adapter | Meta AI. Proves the core is platform agnostic. |
@@ -264,8 +264,7 @@ Each phase is built when the owner hands it off. The MVP is phases 1 to 6.
 ## 10. Open questions
 
 1. When the user talks to the bot from their phone, does the bot tab on the laptop show the new replies without a reload? If it does not, the options are to reload the bot tab on a timer or to talk to the bot in the laptop tab. This needs a test with Grok before phase 6.
-2. Which Gemma 3 size works well on the minimum hardware?
+2. Which Gemma model works well on the minimum hardware? Gemma 3 4B is not reliable enough. In tests it filled in and sent a form correctly in some runs, but in others it skipped a field, tried to submit too early, or did not notice that it already had the answer. A larger Gemma model needs testing.
 3. What Lemonade port should the extension use by default? Lemonade's default port differs between versions (13305 in newer ones, 8000 in older ones). The plan is to try both and keep the address as a setting. This needs a check against the installed Lemonade in phase 4.
-4. Does the chosen Gemma 3 model follow the tool-calling schema reliably through Lemonade? If not, the fallback is to ask the model for a JSON reply. This needs a test in phase 4.
-5. Which license will the listing use? The repository currently carries the Apache-2.0 license file.
-6. Do the Grok adapter's page selectors match the real Grok page? They can only be checked in a signed-in bot tab, so the owner tests this in phase 6.
+4. Which license will the listing use? The repository currently carries the Apache-2.0 license file.
+5. Do the Grok adapter's page selectors match the real Grok page? They can only be checked in a signed-in bot tab, so the owner tests this in phase 6.

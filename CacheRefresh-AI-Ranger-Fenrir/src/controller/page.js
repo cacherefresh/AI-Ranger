@@ -58,15 +58,24 @@ export function createPage(api) {
         return {};
       }
       // A click that loads a new page ends the script before it can answer.
-      // Firefox then either rejects or never answers, so do not wait forever.
+      // Firefox then either rejects or never answers, so watch for the load
+      // and do not wait forever.
       const pageChanged = ['click', 'press_enter'].includes(action.name);
+      let onLoading;
+      const loading = new Promise((resolve) => {
+        onLoading = (tabId, { status }) => tabId === tab.id && status === 'loading' && resolve({});
+      });
+      if (pageChanged) api.tabs.onUpdated.addListener(onLoading);
       try {
         return await Promise.race([
+          loading,
           drive(tab.id, 'perform', [action, confirmed, SENSITIVE.source]),
           sleep(5000).then(() => (pageChanged ? {} : { error: 'the page did not answer' })),
         ]);
       } catch (error) {
         return pageChanged ? {} : { error: error.message };
+      } finally {
+        api.tabs.onUpdated.removeListener(onLoading);
       }
     },
   };

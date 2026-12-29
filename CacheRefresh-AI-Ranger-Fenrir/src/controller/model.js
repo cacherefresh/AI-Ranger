@@ -1,6 +1,6 @@
 // Calls to the local model on Lemonade Server (OpenAI-compatible).
 
-import { TOOLS, buildMessages, parseAction } from './actions.js';
+import { buildMessages, parseAction, replyFormat } from './actions.js';
 
 // Lemonade's default port differs between versions.
 export const ENDPOINTS = ['http://localhost:13305/api/v1', 'http://localhost:8000/api/v1'];
@@ -34,32 +34,21 @@ export async function listModels(endpoint, fetch = globalThis.fetch) {
   return ids.filter(isAllowedModel).sort((a, b) => /gemma/i.test(b) - /gemma/i.test(a));
 }
 
-// Not every model supports tool calling. After the first refusal, ask for a
-// JSON reply instead.
-let toolsWork = true;
-
-// Ask the model for the next action.
+// Ask the model for the next action, as a JSON reply. Tool calling is not used:
+// Gemma 3 accepts tools through Lemonade but answers in plain text.
 export async function askModel({ endpoint, model, instruction, snap, history, signal, fetch = globalThis.fetch, timeoutMs = 120000 }) {
   if (!isAllowedModel(model)) throw new Error('Choose a Gemma, Llama, or Phi model in the settings first.');
-  const url = `${checkEndpoint(endpoint)}/chat/completions`;
-  const post = (useTools) =>
-    fetch(url, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      signal: AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)]),
-      body: JSON.stringify({
-        model,
-        temperature: 0,
-        messages: buildMessages({ instruction, snap, history, json: !useTools }),
-        ...(useTools && { tools: TOOLS }),
-      }),
-    });
-
-  let response = await post(toolsWork);
-  if (!response.ok && toolsWork) {
-    toolsWork = false;
-    response = await post(false);
-  }
+  const response = await fetch(`${checkEndpoint(endpoint)}/chat/completions`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    signal: AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)]),
+    body: JSON.stringify({
+      model,
+      temperature: 0,
+      messages: buildMessages({ instruction, snap, history }),
+      response_format: replyFormat(snap, history),
+    }),
+  });
   if (!response.ok) throw new Error(`Lemonade answered with an error (${response.status}).`);
   return parseAction((await response.json()).choices?.[0]?.message ?? {});
 }

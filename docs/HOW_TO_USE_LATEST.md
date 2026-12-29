@@ -26,6 +26,8 @@ When it is running you will see three things:
 - You type an instruction in the panel, and the model carries it out in the summons window.
 - Every step that submits, buys, sends, or signs in waits for your click.
 
+**The small model makes mistakes.** It can skip a field, try to submit too early, or give a wrong answer. Check the page before you click **Confirm to submit**, and check answers that matter.
+
 Not built yet: the extension does not read instructions from your chat assistant. The bot window opens, but for now you copy the instruction into the panel yourself.
 
 ## Writing instructions
