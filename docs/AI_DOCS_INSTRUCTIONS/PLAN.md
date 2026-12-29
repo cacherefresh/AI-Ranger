@@ -204,6 +204,21 @@ The guard also checks `navigate`. Only `http` and `https` addresses are allowed.
 - Fallbacks: Meta Llama or Microsoft Phi.
 - Never use Chinese models such as Qwen or DeepSeek, even if Lemonade lists them as defaults.
 
+### Fast and smart models (phase 13, not built)
+
+New models come out every month. Neither the user nor a new version of the extension should have to keep up with them by hand, and nothing here may depend on one particular computer.
+
+- **Two choices in the panel.** **Fast** is the quickest model that is good enough. **Smart** is slower and chooses better steps, and it may use a thinking step. Each shows the model behind it.
+- **Picked for this computer.** The choice comes from the memory and graphics Lemonade reports and from the user's memory setting, not from a model name written in the code.
+- **Browse better models.** A list of the models Lemonade offers that this computer can run, with their download sizes. The user clicks to download one.
+- **New models.** When Lemonade offers a model the extension has not seen before, or an update to a downloaded one, the panel says so. Nothing is downloaded or switched without the user's click, because downloads are large.
+- **Try before switching.** A short built-in check runs a new model on a few fixed situations with known right answers and times it. Size alone is not enough: in tests, a 7 GB model was slower and worse than a 17 GB one.
+- **The model rules still hold.** Only American models from the allowed families are offered, however new or popular another one is.
+
+What Lemonade already gives: its full model list (`/models?show_all=true`) has each model's size, labels, whether it is downloaded, and whether an update is available, and `/system-info` has the computer's memory and graphics. It does not give usable release dates, so "new" has to mean "not on the list last time".
+
+Still to decide: where the allowed families are kept, so that a new American family can be added without a new version of the extension. A list fetched from the internet would be data, not code, but it would be the extension's first contact with a server other than Lemonade and the websites in use.
+
 ## 7. Hardware and operating system
 
 | | Minimum | Recommended |
@@ -237,6 +252,7 @@ Operating system: Windows or Linux. The extension itself does not depend on the 
 | 10 | Quadrant layout | Built. **Arrange windows** tiles the four windows. Desktops that do not let programs place windows only get the sizes. |
 | 11 | Listing on Firefox Add-ons | See [docs/HUMAN_DEVELOPER_INSTRUCTIONS/D_list_on_firefox_addons.md](../HUMAN_DEVELOPER_INSTRUCTIONS/D_list_on_firefox_addons.md). |
 | 12 | Control panel | Built, first version. The panel shows the bot, the queue, the driven tabs, and Lemonade with its model and memory settings, and it draws a moving beam from the bots to each tab a bot task drives. In the quadrant layout it has a window of its own. It shows the one bot tab, not a list of several bots. |
+| 13 | Fast and smart models | After the MVP. The panel offers a **Fast** and a **Smart** model picked for the user's own computer, tells the user about new ones, and has **Browse better models**. See "Fast and smart models" in section 6. |
 | Later | Chrome port | Chrome extension in its own subfolder. |
 
 Each phase is built when the owner hands it off. The MVP is phases 1 to 6.
@@ -267,6 +283,7 @@ Each phase is built when the owner hands it off. The MVP is phases 1 to 6.
 | What add-on ID does Fenrir use? | `ai-ranger-summon-fenrir@cacherefresh.com`. It is permanent once the extension is listed. |
 | How are later drivers named? | `ai-ranger-summon-` and the driver's own name. Fenrir is only the Firefox extension. |
 | Is AI-Ranger only for forms? | No. It drives any website interaction: opening pages, clicking, reading, and filling in. Forms are one use. |
+| Will the model choice stay fixed? | No. Phase 13 replaces named models with a fast and a smart choice that fit the user's computer. Until then the panel suggests the largest downloaded model within the memory setting. |
 | Which model? | Gemma 4 26B A4B where memory allows, with its thinking step turned off: thinking made each step three times slower and no better. |
 
 ## 10. Open questions
