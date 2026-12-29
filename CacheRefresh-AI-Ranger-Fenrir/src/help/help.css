@@ -47,6 +47,14 @@ dd {
   font-weight: 400;
 }
 
+pre {
+  padding: 10px;
+  border-radius: 4px;
+  background: var(--bg);
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+
 code {
   padding: 1px 4px;
   border-radius: 3px;

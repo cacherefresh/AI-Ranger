@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { askModel, checkEndpoint, isAllowedModel, listModels } from '../src/controller/model.js';
+import { askModel, checkEndpoint, ensureLoaded, isAllowedModel, listModels, recommend } from '../src/controller/model.js';
 import { buildMessages, parseAction, replyFormat } from '../src/controller/actions.js';
 
 const reply = (body, status = 200) => new Response(JSON.stringify(body), { status });
@@ -21,8 +21,8 @@ test('the Lemonade address must be on this computer', () => {
 });
 
 test('listing models keeps only allowed ones, Gemma first', async () => {
-  const fetch = async () => reply({ data: [{ id: 'Qwen3-4B-GGUF' }, { id: 'Phi-4-mini-GGUF' }, { id: 'Gemma-3-4b-it-GGUF' }] });
-  assert.deepEqual(await listModels('http://localhost:13305/api/v1', fetch), ['Gemma-3-4b-it-GGUF', 'Phi-4-mini-GGUF']);
+  const fetch = async () => reply({ data: [{ id: 'Qwen3-4B-GGUF', size: 2 }, { id: 'Phi-4-mini-GGUF', size: 2.5 }, { id: 'Gemma-3-4b-it-GGUF', size: 3.1 }] });
+  assert.deepEqual(await listModels('http://localhost:13305/api/v1', fetch), [{ id: 'Gemma-3-4b-it-GGUF', size: 3.1 }, { id: 'Phi-4-mini-GGUF', size: 2.5 }]);
 });
 
 test('a JSON reply becomes an action, with or without surrounding text', () => {
@@ -88,4 +88,26 @@ test('the reply format offers only elements the action can use', () => {
 test('a blocked model is never called', async () => {
   const fetch = async () => assert.fail('no request should be made');
   await assert.rejects(askModel({ endpoint: 'http://localhost:13305/api/v1', model: 'Qwen3-4B-GGUF', instruction: 'Go', snap, history: [], signal: new AbortController().signal, fetch }));
+});
+
+test('the suggested model is the largest one within the memory setting', () => {
+  const models = [{ id: 'small', size: 3 }, { id: 'medium', size: 18 }, { id: 'large', size: 40 }];
+  assert.equal(recommend(models, 92, 0.25), 'medium');
+  assert.equal(recommend(models, 92, 0.5), 'large');
+  assert.equal(recommend(models, 16, 0.1), 'small', 'when nothing fits, the smallest');
+  assert.equal(recommend(models, null, 0.25), 'large', 'memory unknown');
+  assert.equal(recommend([], 92, 0.25), '');
+});
+
+test('a model is loaded with the chosen context size only when needed', async () => {
+  const posts = [];
+  const lemonade = (loaded) => async (url, options) => {
+    if (options.method === 'POST') posts.push({ url, body: JSON.parse(options.body) });
+    return reply({ all_models_loaded: loaded });
+  };
+  const wanted = { endpoint: 'http://localhost:13305/api/v1', model: 'Gemma-3-4b-it-GGUF', ctxSize: 16384 };
+  await ensureLoaded(wanted, lemonade([{ model_name: 'Gemma-3-4b-it-GGUF', recipe_options: { ctx_size: 16384 } }]));
+  assert.equal(posts.length, 0);
+  await ensureLoaded(wanted, lemonade([{ model_name: 'Gemma-3-4b-it-GGUF', recipe_options: { ctx_size: 131072 } }]));
+  assert.deepEqual(posts, [{ url: 'http://localhost:13305/api/v1/load', body: { model_name: 'Gemma-3-4b-it-GGUF', ctx_size: 16384 } }]);
 });

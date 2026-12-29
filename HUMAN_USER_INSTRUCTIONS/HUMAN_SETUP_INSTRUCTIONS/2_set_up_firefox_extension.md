@@ -40,7 +40,7 @@ The AI-Ranger Fenrir panel opens in the sidebar, and a Fenrir button appears in 
    - The **bot window**, on your chat assistant.
    - The **summons window**, dark with a glowing orange border. This is where websites are driven.
 4. Put them side by side.
-5. In the bot window, sign in to your assistant yourself. You have to do this even if you are signed in elsewhere in Firefox, because this window keeps its own separate logins. The extension does not read instructions from this window yet, so you can also leave this for later.
+5. In the bot window, sign in to your assistant yourself. You have to do this even if you are signed in elsewhere in Firefox, because this window keeps its own separate logins.
 
 ## Step 5: Connect the panel to Lemonade
 
@@ -60,6 +60,15 @@ If it says "Could not reach Lemonade", run `lemonade-server status` in a termina
 
 2. Click **Start**.
 3. Watch the summons window open the page. The steps appear in the panel under **Steps**, and the answer appears below them when the task ends.
+
+## Step 7: Connect your bot
+
+1. In the panel, click **How to set up and use**. Copy the text under "Connect your bot".
+2. In the bot window, paste it into the conversation and send it.
+3. Ask the bot: "Use AI-Ranger to go to example.com and tell me what the heading says."
+4. The instruction appears under **Queue** in the panel and runs. The result is put in the bot's chat box, and you press send.
+
+Reading the bot's replies has not been checked in a signed-in Grok conversation yet. If nothing reaches the queue, the rest still works with typed instructions.
 
 ## Done when
 

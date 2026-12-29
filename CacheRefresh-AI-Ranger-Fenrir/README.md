@@ -2,7 +2,7 @@
 
 This folder holds **Fenrir**, the AI-Ranger Firefox extension.
 
-**Status: phases 1 to 5.** Clicking the toolbar button (Activate) opens the bot tab and the summons window, each in its own container. An instruction typed in the panel is carried out on the summons tab by a local model on Lemonade Server, one step at a time, and every submit waits for your click. Instructions are not read from the bot tab yet.
+**Status: phases 1 to 10 and 12.** Clicking the toolbar button (Activate) opens the bot tab and the summons window, each in its own container. Instructions come from marked blocks in the bot tab or from the panel. A local model on Lemonade Server carries them out in up to four summons tabs, one step at a time, and every submit waits for your click. Reading replies on the real assistant sites has not been checked yet.
 
 ## What is here
 
@@ -14,22 +14,26 @@ CacheRefresh-AI-Ranger-Fenrir/
     icon.svg               Placeholder icon
   src/
     adapters/
-      platforms.js         Assistant platforms the bot tab can open on
+      platforms.js         Assistant platforms: address and page selectors
     background/
       main.js              Listens for the Activate click and for tabs loading
       activate.js          The two containers, their windows, and the glow
     content/
-      driver.js            Runs in the summons tab: reads the page, performs one action
+      bot.js               Runs in the bot tab: finds marked blocks, fills the chat box
+      driver.js            Runs in a summons tab: reads the page, performs one action
     controller/
       loop.js              The action loop and the waiting points for the user
       guard.js             Submit guard and the rule for private fields
       actions.js           The actions the model can choose, and the prompt
       model.js             Calls to Lemonade, and the allowed models
-      page.js              Reaches the summons tab from the panel
+      page.js              Reaches a summons tab from the panel
+      bot.js               Reaches the bot tab from the panel
+      queue.js             Instructions waiting for a driving tab
+      layout.js            The four-window layout
     lib/
       browser-api.js       Wrapper around the extension API namespace
     help/                  Setup and use instructions, opened from the panel
-    sidebar/               Controller panel. The loop runs here.
+    sidebar/               The panel. Everything runs here: bot reading, queue, loops.
     summons/
       summons.html         First page of the summons window
       glow.css             Glowing border and badge for driven pages
@@ -43,8 +47,8 @@ There is no build step and no package manager. The folder loads directly.
 | Permission | Why |
 | --- | --- |
 | `contextualIdentities`, `cookies` | Create the two containers and open tabs in them. |
-| `scripting` | Add the glow stylesheet and the page driver to tabs in the summons container. |
-| `storage` | Remember the Lemonade address and the chosen model. |
+| `scripting` | Add the glow stylesheet and the page driver to tabs in the summons container, and the block reader to the bot tab. |
+| `storage` | Remember the settings, and which bot instructions have already run. |
 | Access to all websites (optional) | Asked for at the first Activate click, not at install. The summons tab can be on any website, and reading or driving a page needs access to it. It also lets the panel reach Lemonade on this computer. |
 
 ## Load and check
@@ -75,15 +79,8 @@ node --test
 Notes:
 
 - The extension needs Firefox 140 or later (`strict_min_version` in the manifest).
+- Only one panel is in control at a time: the sidebar or the panel's own window.
 - The page driver reads and drives the top page only. Content inside frames is not reached yet.
 - The add-on id in the manifest is `ai-ranger-summon-fenrir@cacherefresh.com`. It cannot be changed once the extension is listed.
-
-## Planned
-
-These come in later phases.
-
-- A bot tab adapter that reads marked `ranger` instruction blocks from the assistant's replies. Grok first, then Meta AI. The core stays platform agnostic.
-- A queue of instructions from the bot tab.
-- Result summaries drafted into the bot's chat box, for the user to send.
 
 See [../docs/PLAN.md](../docs/PLAN.md) for the full plan. Each phase is built when the owner hands it off.

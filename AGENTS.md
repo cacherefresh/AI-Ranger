@@ -29,9 +29,10 @@ The rules are recorded in [docs/github-setup/branch-rules.json](docs/github-setu
 
 ## Keep the how-to-use guide current
 
-User instructions live in four places, each with its own job:
+User instructions live in five places, each with its own job:
 
 - [HUMAN_USER_INSTRUCTIONS/HUMAN_SETUP_INSTRUCTIONS/](HUMAN_USER_INSTRUCTIONS/HUMAN_SETUP_INSTRUCTIONS/): setup only, in numbered files.
+- [docs/BOT_SETUP_PROMPT.md](docs/BOT_SETUP_PROMPT.md): the text the user pastes to teach their bot the instruction format. The help page repeats it word for word, and a unit test checks that.
 - [docs/HOW_TO_USE_LATEST.md](docs/HOW_TO_USE_LATEST.md): everything after setup, such as the controls, troubleshooting, updating, and removing. This is "the guide" below.
 - [HUMAN_USER_INSTRUCTIONS/HUMAN_USE_INSTRUCTIONS/](HUMAN_USER_INSTRUCTIONS/HUMAN_USE_INSTRUCTIONS/README.md): the quick steps for each use. Keep it to one short list.
 - `src/help/help.html` in the extension: a short version of the setup files and the guide, opened from the top of the panel.
@@ -102,7 +103,7 @@ If it does, use it. Write new code only for what none of these provide, and do n
 
 ## Build stage
 
-Phases 1 to 5 are built. Build later extension work only when the owner hands it off, for example through a handoff in [docs/handoffs/](docs/handoffs/). Build only the phase the handoff describes. See [docs/PLAN.md](docs/PLAN.md) for the phases and where each one stands.
+Phases 1 to 10 and 12 are built. Phase 11, listing on Firefox Add-ons, is done by the owner. Build further extension work only when the owner asks for it or hands it off through [docs/handoffs/](docs/handoffs/). See [docs/PLAN.md](docs/PLAN.md) for the phases and where each one stands.
 
 ## Agent handoffs (Grok and Claude)
 

@@ -63,7 +63,7 @@ web-ext run
 
 ## Manual test checklist
 
-Run the items that exist in the build you are testing. For phases 1 to 5, that is everything except **Deactivate** and the "Bot tab" section. Use test sites you do not mind filling in. Never test purchases with real payment details.
+Run every item. The "Bot tab" section needs a signed-in assistant, and it is the part that has not been checked on the real sites yet. Use test sites you do not mind filling in. Never test purchases with real payment details.
 
 ### Setup and settings
 
@@ -82,7 +82,10 @@ Run the items that exist in the build you are testing. For phases 1 to 5, that i
 - [ ] Clicking **Activate** again brings both back to the front and does not open them twice.
 - [ ] A website opened in the summons window shows the glowing border and the "AI-RANGER SUMMONS" badge, and the page can still be clicked and typed in by hand.
 - [ ] The same website in a normal tab has no glow.
-- [ ] **Deactivate** stops a running task.
+- [ ] **Deactivate** stops every running task, and new bot instructions no longer join the queue.
+- [ ] An instruction that starts with `tab: 2` opens a second driving tab and runs there while tab 1 runs another.
+- [ ] **Arrange windows** opens the panel in its own window and puts the four windows in the four corners. Note whether your desktop let Firefox place them.
+- [ ] With the panel open in its own window, the sidebar says it is controlled from another window.
 - [ ] A site you are signed into in normal tabs shows as signed out in the driving tab.
 - [ ] An instruction typed in the panel is carried out on the driving tab, one visible step at a time.
 - [ ] **Pause** stops the next step. **Proceed** continues.
@@ -114,6 +117,8 @@ Run the items that exist in the build you are testing. For phases 1 to 5, that i
 - [ ] A block that was already in the conversation when the bot tab loaded joins the queue on hold, and runs only after you click to run it.
 - [ ] A reply sent to the bot from your phone shows up in the laptop's bot tab and is picked up. Note whether a reload was needed.
 - [ ] When a task ends, a result summary appears in the bot's chat box as a draft. It is not sent until you press send.
+- [ ] **Ask the bot** and **Put in chat box** fill the chat box and do not send.
+- [ ] While a bot task runs, a moving dotted line runs from **Bots** to its tab in the panel.
 
 ### Record the result
 

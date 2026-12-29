@@ -75,7 +75,8 @@ The repo is white-labeled and uses placeholder role names, so it works for anyon
 - **Driving tab content script:** reads the page (DOM plus ARIA roles and labels) and performs click, type, scroll, and read actions.
 - **Containers:** two containers (`contextualIdentities` / `cookieStoreId`), one for the bot tab and one for the driven tabs. See "Two containers" below.
 - **Summons window:** driven tabs open in their own browser window, apart from the bot tab's window.
-- **Storage:** the `storage` API keeps settings, such as the Lemonade endpoint and the chosen model.
+- **Storage:** the `storage` API keeps settings, such as the Lemonade endpoint, the chosen model, and how much memory a model may take.
+- **One controller:** the panel can be open in the sidebar or in its own window. Only one of them is in control at a time.
 - **Windows (after the MVP):** the `windows` API lays out the quadrants side by side.
 
 ```
@@ -129,7 +130,9 @@ The core of the extension does not know which assistant platform is in use. Each
 - `readNewBlocks()`: return any new marked instruction blocks from the bot's replies.
 - `draftReply(text)`: put text into the chat box without sending it.
 
-The MVP ships one adapter, for Grok. A Meta AI adapter follows, and it is the test that the core is truly platform agnostic. Adapters only read the page and fill the chat box. They never click send.
+As built, an adapter is data, not code: the site's address, the selector of its chat box, and optionally the selectors of the bot's replies and of the user's own messages. One shared script reads the page with them. Without a replies selector, a block counts when the page shows it as a code block labeled `ranger` outside the chat box.
+
+Adapters exist for Grok and Meta AI, and the user can describe another assistant in the panel. The script only reads the page and fills the chat box. It never clicks send.
 
 ### Marked instruction blocks
 
@@ -153,7 +156,7 @@ Rules:
 - A block that appears while the bot tab is open starts by itself when its turn comes. A block that was already in the conversation when the bot tab loaded joins the queue on hold, and runs only after the user clicks to run it. This stops old instructions from running when a conversation is opened or reloaded.
 - For platforms that do not show code blocks, the fallback markers are a line containing `[[RANGER]]` before the instruction and `[[/RANGER]]` after it.
 
-The user teaches their bot this format once, by pasting a short setup prompt into the conversation. The build will ship that prompt as `docs/BOT_SETUP_PROMPT.md`.
+The user teaches their bot this format once, by pasting a short setup prompt into the conversation. The prompt is [BOT_SETUP_PROMPT.md](BOT_SETUP_PROMPT.md), and the help page repeats it.
 
 ### Reporting back to the bot
 
@@ -224,13 +227,13 @@ Operating system: Windows or Linux. The extension itself does not depend on the 
 | 3 | Page reading | Done. Page snapshot with stable element ids. |
 | 4 | Lemonade connection and action loop | Done. Settings, local model calls, JSON reply format, step limits. Instructions typed in the panel. |
 | 5 | Approval panel and submit guard | Done. Pause, review, proceed, confirm-to-submit, plus stop and skip. Tried with a real model: the guard held, but the small model makes mistakes. See open question 2. |
-| 6 | Bot tab with the Grok adapter | Read marked blocks from the bot tab into the queue. The Deactivate control. **The MVP is complete at the end of this phase.** |
-| 7 | Report back | Draft result summaries into the bot chat box. The user sends them. |
-| 8 | Second adapter | Meta AI. Proves the core is platform agnostic. |
-| 9 | Several driving tabs | Several tabs in the summons container driven at once. A block can name which driving tab it is for. |
-| 10 | Quadrant layout | 2x2 window layout. |
+| 6 | Bot tab with the Grok adapter | Built. Marked blocks from the bot tab join the queue, and Deactivate stops listening. Checked on a test page. Not yet checked in a signed-in Grok conversation: see open question 5. |
+| 7 | Report back | Built. Results, and questions when the user chooses, are put in the bot's chat box as drafts. The user sends them. |
+| 8 | Second adapter | Built, not checked on the live site. A Meta AI entry, and "Another assistant", which the user describes with a web address and selectors. |
+| 9 | Several driving tabs | Built. Up to four tabs in the summons container, one task each. A block names its tab with a first line such as `tab: 2`. |
+| 10 | Quadrant layout | Built. **Arrange windows** tiles the four windows. Desktops that do not let programs place windows only get the sizes. |
 | 11 | Listing on Firefox Add-ons | See [HUMAN_DEVELOPER_INSTRUCTIONS/D_list_on_firefox_addons.md](../HUMAN_DEVELOPER_INSTRUCTIONS/D_list_on_firefox_addons.md). |
-| 12 | Control panel | Bottom-right panel: see and interact with the bots, the Lemonade server, and the driven pages, with bot-to-page mapping and particle-beam effect. |
+| 12 | Control panel | Built, first version. The panel shows the bot, the queue, the driven tabs, and Lemonade with its model and memory settings, and it draws a moving beam from the bots to each tab a bot task drives. In the quadrant layout it has a window of its own. It shows the one bot tab, not a list of several bots. |
 | Later | Chrome port | Chrome extension in its own subfolder. |
 
 Each phase is built when the owner hands it off. The MVP is phases 1 to 6.
@@ -268,4 +271,5 @@ Each phase is built when the owner hands it off. The MVP is phases 1 to 6.
 2. Which Gemma model works well on the minimum hardware? Gemma 3 4B is not reliable enough. In tests it filled in and sent a form correctly in some runs, but in others it skipped a field, tried to submit too early, or did not notice that it already had the answer. A larger Gemma model needs testing.
 3. What Lemonade port should the extension use by default? Lemonade's default port differs between versions (13305 in newer ones, 8000 in older ones). The plan is to try both and keep the address as a setting. This needs a check against the installed Lemonade in phase 4.
 4. Which license will the listing use? The repository currently carries the Apache-2.0 license file.
-5. Do the Grok adapter's page selectors match the real Grok page? They can only be checked in a signed-in bot tab, so the owner tests this in phase 6.
+5. Does reading replies work on the real Grok page? The chat box selector was checked against the live site. Reading replies needs a signed-in conversation, so the owner tests it. Meta AI needs the same test.
+6. On desktops that do not let programs place windows, should the quadrant layout be done another way?

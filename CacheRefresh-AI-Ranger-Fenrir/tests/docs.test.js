@@ -39,10 +39,17 @@ test('the help page gives the same Lemonade commands as the setup files', () => 
 });
 
 test('the help page and the guide explain every task button in the panel', () => {
-  const buttons = [...panel.matchAll(/<button id="(?!send-answer|check-model)[^>]*>([^<]+)</g)].map((match) => match[1]);
-  assert.equal(buttons.length, 7);
+  const buttons = [...panel.matchAll(/<button id="(?!send-answer|check-model|ask-bot|draft-bot)[^>]*>([^<]+)</g)].map((match) => match[1]);
+  assert.equal(buttons.length, 9);
   for (const name of buttons) {
     assert.ok(help.includes(`<dt>${name}</dt>`), `help page: ${name}`);
     assert.ok(guide.includes(`| **${name}** |`), `guide: ${name}`);
   }
+});
+
+test('the help page carries the bot setup prompt word for word', () => {
+  const prompt = /```text\n([\s\S]+?)\n```/.exec(read('docs/BOT_SETUP_PROMPT.md'))[1];
+  const shown = /<pre id="bot-prompt">([\s\S]+?)<\/pre>/.exec(help)[1];
+  assert.equal(shown, prompt);
+  assert.ok(!/```\s*ranger/.test(prompt), 'the prompt itself must not contain a block that could run');
 });

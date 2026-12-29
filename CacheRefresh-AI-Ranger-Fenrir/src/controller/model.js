@@ -4,7 +4,9 @@ import { buildMessages, parseAction, replyFormat } from './actions.js';
 
 // Lemonade's default port differs between versions.
 export const ENDPOINTS = ['http://localhost:13305/api/v1', 'http://localhost:8000/api/v1'];
-export const DEFAULTS = { endpoint: ENDPOINTS[0], model: '' };
+// memoryShare is the part of the computer's memory a model may take.
+// ctxSize is how much text the model can hold at once: more needs more memory.
+export const DEFAULTS = { endpoint: ENDPOINTS[0], model: '', memoryShare: 0.25, ctxSize: 16384 };
 
 // American models only: Gemma, Llama, or Phi. A model that is also named
 // after a blocked family, such as a distillation, is blocked.
@@ -30,8 +32,35 @@ export function checkEndpoint(endpoint) {
 export async function listModels(endpoint, fetch = globalThis.fetch) {
   const response = await fetch(`${checkEndpoint(endpoint)}/models`, { signal: AbortSignal.timeout(5000) });
   if (!response.ok) throw new Error(`Lemonade answered with an error (${response.status}).`);
-  const ids = ((await response.json()).data ?? []).map((model) => model.id);
-  return ids.filter(isAllowedModel).sort((a, b) => /gemma/i.test(b) - /gemma/i.test(a));
+  const models = ((await response.json()).data ?? []).map(({ id, size }) => ({ id, size }));
+  return models.filter(({ id }) => isAllowedModel(id)).sort((a, b) => /gemma/i.test(b.id) - /gemma/i.test(a.id));
+}
+
+const get = async (endpoint, path, fetch) => (await fetch(`${checkEndpoint(endpoint)}${path}`, { signal: AbortSignal.timeout(5000) })).json();
+
+// How much memory the computer has, in GB, as Lemonade reports it.
+export async function systemMemory(endpoint, fetch = globalThis.fetch) {
+  return parseFloat((await get(endpoint, '/system-info', fetch))['Physical Memory']) || null;
+}
+
+// The largest model whose file fits in the share of memory it may take. A
+// larger model chooses better steps, and a smaller one answers faster.
+export function recommend(models, memoryGb, memoryShare) {
+  const fits = models.filter(({ size }) => !memoryGb || size <= memoryGb * memoryShare);
+  return (fits.length ? fits : models).toSorted((a, b) => (fits.length ? b.size - a.size : a.size - b.size))[0]?.id ?? '';
+}
+
+// Have Lemonade load the model with the chosen context size, unless it is
+// loaded that way already. Without this, Lemonade loads it with its own
+// default, which can take far more memory.
+export async function ensureLoaded({ endpoint, model, ctxSize }, fetch = globalThis.fetch) {
+  const { all_models_loaded: loaded = [] } = await get(endpoint, '/health', fetch);
+  if (loaded.some((m) => m.model_name === model && m.recipe_options?.ctx_size === ctxSize)) return;
+  await fetch(`${checkEndpoint(endpoint)}/load`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ model_name: model, ctx_size: ctxSize }),
+  });
 }
 
 // Ask the model for the next action, as a JSON reply. Tool calling is not used:

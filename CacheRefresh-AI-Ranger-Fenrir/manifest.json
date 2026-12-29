@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "AI-Ranger Fenrir",
-  "version": "0.3.0",
-  "description": "Controller for AI-Ranger. Activate opens a bot tab and a summons window in separate containers. A local model on Lemonade Server drives the summons tab, and every submit waits for your click.",
+  "version": "0.4.0",
+  "description": "Controller for AI-Ranger. Activate opens a bot tab and a summons window in separate containers. Your bot gives instructions, a local model on Lemonade Server drives the summons tabs, and every submit waits for your click.",
   "icons": {
     "48": "icons/icon.svg",
     "96": "icons/icon.svg"

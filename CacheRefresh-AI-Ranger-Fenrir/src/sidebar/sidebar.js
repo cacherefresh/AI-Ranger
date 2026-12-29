@@ -1,23 +1,89 @@
-// Sidebar (controller panel). The action loop runs here, in the panel, so the
-// manual controls are always on screen while a task runs. Closing the panel
-// stops the task.
+// The panel (controller). Everything the extension does while active runs
+// here: reading the bot tab, the queue, and one action loop per driving tab.
+// The manual controls are therefore always on screen while a task runs, and
+// closing the panel stops every task.
 
 import { api } from '../lib/browser-api.js';
 import { getStatus } from '../background/activate.js';
-import { Loop } from '../controller/loop.js';
+import { PLATFORMS, platformOf } from '../adapters/platforms.js';
+import { createBot } from '../controller/bot.js';
 import { checkAction } from '../controller/guard.js';
-import { createPage } from '../controller/page.js';
-import { DEFAULTS, ENDPOINTS, askModel, listModels } from '../controller/model.js';
+import { PANEL_WINDOW } from '../controller/layout.js';
+import { Loop } from '../controller/loop.js';
+import { DEFAULTS, ENDPOINTS, askModel, ensureLoaded, listModels, recommend, systemMemory } from '../controller/model.js';
+import { createPage, drivingTabs } from '../controller/page.js';
+import { MAX_TABS, addBlocks, nextFor, parseBlock } from '../controller/queue.js';
 
 const $ = (id) => document.getElementById(id);
-const settings = await api.storage.local.get(DEFAULTS);
+const make = (tag, props, ...children) => {
+  const el = Object.assign(document.createElement(tag), props);
+  el.append(...children);
+  return el;
+};
 
-const loop = new Loop({
-  nextAction: (context, signal) => askModel({ ...settings, ...context, signal }),
-  page: createPage(api),
-  check: checkAction,
-  onChange: render,
-});
+// Only one panel is in control at a time: the sidebar, or the control panel
+// in its own window. The other one waits here.
+const waiting = setTimeout(() => ($('elsewhere').hidden = false), 300);
+await new Promise((resolve) => navigator.locks.request('fenrir-controller', () => (resolve(), new Promise(() => {}))));
+clearTimeout(waiting);
+$('elsewhere').hidden = true;
+$('app').hidden = false;
+
+const settings = await api.storage.local.get({ ...DEFAULTS, platform: PLATFORMS[0].id, custom: { homeUrl: '', input: '', reply: '' }, handled: [] });
+// Write only what changed, so nothing else in storage is overwritten.
+async function save(change) {
+  Object.assign(settings, change);
+  await api.storage.local.set(change);
+}
+
+let active = (await api.storage.session.get({ active: false })).active;
+let review = false;
+let selected = 1;
+let driving = 0;
+let botState = 'closed';
+const queue = [];
+const runs = new Map(); // driving tab number -> { loop, item }
+const handled = new Set(settings.handled); // blocks from the bot tab that must not run again
+const bot = createBot(api, () => platformOf(settings));
+
+const busy = (tab) => runs.has(tab) && runs.get(tab).loop.status !== 'idle';
+
+function remember(key) {
+  if (!key) return;
+  handled.add(key);
+  save({ handled: [...handled].slice(-300) });
+}
+
+async function draftToBot(text) {
+  const { state, error } = await bot.draft(text);
+  $('bot-note').textContent = error ?? (state === 'open' ? 'It is in the chat box. Press send there when you are ready.' : 'The bot tab is not open on your assistant.');
+}
+
+// Start whatever can start: one task per driving tab.
+function pump() {
+  for (let tab = 1; tab <= MAX_TABS; tab++) {
+    const item = !busy(tab) && nextFor(queue, tab);
+    if (!item) continue;
+    item.state = 'running';
+    const loaded = ensureLoaded(settings).catch(() => {});
+    const loop = new Loop({
+      nextAction: async (context, signal) => (await loaded, askModel({ ...settings, ...context, signal })),
+      page: createPage(api, tab),
+      check: checkAction,
+      onChange: render,
+    });
+    loop.reviewEachStep = review;
+    runs.set(tab, { loop, item });
+    loop.start(item.instruction).then(({ outcome, summary }) => {
+      queue.splice(queue.indexOf(item), 1);
+      remember(item.key);
+      // Report back as a draft. The user sends it.
+      if (item.source === 'bot') draftToBot(`AI-Ranger result (${outcome}) for "${item.instruction.slice(0, 80)}": ${summary}`);
+      pump();
+      render();
+    });
+  }
+}
 
 const STATUS = {
   idle: 'Idle',
@@ -27,25 +93,33 @@ const STATUS = {
   confirm: 'Waiting for Confirm to submit.',
   question: 'Waiting for your answer.',
 };
+const BOT = {
+  closed: 'Not open',
+  elsewhere: `Open, but not on ${platformOf(settings).name}`,
+  unreadable: 'Open, but it cannot be read',
+  open: 'Open',
+};
 
 let shown = null;
 
 function render() {
-  const { status, task } = loop;
-  const idle = status === 'idle';
+  const loop = runs.get(selected)?.loop;
+  const status = loop?.status ?? 'idle';
+  const task = loop?.task;
   $('status').textContent = status === 'running' && loop.pauseRequested ? 'Pausing before the next step' : STATUS[status];
 
-  $('start').disabled = !idle;
-  $('instructions').readOnly = !idle;
-  $('stop').disabled = idle;
+  $('stop').disabled = status === 'idle';
   $('pause').disabled = status !== 'running' || loop.pauseRequested;
   $('proceed').disabled = !['paused', 'review'].includes(status);
   $('confirm-submit').disabled = status !== 'confirm';
   $('skip').disabled = !task?.pending || status === 'question';
-  $('review').setAttribute('aria-pressed', loop.reviewEachStep);
+  $('review').setAttribute('aria-pressed', review);
   $('question').hidden = status !== 'question';
+  $('deactivate').disabled = !active;
+  // Moving the panel to its own window ends the tasks running in this one.
+  $('arrange').disabled = [...runs.keys()].some(busy) && !location.search;
 
-  const pending = task?.pending;
+  const pending = status === 'idle' ? null : task?.pending;
   $('pending').hidden = !pending;
   $('pending').textContent = pending ? [pending.text, pending.reason, pending.about && `Why: ${pending.about}`].filter(Boolean).join('\n') : '';
   $('edit').hidden = pending?.typing == null;
@@ -54,46 +128,135 @@ function render() {
   shown = pending;
 
   $('log').replaceChildren(
-    ...(task?.history ?? []).map((entry) => Object.assign(document.createElement('li'), { textContent: `${entry.text}: ${entry.result}${entry.about ? `\nWhy: ${entry.about}` : ''}` }))
+    ...(task?.history ?? []).map((entry) => make('li', { textContent: `${entry.text}: ${entry.result}${entry.about ? `\nWhy: ${entry.about}` : ''}` }))
   );
   $('result').textContent = task?.result?.summary ?? '';
+
+  $('bot-status').textContent = BOT[botState] + (botState === 'open' ? (active ? ', listening' : ', not listening') : '');
+  $('summons-status').textContent = driving === 0 ? 'Not open' : driving === 1 ? 'Open, 1 tab' : `Open, ${driving} tabs`;
+
+  $('queue-empty').hidden = queue.length > 0;
+  $('queue').replaceChildren(
+    ...queue.map((item) => {
+      const state = { queued: 'waiting for its tab', held: 'on hold', running: 'running' }[item.state];
+      const run = make('button', { type: 'button', textContent: 'Run', hidden: item.state !== 'held' });
+      const remove = make('button', { type: 'button', textContent: 'Remove', hidden: item.state === 'running' });
+      run.addEventListener('click', () => ((item.state = 'queued'), pump(), render()));
+      remove.addEventListener('click', () => (queue.splice(queue.indexOf(item), 1), remember(item.key), render()));
+      return make('li', {}, `Tab ${item.tab}, ${state}: ${item.instruction} `, run, remove);
+    })
+  );
+
+  const tabs = Math.max(1, driving, ...runs.keys(), ...queue.map((item) => item.tab));
+  $('slots').replaceChildren(
+    ...Array.from({ length: tabs }, (_, i) => {
+      const s = runs.get(i + 1)?.loop.status ?? 'idle';
+      const label = { idle: 'idle', running: 'working' }[s] ?? 'waiting for you';
+      const chip = make('button', { type: 'button', textContent: `Tab ${i + 1}: ${label}`, className: s === 'idle' || s === 'running' ? '' : 'confirm' });
+      chip.dataset.tab = i + 1;
+      chip.setAttribute('aria-pressed', selected === i + 1);
+      chip.addEventListener('click', () => ((selected = i + 1), render()));
+      return chip;
+    })
+  );
+  requestAnimationFrame(drawBeams);
 }
 
+// The beam: a moving line from the bots to each page a bot's task is driving.
+function drawBeams() {
+  const frame = $('beams').getBoundingClientRect();
+  const from = $('bot-status').getBoundingClientRect();
+  $('beams').replaceChildren();
+  for (const [tab, { loop, item }] of runs) {
+    const chip = document.querySelector(`#slots [data-tab="${tab}"]`);
+    if (loop.status === 'idle' || item.source !== 'bot' || !chip) continue;
+    const to = chip.getBoundingClientRect();
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    for (const [name, value] of Object.entries({ x1: from.left + 20 - frame.left, y1: from.bottom + 4 - frame.top, x2: to.left + to.width / 2 - frame.left, y2: to.top - frame.top })) {
+      line.setAttribute(name, value);
+    }
+    $('beams').append(line);
+  }
+}
+
+// Task controls. They act on the chosen driving tab.
+const current = () => runs.get(selected)?.loop;
 $('start').addEventListener('click', () => {
-  const instruction = $('instructions').value.trim();
-  if (instruction) loop.start(instruction);
+  const { tab, instruction } = parseBlock($('instructions').value);
+  if (!instruction) return;
+  queue.push({ key: null, instruction, tab: tab ?? selected, state: 'queued', source: 'panel' });
+  selected = tab ?? selected;
+  pump();
+  render();
 });
-$('stop').addEventListener('click', () => loop.stop());
-$('pause').addEventListener('click', () => loop.pause());
-$('proceed').addEventListener('click', () => loop.proceed($('edit').hidden ? undefined : $('edit-text').value));
-$('confirm-submit').addEventListener('click', () => loop.confirm());
-$('skip').addEventListener('click', () => loop.skip());
+$('stop').addEventListener('click', () => current()?.stop());
+$('pause').addEventListener('click', () => current()?.pause());
+$('proceed').addEventListener('click', () => current()?.proceed($('edit').hidden ? undefined : $('edit-text').value));
+$('confirm-submit').addEventListener('click', () => current()?.confirm());
+$('skip').addEventListener('click', () => current()?.skip());
 $('review').addEventListener('click', () => {
-  loop.reviewEachStep = !loop.reviewEachStep;
+  review = !review;
+  for (const { loop } of runs.values()) loop.reviewEachStep = review;
   render();
 });
 $('send-answer').addEventListener('click', () => {
-  loop.answer($('answer').value.trim());
+  current()?.answer($('answer').value.trim());
   $('answer').value = '';
 });
+$('ask-bot').addEventListener('click', () => draftToBot(`Question from AI-Ranger: ${current()?.task?.pending?.text.replace(/^ask: /, '')}`));
+$('draft-bot').addEventListener('click', () => $('bot-message').value.trim() && draftToBot($('bot-message').value));
 
-// Local model settings.
-async function save(change) {
-  Object.assign(settings, change);
-  await api.storage.local.set(settings);
+// Deactivate: stop everything and stop listening to the bot tab.
+$('deactivate').addEventListener('click', async () => {
+  await api.storage.session.set({ active: false });
+  for (const { loop } of runs.values()) loop.stop();
+  for (const item of queue) if (item.state === 'queued') item.state = 'held';
+  render();
+});
+api.storage.onChanged.addListener((changes, area) => {
+  if (area === 'session' && changes.active) ((active = changes.active.newValue), tick());
+});
+
+// The quadrant layout. The background script does it, because the sidebar
+// closes when the control panel moves to its own window.
+$('arrange').addEventListener('click', () => {
+  api.runtime.sendMessage({
+    type: 'arrange',
+    area: { left: screen.availLeft ?? 0, top: screen.availTop ?? 0, width: screen.availWidth, height: screen.availHeight },
+    lemonadeUrl: `${new URL(settings.endpoint).origin}/`,
+  });
+  if (!location.href.endsWith(PANEL_WINDOW)) api.sidebarAction.close();
+});
+
+// Assistant settings.
+$('platform').replaceChildren(...PLATFORMS.map(({ id, name }) => new Option(name, id)), new Option('Another assistant', 'custom'));
+$('platform').value = settings.platform;
+for (const [id, key] of [['custom-url', 'homeUrl'], ['custom-input', 'input'], ['custom-reply', 'reply']]) {
+  $(id).value = settings.custom[key] ?? '';
+  $(id).addEventListener('change', () => save({ custom: { ...settings.custom, [key]: $(id).value.trim() } }));
 }
+$('custom').hidden = settings.platform !== 'custom';
+$('platform').addEventListener('change', () => {
+  save({ platform: $('platform').value });
+  $('custom').hidden = settings.platform !== 'custom';
+});
 
+// Lemonade and model settings.
 async function checkLemonade() {
   // Try the address in the box first, then Lemonade's usual ports.
   for (const endpoint of new Set([$('endpoint').value.trim(), ...ENDPOINTS])) {
     try {
       const models = await listModels(endpoint);
+      const memory = await systemMemory(endpoint).catch(() => null);
+      const suggested = recommend(models, memory, settings.memoryShare);
+      const model = models.some(({ id }) => id === settings.model) ? settings.model : suggested;
       $('endpoint').value = endpoint;
-      $('model').replaceChildren(...models.map((id) => new Option(id, id, false, id === settings.model)));
-      await save({ endpoint, model: $('model').value });
+      $('model').replaceChildren(...models.map(({ id, size }) => new Option(`${id} (${size} GB)`, id, false, id === model)));
+      await save({ endpoint, model });
       $('model-status').textContent = models.length
         ? `Connected. ${models.length} usable model(s).`
         : 'Connected, but Lemonade has no Gemma, Llama, or Phi model. Download one in Lemonade, then check again.';
+      $('system').textContent = memory && suggested ? `This computer has ${Math.round(memory)} GB of memory. The largest downloaded model within the memory setting is ${suggested}.` : '';
       return;
     } catch (error) {
       $('model-status').textContent = `Could not reach Lemonade: ${error.message}`;
@@ -102,20 +265,40 @@ async function checkLemonade() {
 }
 
 $('endpoint').value = settings.endpoint;
+$('share').value = settings.memoryShare;
+$('ctx').value = settings.ctxSize;
 $('check-model').addEventListener('click', checkLemonade);
 $('model').addEventListener('change', () => save({ model: $('model').value }));
+$('ctx').addEventListener('change', () => save({ ctxSize: Number($('ctx').value) }));
+$('share').addEventListener('change', async () => {
+  // A new memory setting chooses the model again.
+  await save({ memoryShare: Number($('share').value), model: '' });
+  checkLemonade();
+});
 
-// Tabs.
-async function showTabs() {
-  const { botTabOpen, drivingTabs } = await getStatus(api);
-  $('bot-status').textContent = botTabOpen ? 'Open' : 'Not open';
-  $('summons-status').textContent = drivingTabs === 0 ? 'Not open' : drivingTabs === 1 ? 'Open, 1 tab' : `Open, ${drivingTabs} tabs`;
+// Look at the tabs, and read the bot tab while active.
+let ticking = false;
+async function tick() {
+  if (ticking) return;
+  ticking = true;
+  try {
+    driving = (await drivingTabs(api)).length;
+    if (active) {
+      const { state, blocks = [], error } = await bot.scan();
+      botState = state;
+      if (error) $('bot-note').textContent = error;
+      if (addBlocks(queue, blocks, handled)) pump();
+    } else {
+      botState = (await getStatus(api)).botTabOpen ? 'open' : 'closed';
+    }
+  } finally {
+    ticking = false;
+  }
+  render();
 }
-
-api.tabs.onCreated.addListener(showTabs);
-api.tabs.onRemoved.addListener(showTabs);
 
 $('version').textContent = `Version ${api.runtime.getManifest().version}`;
 render();
-showTabs();
+tick();
+setInterval(tick, 2000);
 checkLemonade();

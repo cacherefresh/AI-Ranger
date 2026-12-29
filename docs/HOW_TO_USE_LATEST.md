@@ -1,8 +1,8 @@
 # How to use AI-Ranger
 
-This guide describes version **0.3.0**.
+This guide describes version **0.4.0**.
 
-You type an instruction, and a model running on your laptop carries it out on a website while you approve every submit.
+Your bot, or you, give an instruction, and a model running on your laptop carries it out on a website while you approve every submit.
 
 ## Set it up first
 
@@ -17,18 +17,63 @@ Both are also inside the extension: click **How to set up and use** at the top o
 
 When it is running you will see three things:
 
-- **The panel**, in the Firefox sidebar. You type instructions here and use the Pause, Proceed, and Confirm to submit buttons.
+- **The panel**, in the Firefox sidebar. It shows your bot, the pages being driven, and Lemonade, and it has the Pause, Proceed, and Confirm to submit buttons.
 - **The bot window**, open on your chat assistant.
 - **The summons window**, with a glowing orange border. This is where the extension drives websites.
 
 ## What works today
 
-- You type an instruction in the panel, and the model carries it out in the summons window.
+- The model drives websites in the summons window: it opens pages, clicks, reads, scrolls, and fills things in.
+- Instructions come from your bot, as marked blocks in its replies, or from you typing in the panel.
+- Up to four tabs can be driven at the same time.
+- Results go back to your bot as a draft in its chat box. You press send.
 - Every step that submits, buys, sends, or signs in waits for your click.
+- **Arrange windows** puts everything in the four corners of the screen.
 
 **The small model makes mistakes.** It can skip a field, try to submit too early, or give a wrong answer. Check the page before you click **Confirm to submit**, and check answers that matter.
 
-Not built yet: the extension does not read instructions from your chat assistant. The bot window opens, but for now you copy the instruction into the panel yourself.
+Not checked yet on the real sites:
+
+- Reading the bot's replies has been tried on a test page, not in a signed-in Grok conversation. If a marked block does not reach the queue, type the instruction in the panel and tell the developer.
+- Meta AI has not been tried at all.
+
+## Working with your bot
+
+1. In the bot window, paste the setup prompt into the conversation and send it. The prompt is on the help page (**How to set up and use** at the top of the panel) and in `docs/BOT_SETUP_PROMPT.md`.
+2. Ask the bot for something on a website. It replies with an instruction in a block labeled "ranger".
+3. The instruction appears under **Queue** in the panel and starts by itself when its tab is free. A moving dotted line runs from **Bots** to the tab it is driving.
+4. When the task ends, the result is put in the bot's chat box, starting with "AI-Ranger result". Read it and press send yourself.
+
+Good to know:
+
+- **Old instructions wait.** A block that was already in the conversation when it opened is put on hold. Click **Run** to start it or **Remove** to drop it. The same happens to a block that arrives in the first ten seconds after the bot window opens.
+- **Each block runs once.** Reloading the bot window does not run it again.
+- **Only this bot window counts.** Other tabs open on your assistant are ignored.
+- **Questions.** When the model needs something the instruction did not give, the panel asks you. Type the answer, or click **Ask the bot** to put the question in the bot's chat box.
+- **Message for the bot** puts your own text in the bot's chat box. You press send.
+- **Another assistant.** Choose it under **Assistant**. For one that is not listed, choose **Another assistant** and give its web address and the CSS selector of its chat box. The change applies the next time you activate.
+
+## Several tabs at once
+
+- The panel shows one button per driving tab under **Pages**: "Tab 1", "Tab 2", and so on. Click one to see its steps and use its controls.
+- A typed instruction runs in the tab you have chosen. To pick another, make `tab: 2` the first line of the instruction. The bot can do the same in its block.
+- A missing tab is opened for you. There can be four.
+- A tab that says "waiting for you" needs a click from you.
+
+## The four-window layout
+
+Click **Arrange windows** at the top of the panel.
+
+| Corner | What goes there |
+| --- | --- |
+| Top left | The bot window |
+| Top right | The summons window, with the pages being driven |
+| Bottom left | Lemonade |
+| Bottom right | The panel, in a window of its own |
+
+- The panel moves out of the sidebar into its own window. Arrange the windows before you start a task, because moving the panel ends the tasks it is running.
+- Only one panel is in control at a time. If the sidebar says AI-Ranger is being controlled from another panel or window, use that one, or close it.
+- On some Linux desktops, programs are not allowed to place their own windows. The windows then open at the right size, and you move them yourself.
 
 ## Writing instructions
 
@@ -56,6 +101,10 @@ Not built yet: the extension does not read instructions from your chat assistant
 | **Review** | When on, every step waits for **Proceed**. Use it when you want to watch closely. |
 | **Confirm to submit** | Approves a step that submits, buys, sends, or signs in. |
 | **Skip this step** | Refuses the step that is waiting. The task carries on without it. |
+| **Arrange windows** | Puts the bot, the driven pages, Lemonade, and the panel in the four corners of the screen. |
+| **Deactivate** | Stops every task and stops reading the bot window. Click the toolbar button to activate again. |
+
+The task buttons act on the driving tab chosen under **Pages**.
 
 ### Watching and correcting
 
@@ -64,7 +113,7 @@ Not built yet: the extension does not read instructions from your chat assistant
 - **To change a field afterward:** edit it yourself in the summons window. The extension leaves a field alone once you have changed it by hand.
 - Before a submit, you can still change anything on the page. Then click **Confirm to submit**.
 
-Keep the panel open while a task runs. Closing the panel stops the task.
+Keep the panel open while tasks run. Closing the panel stops every task.
 
 ### What the extension will not do
 
@@ -85,6 +134,9 @@ The summons window keeps its own logins, separate from the bot window and from y
 | "Could not reach Lemonade" | Run `lemonade-server status` in a terminal. Start Lemonade if it is not running, then click **Check Lemonade** again. |
 | "Lemonade has no Gemma, Llama, or Phi model" | Download a model with `lemonade-server pull Gemma-3-4b-it-GGUF`, then click **Check Lemonade** again. |
 | "Choose a Gemma, Llama, or Phi model in the settings first" | Click **Check Lemonade** and pick a model in the **Model** list. |
+| The panel says it is being controlled from another panel or window | The panel is also open in its own window. Use that one, or close it. |
+| The bot's instruction does not reach the queue | Check that **Bot tab** says "Open, listening". Send the setup prompt again. If it still does not arrive, type the instruction in the panel. |
+| **Bot tab** says "Open, but not on" your assistant | The bot window is on another website. Go back to your assistant in that window. |
 | "The summons window is not open" | Click the toolbar button to activate. |
 | No orange glow in the summons window | You did not allow access to websites. Click the toolbar button again and click **Allow**. |
 | The task says a page "cannot be read or driven" | Firefox protects some pages, such as its own settings and the Add-ons store. Use a normal website. |

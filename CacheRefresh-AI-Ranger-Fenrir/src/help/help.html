@@ -34,7 +34,7 @@
         <ol>
           <li>Click the <b>AI-Ranger Fenrir</b> button in the Firefox toolbar. When Firefox asks about access to websites, click <b>Allow</b>.</li>
           <li>Two windows open. The <b>bot window</b> is on your chat assistant. The <b>summons window</b> has a glowing orange border and is where websites are driven.</li>
-          <li>In the bot window, sign in to your assistant yourself. The extension does not read instructions from it yet, so you can leave this for later.</li>
+          <li>In the bot window, sign in to your assistant yourself.</li>
           <li>In the panel, under <b>Local model</b>, click <b>Check Lemonade</b>. It should say "Connected" and show your model.</li>
         </ol>
         <p class="hint">
@@ -61,6 +61,30 @@
       </section>
 
       <section>
+        <h2>4. Connect your bot</h2>
+        <ol>
+          <li>In the bot window, paste this into the conversation and send it:</li>
+        </ol>
+        <pre id="bot-prompt">You can ask my browser extension, AI-Ranger, to do things on websites for me.
+
+When you want it to do something, put the instruction in a fenced code block with the language tag "ranger". For example, a block tagged ranger could contain: Go to example.com and tell me what the heading says.
+
+Rules:
+- One block is one task. Write it in plain language.
+- Name the website, and include every detail the task needs, such as the text to fill in.
+- Say where to stop, for example "Stop before sending." I approve every submit myself.
+- To use a second browser tab at the same time, make "tab: 2" the first line of the block.
+- Use a ranger block only when I ask for something to be done on a website. Do not repeat the example above.
+- I will give you results as messages that start with "AI-Ranger result".</pre>
+        <ol start="2">
+          <li>Ask the bot for something on a website. Its marked instruction appears under <b>Queue</b> in the panel and starts by itself.</li>
+          <li>An instruction that was already in the conversation when it opened is put on hold. Click <b>Run</b> to start it or <b>Remove</b> to drop it.</li>
+          <li>When a task ends, the result is put in the bot's chat box. You press send.</li>
+        </ol>
+        <p class="hint">Reading replies has been tried on a test page, not yet in a signed-in Grok conversation. If nothing reaches the queue, type the instruction in the panel.</p>
+      </section>
+
+      <section>
         <h2>What the buttons do</h2>
         <dl>
           <dt>Start</dt><dd>Begins the task in the instruction box.</dd>
@@ -70,6 +94,8 @@
           <dt>Review</dt><dd>When on, every step waits for Proceed. You can change the text of a step before it is typed.</dd>
           <dt>Confirm to submit</dt><dd>Approves a step that submits, buys, sends, or signs in. Read the page before you click.</dd>
           <dt>Skip this step</dt><dd>Refuses the step that is waiting. The task carries on without it.</dd>
+          <dt>Arrange windows</dt><dd>Puts the bot, the driven pages, Lemonade, and this panel in the four corners of the screen.</dd>
+          <dt>Deactivate</dt><dd>Stops every task and stops reading the bot window.</dd>
         </dl>
       </section>
 

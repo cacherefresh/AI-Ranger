@@ -1,39 +1,43 @@
-// Access to the driving tab: the active tab of the summons window.
+// Access to the driving tabs: the tabs in the summons container.
 
-import { findTabs, SUMMONS_CONTAINER } from '../background/activate.js';
+import { findTabs, SUMMONS_CONTAINER, SUMMONS_PAGE } from '../background/activate.js';
+import { runInTab } from '../lib/browser-api.js';
+import { MAX_TABS } from './queue.js';
 import { SENSITIVE } from './guard.js';
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export function createPage(api) {
+// The driving tabs, in order. Tab 1 is the first tab of the summons window.
+export async function drivingTabs(api) {
+  const tabs = await findTabs(api, SUMMONS_CONTAINER);
+  return tabs.sort((x, y) => x.windowId - y.windowId || x.index - y.index).slice(0, MAX_TABS);
+}
+
+// `slot` is the driving tab's number. The page keeps to the tab it first
+// used, so make a new page for each task.
+export function createPage(api, slot = 1) {
+  let tabId = null;
+
   async function drivingTab() {
-    const tabs = await findTabs(api, SUMMONS_CONTAINER);
-    const tab = tabs.find((t) => t.active) ?? tabs[0];
-    if (!tab) throw new Error('The summons window is not open. Click the toolbar button to activate.');
-    return tab;
+    if (tabId != null) return api.tabs.get(tabId).catch(() => Promise.reject(new Error('The driving tab was closed.')));
+    const tabs = await drivingTabs(api);
+    if (!tabs.length) throw new Error('The summons window is not open. Click the toolbar button to activate.');
+    // Open more driving tabs when the task names one that is not there yet.
+    while (tabs.length < slot) {
+      tabs.push(await api.tabs.create({ windowId: tabs[0].windowId, cookieStoreId: tabs[0].cookieStoreId, url: SUMMONS_PAGE, active: false }));
+    }
+    tabId = tabs[slot - 1].id;
+    return tabs[slot - 1];
   }
 
-  async function loaded(tabId) {
+  async function loaded(id) {
     for (let waited = 0; waited < 15000; waited += 200) {
-      if ((await api.tabs.get(tabId)).status === 'complete') return;
+      if ((await api.tabs.get(id)).status === 'complete') return;
       await sleep(200);
     }
   }
 
-  // Run one of the driver's functions in the page.
-  async function drive(tabId, method, args) {
-    const run = async (injection) => {
-      const [{ result, error }] = await api.scripting.executeScript({ target: { tabId }, ...injection });
-      // Firefox reports an error from the page here and does not reject.
-      if (error) throw new Error(error.message ?? String(error));
-      return result;
-    };
-    await run({ files: ['/src/content/driver.js'] });
-    return run({
-      func: (name, list) => globalThis.fenrirDriver[name](...list),
-      args: [method, args],
-    });
-  }
+  const drive = (id, method, args) => runInTab(api, id, '/src/content/driver.js', 'fenrirDriver', method, args);
 
   return {
     async snapshot() {

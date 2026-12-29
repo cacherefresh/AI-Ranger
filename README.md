@@ -4,7 +4,7 @@ AI-Ranger is a self-driving browser setup. Your chat assistant's bot says what t
 
 The first deliverable is **Fenrir**, a Firefox WebExtension (Manifest V3) in the [`CacheRefresh-AI-Ranger-Fenrir/`](CacheRefresh-AI-Ranger-Fenrir/) folder. A Chrome extension is planned later and will live in its own subfolder.
 
-> **Status: early build.** Fenrir loads in Firefox, and its Activate button opens the bot tab and the summons window in their two containers. You can type an instruction in the panel and the local model drives the summons tab, with every submit waiting for your click. Reading instructions from the bot tab is not built yet. Everything below describes the planned product. See [docs/PLAN.md](docs/PLAN.md) for the full plan and where each phase stands.
+> **Status: early build.** Every phase of the plan except the Firefox Add-ons listing is built. Fenrir reads marked instructions from the bot tab, drives up to four tabs with a local model, waits for your click on every submit, and can tile its windows in four quadrants. Reading replies on the real Grok and Meta AI sites has not been checked yet. See [docs/PLAN.md](docs/PLAN.md) for the full plan and where each phase stands.
 
 ## How it works
 
@@ -14,7 +14,7 @@ The first deliverable is **Fenrir**, a Firefox WebExtension (Manifest V3) in the
 4. The extension performs that step on the **driving tab**. Driven tabs live in the **AI-Ranger Summons** container, in their own window, apart from your bot tab.
 5. Anything that submits, buys, sends, or signs in waits for your click.
 
-The first version (the MVP) uses one Grok bot tab and one driving tab.
+The first version uses one bot tab and up to four driving tabs.
 
 ## Features
 
@@ -32,13 +32,13 @@ The first version (the MVP) uses one Grok bot tab and one driving tab.
 - **American models only.** Google Gemma 3 by default, with Meta Llama or Microsoft Phi as fallbacks.
 - **Works for anyone.** When you are signed into your assistant, it uses your own bots.
 
-Planned after the MVP:
+Also built:
 
 - **Several tabs driven at once.**
 - **2x2 quadrant layout.** Bot tab top left, driving tab top right, Lemonade bottom left, and a control panel bottom right.
 - **Control panel.** One place to see and interact with your bots, the Lemonade server, and the pages being driven. It shows which bot controls which page, with a particle-beam effect from the list of bots to the page each one controls.
 
-Screenshots will be added once the extension exists.
+Screenshots will be added later.
 
 ## Notes about future plans
 
@@ -69,14 +69,14 @@ Windows and Linux are both supported.
 
 To set up what works today, start at [HUMAN_USER_INSTRUCTIONS/](HUMAN_USER_INSTRUCTIONS/README.md). For using it day to day, see [docs/HOW_TO_USE_LATEST.md](docs/HOW_TO_USE_LATEST.md). Guides for earlier major versions are in [docs/versions/](docs/versions/).
 
-The steps below are the planned steps for the finished product.
+In short:
 
 1. **Install Firefox** (current release).
 2. **Install AMD Lemonade Server** and start it so its local OpenAI-compatible endpoint is available.
 3. **Pull a Google Gemma 3 model** in Lemonade. If Gemma 3 is not suitable, use a Meta Llama or Microsoft Phi model. Do not use Chinese models such as Qwen or DeepSeek, even if Lemonade lists them as defaults.
 4. **Install the Fenrir extension.** It needs Firefox 140 or later. Until it is listed on Firefox Add-ons, load it as a temporary add-on. See [HUMAN_DEVELOPER_INSTRUCTIONS/A_install_and_test_firefox_extension.md](HUMAN_DEVELOPER_INSTRUCTIONS/A_install_and_test_firefox_extension.md).
 5. **Click Activate** on the Fenrir toolbar button. In the bot tab it opens, sign into your assistant yourself. This is needed once, because the bot tab is in its own container. The extension never handles your passwords.
-6. **Teach your bot the instruction format** by pasting the setup prompt into the conversation once. (The prompt ships with the extension build.)
+6. **Teach your bot the instruction format** by pasting the [setup prompt](docs/BOT_SETUP_PROMPT.md) into the conversation once.
 7. **Give your bot a task.** The driven website appears in the summons window.
 
 Recommended: run AI-Ranger under a dedicated local user account.
@@ -92,6 +92,7 @@ AI-Ranger/
   docs/
     PLAN.md                          Full plan
     HOW_TO_USE_LATEST.md             Day-to-day use, for the current version
+    BOT_SETUP_PROMPT.md              Text to paste to your bot once
     versions/                        The how-to-use guide at each earlier major release
     handoffs/                        Briefs for work handed from one agent to another
     github-setup/
