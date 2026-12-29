@@ -25,7 +25,7 @@ The longer-term layout is a 2x2 quadrant:
 | Top left | The bot tab (the assistant's output). |
 | Top right | The summons window, holding the driven tabs. |
 | Bottom left | Lemonade, visible so it can be monitored. |
-| Bottom right | Reserved for a future monitoring panel. It shows which pages are being run and which bot controls which page (usually just one), with a particle-beam effect from the list of bots to the page each one controls. |
+| Bottom right | Reserved for a future control panel. It shows the user's bots, the Lemonade server, and the pages being run, and the user interacts with all of them from there. It shows which bot controls which page (usually just one), with a particle-beam effect from the list of bots to the page each one controls. |
 
 ## 2. Repository layout
 
@@ -230,7 +230,7 @@ Operating system: Windows or Linux. The extension itself does not depend on the 
 | 9 | Several driving tabs | Several tabs in the summons container driven at once. A block can name which driving tab it is for. |
 | 10 | Quadrant layout | 2x2 window layout. |
 | 11 | Listing on Firefox Add-ons | See [HUMAN_DEVELOPER_INSTRUCTIONS/D_list_on_firefox_addons.md](../HUMAN_DEVELOPER_INSTRUCTIONS/D_list_on_firefox_addons.md). |
-| 12 | Monitoring panel | Bottom-right panel with bot-to-page mapping and particle-beam effect. |
+| 12 | Control panel | Bottom-right panel: see and interact with the bots, the Lemonade server, and the driven pages, with bot-to-page mapping and particle-beam effect. |
 | Later | Chrome port | Chrome extension in its own subfolder. |
 
 Each phase is built when the owner hands it off. The MVP is phases 1 to 6.
@@ -260,6 +260,7 @@ Each phase is built when the owner hands it off. The MVP is phases 1 to 6.
 | What can the user do with a step that is waiting? | Approve it (Proceed, or Confirm to submit for a submit-like step) or skip it. A skipped step is not run, and the model is told. |
 | What add-on ID does Fenrir use? | `ai-ranger-summon-fenrir@cacherefresh.com`. It is permanent once the extension is listed. |
 | How are later drivers named? | `ai-ranger-summon-` and the driver's own name. Fenrir is only the Firefox extension. |
+| Is AI-Ranger only for forms? | No. It drives any website interaction: opening pages, clicking, reading, and filling in. Forms are one use. |
 
 ## 10. Open questions
 

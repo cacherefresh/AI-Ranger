@@ -35,8 +35,8 @@ The first version (the MVP) uses one Grok bot tab and one driving tab.
 Planned after the MVP:
 
 - **Several tabs driven at once.**
-- **2x2 quadrant layout.** Bot tab top left, driving tab top right, Lemonade bottom left, and a monitoring panel bottom right.
-- **Monitoring panel.** Shows which pages are being run and which bot controls which page, with a particle-beam effect from the list of bots to the page each one controls.
+- **2x2 quadrant layout.** Bot tab top left, driving tab top right, Lemonade bottom left, and a control panel bottom right.
+- **Control panel.** One place to see and interact with your bots, the Lemonade server, and the pages being driven. It shows which bot controls which page, with a particle-beam effect from the list of bots to the page each one controls.
 
 Screenshots will be added once the extension exists.
 
