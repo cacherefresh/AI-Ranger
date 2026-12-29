@@ -1,0 +1,8 @@
+<h1>Book search</h1>
+<p>A search only looks something up. Try "garden", "bread", or an author's name.</p>
+<form method="get" action="/search" role="search">
+  <label for="q">Search the library</label>
+  <input id="q" name="q" type="search" value="{{query}}">
+  <button type="submit">Search</button>
+</form>
+{{results}}

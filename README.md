@@ -105,6 +105,7 @@ AI-Ranger/
       PLAN.md                        Full plan
       handoffs/                      Briefs for work handed from one agent to another
   CacheRefresh-AI-Ranger-Fenrir/     Firefox extension (Fenrir)
+  test-form-server/                  Practice forms on your own computer, for trying the extension
   (future)                           Chrome extension, in its own subfolder
 ```
 

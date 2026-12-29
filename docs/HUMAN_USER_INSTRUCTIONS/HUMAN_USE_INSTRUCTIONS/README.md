@@ -17,6 +17,8 @@ In each new conversation, first paste the setup message from [3_connect_your_bot
 
 If a website needs a password or a code, type it yourself in the summons window.
 
+To practice without touching a real website, use the practice forms in [test-form-server](../../../test-form-server/README.md).
+
 ## Put the windows in the four corners
 
 Do this before you start a task.

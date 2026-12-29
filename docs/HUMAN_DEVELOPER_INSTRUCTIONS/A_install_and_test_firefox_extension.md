@@ -63,7 +63,7 @@ web-ext run
 
 ## Manual test checklist
 
-Run every item. The "Bot tab" section needs a signed-in assistant, and it is the part that has not been checked on the real sites yet. Use test sites you do not mind filling in. Never test purchases with real payment details.
+Run every item. The "Bot tab" section needs a signed-in assistant, and it is the part that has not been checked on the real sites yet. Use the practice pages in [test-form-server](../../test-form-server/README.md), or test sites you do not mind filling in. Never test purchases with real payment details.
 
 ### Setup and settings
 

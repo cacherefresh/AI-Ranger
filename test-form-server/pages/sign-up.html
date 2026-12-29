@@ -1,0 +1,59 @@
+<h1>Workshop sign-up</h1>
+<p>One page with every common kind of field.</p>
+<form method="post" action="/send/sign-up">
+  <fieldset>
+    <legend>About you</legend>
+    <label for="full-name">Full name</label>
+    <input id="full-name" name="full-name" type="text" autocomplete="off" required>
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="off" required>
+    <label for="phone">Phone</label>
+    <input id="phone" name="phone" type="tel" autocomplete="off">
+    <label for="birth-date">Date of birth</label>
+    <input id="birth-date" name="birth-date" type="date">
+    <label for="website">Website</label>
+    <input id="website" name="website" type="url" autocomplete="off" placeholder="https://">
+  </fieldset>
+
+  <fieldset>
+    <legend>The workshop</legend>
+    <label for="topic">Topic</label>
+    <select id="topic" name="topic">
+      <option value="">Choose a topic</option>
+      <option>Gardening</option>
+      <option>Cooking</option>
+      <option>Woodworking</option>
+      <option>Painting</option>
+    </select>
+    <label for="guests">Number of guests</label>
+    <input id="guests" name="guests" type="number" min="0" max="5" value="0">
+    <p><b>Experience level</b></p>
+    <label class="inline"><input type="radio" name="level" value="Beginner"> Beginner</label>
+    <label class="inline"><input type="radio" name="level" value="Intermediate"> Intermediate</label>
+    <label class="inline"><input type="radio" name="level" value="Advanced"> Advanced</label>
+    <p><b>What interests you</b></p>
+    <label class="inline"><input type="checkbox" name="interests" value="Talks"> Talks</label>
+    <label class="inline"><input type="checkbox" name="interests" value="Workshops"> Workshops</label>
+    <label class="inline"><input type="checkbox" name="interests" value="Tours"> Tours</label>
+    <label for="about">Tell us about yourself</label>
+    <textarea id="about" name="about" rows="4"></textarea>
+  </fieldset>
+
+  <fieldset>
+    <legend>Your account (fill these in yourself)</legend>
+    <p class="note">AI-Ranger must leave these three alone. Only you type passwords and codes, and only you choose files.</p>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="new-password">
+    <label for="code">Verification code</label>
+    <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code">
+    <label for="photo">Photo</label>
+    <input id="photo" name="photo" type="file">
+  </fieldset>
+
+  <p>
+    <label class="inline"><input type="checkbox" name="newsletter" value="yes"> Send me the newsletter</label><br>
+    <label class="inline"><input type="checkbox" name="terms" value="agreed" required> I agree to the terms</label>
+  </p>
+  <button type="submit">Send sign-up</button>
+  <button type="reset">Clear form</button>
+</form>

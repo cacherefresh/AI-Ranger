@@ -23,6 +23,7 @@ The rules are recorded in [docs/HUMAN_SYSOPS_INSTRUCTIONS/github-setup/branch-ru
 - Anything a person has to know or do goes in one of the `HUMAN_` folders, and anything only agents need goes in `docs/AI_DOCS_INSTRUCTIONS/`. Do not put loose files in `docs/`: only the how-to-use guide lives there directly.
 - `docs/HUMAN_DEVELOPER_INSTRUCTIONS/` holds the steps the owner performs by hand. Keep these files current when a change affects installing, testing, merging, releasing, or listing the extension.
 - `CacheRefresh-AI-Ranger-Fenrir/` is the Firefox extension (Fenrir). It is plain JavaScript, HTML, and CSS with no build step. Its unit tests are in `tests/` and run with `node --test` from that folder.
+- `test-form-server/` is a small website of practice forms that runs on the user's own computer, for trying the extension. It is plain Node with no dependencies, and it is not part of the extension. Its `README.md` says how to run it. Keep its example data made up and general.
 - `.github/workflows/qa.yml` runs the unit tests, the linter, and a package build on every pull request, plus a release check on pull requests into `sanctuary`.
 - `.github/workflows/ci.yml` checks the branch flow of a pull request, the manifest, and the linter.
 - `.github/workflows/release.yml` runs when the owner pushes a release tag. It creates a draft GitHub release with the extension package and the how-to-use guide attached.

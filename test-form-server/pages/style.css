@@ -1,0 +1,108 @@
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  max-width: 44em;
+  margin: 0 auto;
+  padding: 16px;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #8888;
+}
+
+label,
+legend {
+  display: block;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+label.inline {
+  display: inline;
+  margin-right: 12px;
+  font-weight: 400;
+}
+
+input:not([type='checkbox'], [type='radio']),
+select,
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px;
+  font: inherit;
+}
+
+fieldset {
+  margin-top: 12px;
+  border: 1px solid #8888;
+  border-radius: 6px;
+}
+
+button {
+  margin: 16px 8px 0 0;
+  padding: 8px 14px;
+  font: inherit;
+}
+
+.note {
+  padding: 8px 12px;
+  border-left: 4px solid #c80;
+  background: #cc880022;
+}
+
+.danger {
+  border-left-color: #c22;
+  background: #cc222222;
+}
+
+article {
+  margin-top: 16px;
+  padding: 0 12px 8px;
+  border: 1px solid #8888;
+  border-radius: 6px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+[role='listbox'] {
+  margin: 4px 0;
+  padding: 0;
+  border: 1px solid #8888;
+  list-style: none;
+}
+
+[role='option'] {
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+[role='option']:hover,
+[role='option'][aria-selected='true'] {
+  background: #8884;
+}
+
+iframe {
+  width: 100%;
+  height: 11em;
+  border: 1px solid #8888;
+}
