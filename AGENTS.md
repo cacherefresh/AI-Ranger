@@ -18,7 +18,8 @@ The rules are recorded in [docs/github-setup/branch-rules.json](docs/github-setu
 
 - README and documentation live at the repo root and in `docs/`.
 - `docs/handoffs/` holds handoffs between agents. See "Agent handoffs" below.
-- `docs/HOW_TO_USE_LATEST.md` is the user's guide to installing and using the system, and `docs/versions/` keeps its copies for earlier major releases. See "Keep the how-to-use guide current" below.
+- `HUMAN_USER_INSTRUCTIONS/` holds the steps a user follows to set the system up, numbered in the order to do them.
+- `docs/HOW_TO_USE_LATEST.md` is the user's guide to using the system day to day, and `docs/versions/` keeps its copies for earlier major releases. See "Keep the how-to-use guide current" below.
 - `HUMAN_DEVELOPER_INSTRUCTIONS/` holds the steps the owner performs by hand. Keep these files current when a change affects installing, testing, merging, releasing, or listing the extension.
 - `CacheRefresh-AI-Ranger-Fenrir/` is the Firefox extension (Fenrir). It is plain JavaScript, HTML, and CSS with no build step. Its unit tests are in `tests/` and run with `node --test` from that folder.
 - `.github/workflows/qa.yml` runs the unit tests, the linter, and a package build on every pull request, plus a release check on pull requests into `sanctuary`.
@@ -27,16 +28,22 @@ The rules are recorded in [docs/github-setup/branch-rules.json](docs/github-setu
 
 ## Keep the how-to-use guide current
 
-[docs/HOW_TO_USE_LATEST.md](docs/HOW_TO_USE_LATEST.md) is the one user guide: how to set up a new laptop and how to use the system. It must always describe the extension as it is built right now. Update it as part of the work, not afterward.
+User instructions live in three places, each with its own job:
 
-- It is the only place for user instructions. Do not write a second guide, and do not add a new document for each change. Change this one.
-- Every time you build or change something, check whether the guide is still true. If it is not, fix it in the same commit as the change.
+- [HUMAN_USER_INSTRUCTIONS/HUMAN_SETUP_INSTRUCTIONS/](HUMAN_USER_INSTRUCTIONS/HUMAN_SETUP_INSTRUCTIONS/): setup only, in numbered files.
+- [docs/HOW_TO_USE_LATEST.md](docs/HOW_TO_USE_LATEST.md): everything after setup, such as the controls, troubleshooting, updating, and removing. This is "the guide" below.
+- `src/help/help.html` in the extension: a short version of both, opened from the top of the panel.
+
+They must always describe the extension as it is built right now. Update them as part of the work, not afterward.
+
+- Do not add a new document for each change. Change these, and keep each instruction in the file whose job it is. Only the help page repeats the others, so when one changes, check the help page too.
+- Every time you build or change something, check whether the guide, the setup files, and the help page are still true. If one is not, fix it in the same commit as the change.
 - This covers anything a user would notice: setup steps, what Activate does, the panel's buttons and messages, permissions Firefox asks for, error messages in the troubleshooting table, limits such as the step limit, and the "What works today" and "Not built yet" lists.
 - The guide names the version it describes, and that must equal `version` in the extension's `manifest.json`. A unit test checks it. When you raise the version, read the whole guide against the build before you change the version it names.
 - When a phase is finished, read the whole guide once more against the finished build before you report the phase as done.
 - Write it for a person who has never seen the code: plain words, numbered steps, exact button names and messages as they appear on screen.
 - Link only to websites from the guide, never to other files in the repo. The guide is copied and attached to releases, and a link to a repo file would break in the copy. A unit test checks it.
-- Say in your report whether the guide changed, and what changed.
+- Say in your report whether the guide, the setup files, or the help page changed, and what changed.
 
 ### Earlier versions
 

@@ -2,18 +2,18 @@
 
 This guide describes version **0.3.0**.
 
-It takes a laptop with nothing installed to a working AI-Ranger: you type an instruction, and a model running on the laptop carries it out on a website while you approve every submit.
+You type an instruction, and a model running on your laptop carries it out on a website while you approve every submit.
 
-It takes about 30 minutes, most of it waiting for a model to download.
+## Set it up first
 
-## What you are setting up
+Setup is in two files in the `HUMAN_USER_INSTRUCTIONS/HUMAN_SETUP_INSTRUCTIONS/` folder of the AI-Ranger repository. Do them once, in this order:
 
-| Part | What it does |
-| --- | --- |
-| **Firefox** | The browser everything runs in. |
-| **Lemonade Server** | Runs an AI model on this laptop. Nothing is sent to the internet. |
-| **A model** (Google Gemma) | Decides the next step: where to click, what to type. |
-| **Fenrir** | The Firefox extension in this repository. It reads the page, asks the model for one step, and does it. |
+1. `1_set_up_laptop_with_lemonade.md`: Lemonade Server and a model.
+2. `2_set_up_firefox_extension.md`: Firefox and the extension.
+
+Both are also inside the extension: click **How to set up and use** at the top of the panel.
+
+## What you see
 
 When it is running you will see three things:
 
@@ -28,107 +28,7 @@ When it is running you will see three things:
 
 Not built yet: the extension does not read instructions from your chat assistant. The bot window opens, but for now you copy the instruction into the panel yourself.
 
-## Before you start
-
-You need:
-
-- A laptop with Windows or Linux. Suggested minimum: an AMD Ryzen AI processor, 32 GB of memory, and a graphics processor with 8 GB of memory. A smaller laptop can work with a smaller model, but more slowly.
-- About 10 GB of free disk space.
-- An internet connection for the downloads.
-
-Recommended: create a separate user account on the laptop just for AI-Ranger and do everything below in that account. It keeps the browser that gets driven apart from your everyday one.
-
-## Step 1: Install Firefox
-
-1. Download Firefox from https://www.mozilla.org/firefox/ and install it.
-2. Open it and check the version: menu, **Help**, **About Firefox**. It must be version 140 or later.
-
-## Step 2: Install Lemonade Server
-
-1. Go to https://lemonade-server.ai and follow the install instructions for your operating system.
-2. Open a terminal (on Windows: PowerShell) and check that it is running:
-
-   ```
-   lemonade-server status
-   ```
-
-   If it says the server is not running, start Lemonade from your applications menu and run the command again.
-
-## Step 3: Download a model
-
-1. In the terminal, download Google Gemma 3:
-
-   ```
-   lemonade-server pull Gemma-3-4b-it-GGUF
-   ```
-
-   This is about 3.5 GB.
-
-2. Check that it arrived:
-
-   ```
-   lemonade-server list --downloaded
-   ```
-
-Rules for models:
-
-- Use Google Gemma. If Gemma does not work well on your laptop, use a Meta Llama or Microsoft Phi model.
-- Do not use Qwen or DeepSeek models, even if Lemonade suggests them. The extension will not list them anyway.
-- A larger Gemma model follows instructions better but needs more memory and is slower. Start with the one above.
-
-## Step 4: Get the extension
-
-1. Install Git from https://git-scm.com if the laptop does not have it.
-2. In the terminal, go to the folder where you keep projects and run:
-
-   ```
-   git clone https://github.com/cacherefresh/AI-Ranger.git
-   ```
-
-   This creates an `AI-Ranger` folder. The extension is the `CacheRefresh-AI-Ranger-Fenrir` folder inside it.
-
-## Step 5: Load the extension into Firefox
-
-Fenrir is not in the Firefox Add-ons store yet, so you load it by hand.
-
-1. In Firefox, type `about:debugging#/runtime/this-firefox` in the address bar and press Enter.
-2. Click **Load Temporary Add-on**.
-3. Go to the `AI-Ranger/CacheRefresh-AI-Ranger-Fenrir` folder and select the file `manifest.json`.
-
-The AI-Ranger Fenrir panel opens in the sidebar, and a Fenrir button appears in the toolbar.
-
-**Firefox removes a temporary add-on every time it closes.** After each restart of Firefox, do step 5 again. Your settings, your containers, and your sign-ins are kept.
-
-## Step 6: Activate
-
-1. Click the **AI-Ranger Fenrir** button in the toolbar.
-2. Firefox asks whether the extension may access your data for all websites. Click **Allow**. The extension needs this to read and drive the pages in the summons window. It only ever touches tabs in that window.
-3. Two new windows open:
-   - The **bot window**, on your chat assistant.
-   - The **summons window**, dark with a glowing orange border.
-4. Put them side by side.
-5. In the bot window, sign in to your assistant. You have to do this even if you are signed in elsewhere in Firefox, because this window keeps its own separate logins. You only do it once.
-
-## Step 7: Connect the panel to Lemonade
-
-1. In the panel, scroll down to **Local model**.
-2. Click **Check Lemonade**.
-3. It should say "Connected" and show your Gemma model in the **Model** list.
-
-If it says it cannot reach Lemonade, see "If something goes wrong" below.
-
-## Step 8: Your first task
-
-1. In the panel, under **Instructions**, type:
-
-   ```
-   Go to example.com and tell me what the heading says.
-   ```
-
-2. Click **Start**.
-3. Watch the summons window open the page. The steps appear in the panel under **Steps**, and the answer appears below them when the task ends.
-
-Tips for writing instructions:
+## Writing instructions
 
 - Name the website. The extension opens a site you named without asking. For any other site it stops and waits for you.
 - Give it the information it needs to fill in. If something is missing, it asks you in the panel.
@@ -138,9 +38,10 @@ Tips for writing instructions:
 
 ### Starting up
 
-1. Open Firefox and load the extension (step 5).
-2. Click the toolbar button to activate (step 6). The two windows come back.
-3. Type an instruction and click **Start**.
+1. Check that Lemonade is running: `lemonade-server status` in a terminal.
+2. Open Firefox and load the extension: on `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and select `manifest.json` in the `CacheRefresh-AI-Ranger-Fenrir` folder. Firefox removes it each time it closes.
+3. Click the **AI-Ranger Fenrir** toolbar button to activate. The two windows come back.
+4. Type an instruction and click **Start**.
 
 ### The controls
 
@@ -171,9 +72,9 @@ The summons window keeps its own logins, separate from the bot window and from y
 
 | Problem | What to do |
 | --- | --- |
-| The Fenrir button or panel is gone | Firefox was restarted. Load the extension again (step 5). |
+| The Fenrir button or panel is gone | Firefox was restarted. Load the extension again (see "Starting up"). |
 | "Could not reach Lemonade" | Run `lemonade-server status` in a terminal. Start Lemonade if it is not running, then click **Check Lemonade** again. |
-| "Lemonade has no Gemma, Llama, or Phi model" | Download a model (step 3), then click **Check Lemonade** again. |
+| "Lemonade has no Gemma, Llama, or Phi model" | Download a model with `lemonade-server pull Gemma-3-4b-it-GGUF`, then click **Check Lemonade** again. |
 | "Choose a Gemma, Llama, or Phi model in the settings first" | Click **Check Lemonade** and pick a model in the **Model** list. |
 | "The summons window is not open" | Click the toolbar button to activate. |
 | No orange glow in the summons window | You did not allow access to websites. Click the toolbar button again and click **Allow**. |
@@ -206,6 +107,7 @@ To see error details: on `about:debugging#/runtime/this-firefox`, click **Inspec
 
 In the `AI-Ranger` folder:
 
+- `HUMAN_USER_INSTRUCTIONS/` has the setup steps.
 - `README.md` and `docs/PLAN.md` say what the project is and where it is going.
 - `docs/versions/` has this guide as it was for earlier major versions.
 - `HUMAN_DEVELOPER_INSTRUCTIONS/` has the testing and release steps for the developer.

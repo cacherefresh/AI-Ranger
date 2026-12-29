@@ -28,6 +28,7 @@ CacheRefresh-AI-Ranger-Fenrir/
       page.js              Reaches the summons tab from the panel
     lib/
       browser-api.js       Wrapper around the extension API namespace
+    help/                  Setup and use instructions, opened from the panel
     sidebar/               Controller panel. The loop runs here.
     summons/
       summons.html         First page of the summons window

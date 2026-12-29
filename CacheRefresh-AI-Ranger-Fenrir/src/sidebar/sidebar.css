@@ -45,6 +45,10 @@ p {
   margin: 0 0 8px;
 }
 
+a {
+  color: var(--accent);
+}
+
 .status {
   color: var(--accent);
   font-weight: 600;

@@ -40,7 +40,7 @@ The version is written in two places, and they must match:
 - `version` in `CacheRefresh-AI-Ranger-Fenrir/manifest.json`.
 - The line "This guide describes version ..." near the top of `docs/HOW_TO_USE_LATEST.md`.
 
-Before changing them, read the how-to-use guide against the build and correct anything that is out of date. It is the guide users get with this release.
+Before changing them, read the how-to-use guide, the setup files in `HUMAN_USER_INSTRUCTIONS/`, and the extension's help page against the build and correct anything that is out of date. It is the guide users get with this release.
 
 **For a major release only** (`1.0.0`, `2.0.0`, and so on), also keep a copy of the guide in `docs/versions/`. Do this last, after the guide is final:
 

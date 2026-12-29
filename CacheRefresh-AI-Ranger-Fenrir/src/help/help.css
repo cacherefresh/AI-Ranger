@@ -1,0 +1,55 @@
+/* The colors and boxes come from the panel's stylesheet. */
+body {
+  max-width: 46em;
+  margin: 0 auto;
+  padding: 24px;
+  font-size: 16px;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+section {
+  padding: 16px;
+}
+
+ol,
+ul {
+  margin: 0 0 8px;
+  padding-left: 24px;
+  font-size: inherit;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+.hint {
+  font-size: 14px;
+}
+
+dl {
+  grid-template-columns: minmax(8em, 1fr) 2.5fr;
+  gap: 8px 16px;
+}
+
+dt {
+  color: inherit;
+  font-weight: 600;
+}
+
+dd {
+  font-weight: 400;
+}
+
+code {
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}

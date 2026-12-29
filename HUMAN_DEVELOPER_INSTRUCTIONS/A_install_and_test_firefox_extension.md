@@ -69,6 +69,7 @@ Run the items that exist in the build you are testing. For phases 1 to 5, that i
 
 - [ ] The extension loads with no errors on `about:debugging`.
 - [ ] The Fenrir panel opens in the sidebar.
+- [ ] **How to set up and use** at the top of the panel opens the instructions in a tab.
 - [ ] **Check Lemonade** in the panel finds Lemonade and lists only Gemma, Llama, and Phi models.
 - [ ] The Lemonade address and model are still set after the panel is closed and opened again.
 - [ ] An address that is not on this computer is refused.

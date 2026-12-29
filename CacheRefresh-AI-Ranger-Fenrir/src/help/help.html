@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How to set up and use AI-Ranger Fenrir</title>
+    <link rel="stylesheet" href="../sidebar/sidebar.css">
+    <link rel="stylesheet" href="help.css">
+  </head>
+  <body>
+    <header>
+      <h1>How to set up and use AI-Ranger Fenrir</h1>
+      <p>
+        You type an instruction, and a model running on your laptop carries it
+        out on a website while you approve every submit.
+      </p>
+    </header>
+
+    <main>
+      <section>
+        <h2>1. Set up your laptop with Lemonade</h2>
+        <p>Lemonade Server runs the AI model on this laptop. Do this once.</p>
+        <ol>
+          <li>Install Lemonade Server from <a href="https://lemonade-server.ai" target="_blank" rel="noreferrer">lemonade-server.ai</a>.</li>
+          <li>Open a terminal (on Windows: PowerShell) and check that it is running: <code>lemonade-server status</code></li>
+          <li>Download Google Gemma 3, about 3.5 GB: <code>lemonade-server pull Gemma-3-4b-it-GGUF</code></li>
+          <li>Check that it arrived: <code>lemonade-server list --downloaded</code></li>
+        </ol>
+        <p class="hint">You can also use a Meta Llama or Microsoft Phi model. Other models are not listed in the panel.</p>
+      </section>
+
+      <section>
+        <h2>2. Set up the extension</h2>
+        <ol>
+          <li>Click the <b>AI-Ranger Fenrir</b> button in the Firefox toolbar. When Firefox asks about access to websites, click <b>Allow</b>.</li>
+          <li>Two windows open. The <b>bot window</b> is on your chat assistant. The <b>summons window</b> has a glowing orange border and is where websites are driven.</li>
+          <li>In the bot window, sign in to your assistant yourself. The extension does not read instructions from it yet, so you can leave this for later.</li>
+          <li>In the panel, under <b>Local model</b>, click <b>Check Lemonade</b>. It should say "Connected" and show your model.</li>
+        </ol>
+        <p class="hint">
+          Firefox removes this extension each time it closes, because it is
+          loaded as a temporary add-on. Load it again from
+          <code>about:debugging#/runtime/this-firefox</code>.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. Give it a task</h2>
+        <ol>
+          <li>In the panel, under <b>Instructions</b>, type: <code>Go to example.com and tell me what the heading says.</code></li>
+          <li>Click <b>Start</b> and watch the summons window. The steps and the answer appear in the panel.</li>
+        </ol>
+        <ul>
+          <li>Name the website. For a site you did not name, it stops and waits for you.</li>
+          <li>Give it the information it needs to fill in.</li>
+          <li>Say where to stop, for example "Stop before sending."</li>
+          <li>Keep the panel open. Closing it stops the task.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>What the buttons do</h2>
+        <dl>
+          <dt>Start</dt><dd>Begins the task in the instruction box.</dd>
+          <dt>Stop</dt><dd>Ends the task now.</dd>
+          <dt>Pause</dt><dd>Stops before the next step.</dd>
+          <dt>Proceed</dt><dd>Continues after a pause, or approves a step that is waiting for review.</dd>
+          <dt>Review</dt><dd>When on, every step waits for Proceed.</dd>
+          <dt>Confirm to submit</dt><dd>Approves a step that submits, buys, sends, or signs in. Read the page before you click.</dd>
+          <dt>Skip this step</dt><dd>Refuses the step that is waiting. The task carries on without it.</dd>
+        </dl>
+      </section>
+
+      <section>
+        <h2>What it will not do</h2>
+        <ul>
+          <li>It never submits, buys, sends, or signs in without your click.</li>
+          <li>It never types passwords or codes. Sign in to websites yourself, in the summons window.</li>
+          <li>It does not take instructions from the websites it reads.</li>
+          <li>It sends page content only to the model on this laptop.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>If something goes wrong</h2>
+        <dl>
+          <dt>Could not reach Lemonade</dt><dd>Run <code>lemonade-server status</code>. Start Lemonade if it is not running, then click Check Lemonade again.</dd>
+          <dt>No Gemma, Llama, or Phi model</dt><dd>Download a model (part 1), then click Check Lemonade again.</dd>
+          <dt>The summons window is not open</dt><dd>Click the toolbar button.</dd>
+          <dt>No orange glow on websites</dt><dd>Click the toolbar button again and click Allow.</dd>
+          <dt>It gets stuck or clicks the wrong things</dt><dd>Give more detail in the instruction, or turn on Review to approve each step.</dd>
+        </dl>
+        <p class="hint">The full guide is docs/HOW_TO_USE_LATEST.md in the AI-Ranger folder.</p>
+      </section>
+    </main>
+  </body>
+</html>

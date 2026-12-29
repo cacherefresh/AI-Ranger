@@ -24,3 +24,25 @@ test('docs/versions holds only major-release copies of the guide', () => {
   const files = readdirSync(new URL('docs/versions/', repo)).filter((name) => name !== 'README.md');
   for (const name of files) assert.match(name, /^HOW_TO_USE_v[1-9]\d*\.0\.0\.md$/);
 });
+
+const read = (path) => readFileSync(new URL(path, repo), 'utf8');
+const SETUP = 'HUMAN_USER_INSTRUCTIONS/HUMAN_SETUP_INSTRUCTIONS/';
+const setup = readdirSync(new URL(SETUP, repo)).map((name) => read(SETUP + name)).join('\n');
+const help = read('CacheRefresh-AI-Ranger-Fenrir/src/help/help.html');
+const panel = read('CacheRefresh-AI-Ranger-Fenrir/src/sidebar/sidebar.html');
+
+// The help page is a short version of the setup files and the guide.
+test('the help page gives the same Lemonade commands as the setup files', () => {
+  const commands = (text) => [...new Set(text.match(/lemonade-server (?:status|pull \S+?|list --downloaded)(?=[<`\s])/g))].sort();
+  assert.equal(commands(setup).length, 3);
+  assert.deepEqual(commands(help), commands(setup));
+});
+
+test('the help page and the guide explain every task button in the panel', () => {
+  const buttons = [...panel.matchAll(/<button id="(?!send-answer|check-model)[^>]*>([^<]+)</g)].map((match) => match[1]);
+  assert.equal(buttons.length, 7);
+  for (const name of buttons) {
+    assert.ok(help.includes(`<dt>${name}</dt>`), `help page: ${name}`);
+    assert.ok(guide.includes(`| **${name}** |`), `guide: ${name}`);
+  }
+});

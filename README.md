@@ -52,7 +52,7 @@ Windows and Linux are both supported.
 
 ## Setup
 
-For a step-by-step guide to setting up a new laptop and using what works today, see [docs/HOW_TO_USE_LATEST.md](docs/HOW_TO_USE_LATEST.md). Guides for earlier major versions are in [docs/versions/](docs/versions/).
+To set up what works today, start at [HUMAN_USER_INSTRUCTIONS/](HUMAN_USER_INSTRUCTIONS/README.md). For using it day to day, see [docs/HOW_TO_USE_LATEST.md](docs/HOW_TO_USE_LATEST.md). Guides for earlier major versions are in [docs/versions/](docs/versions/).
 
 The steps below are the planned steps for the finished product.
 
@@ -76,11 +76,13 @@ AI-Ranger/
   LICENSE                            License
   docs/
     PLAN.md                          Full plan
-    HOW_TO_USE_LATEST.md             Setup and use, for the current version
+    HOW_TO_USE_LATEST.md             Day-to-day use, for the current version
     versions/                        The how-to-use guide at each earlier major release
     handoffs/                        Briefs for work handed from one agent to another
     github-setup/
       branch-rules.json              Branch and tag rules
+  HUMAN_USER_INSTRUCTIONS/           Start here to set up and use AI-Ranger
+    HUMAN_SETUP_INSTRUCTIONS/        1. Laptop with Lemonade, 2. Firefox extension
   HUMAN_DEVELOPER_INSTRUCTIONS/      Steps the human developer performs by hand
   CacheRefresh-AI-Ranger-Fenrir/     Firefox extension (Fenrir)
   (future)                           Chrome extension, in its own subfolder
