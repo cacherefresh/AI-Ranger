@@ -221,6 +221,44 @@ When the guard triggers, the panel shows the pending action for review, and only
 
 The guard also checks `navigate`. Only `http` and `https` addresses are allowed. Opening a site that the instruction names runs by itself. Opening any other site pauses for the user's proceed click, so that text on a web page cannot send the driving tab somewhere the user did not ask for.
 
+### Saving the user's time (phases 15 to 19, not built)
+
+**The goal.** The owner's main goal is to save the user's time. Before AI-Ranger, the user read the bot's directions in the chat, then opened the pages, typed into the fields, and signed in by hand. Now, when the bot says to open something or fill something in, AI-Ranger does that part. The user checks the result and makes the clicks that matter.
+
+**What stays as it is.** The safety rules in section 4 do not change, apart from the look-up question in phase 15. There is no setting that lets submit buttons run without the user: the owner decided against one on 2026-12-29. Sign-ins stay with the user. The user presses send in the bot's chat.
+
+**Phase 15: look-ups run by themselves.** Today a search waits for **Confirm to submit**, because a search box is a form. A look-up changes nothing on the website, so that wait only costs time. A step counts as a look-up only when all of these are true:
+
+- It submits a form that uses GET, or it presses Enter in a search box (`type=search`, `role=searchbox`, or inside `role=search`).
+- The form sends to the same website the page is on.
+- The form has no password or code field.
+
+Everything else that submits still waits for the user. A GET form to the same site does nothing that `navigate` to that site cannot already do, so this gives page content no new way out. This changes the wording of the "never presses submit" rule, so it needs the owner's yes: open question 7.
+
+**Phase 16: fill a whole form in one pass.** Today each field costs one model call of a few seconds, and the model writes the text itself. That is slow for long text, and the model can change the words. Instead:
+
+- The bot lists each value in its block as `Label: value`.
+- The extension types every value exactly as the bot wrote it. The local model never rewrites it. It only decides which field a value belongs in.
+- A value whose label matches exactly one field on the page is filled at once, without the model.
+- The model gets one call for the rest: a new `fill` action that maps the remaining values to fields. It covers text boxes, lists, checkboxes, and radio buttons.
+- Each field flashes as it is filled. Fields the user changed by hand are left alone, as now. Password and code fields are never filled.
+- Then the task stops before the submit, as now. The user reads the form and clicks.
+- A fill counts as one step toward the step limit.
+
+**Phase 17: carry on after the user's own click.** Today, when a step waits for **Confirm to submit** and the user clicks the website's own button instead, the task keeps waiting. Instead, the task notices that the page moved on, notes that the user did the step, and continues. Sign-in works the same way: when a page shows a password field, the task waits and says so, the user signs in in the summons window, and the task continues by itself once the sign-in page is gone.
+
+**Phase 18: one keypress to report back.** The result is already put in the bot's chat box. Also bring the bot window forward and put the cursor in the chat box, so the user only presses Enter. The extension still never presses send.
+
+**Phase 19: bot setup message for forms.** Tell the bot to list values as `Label: value`, to say where to stop, and that look-ups run by themselves while anything that sends or saves waits for the user.
+
+**Order.** Phase 15 first: it is small, and it fixes the search example. Then 16, the largest saving. Then 17, then 18 and 19 together. These come before phases 13 and 14.
+
+**How the owner tests it.**
+
+1. A search on a search engine, with the answer going back to the bot. No click is needed until the send.
+2. A form with ten or more fields, filled in one pass and stopped before the submit.
+3. A task across several pages with a sign-in in the middle.
+
 ## 6. Models
 
 - American models only.
@@ -286,15 +324,21 @@ Operating system: Windows or Linux. The extension itself does not depend on the 
 | 12 | Control panel | Built, first version. The panel shows the bot, the queue, the driven tabs, and Lemonade with its model and memory settings, and it draws a moving beam from the bots to each tab a bot task drives. In the quadrant layout it has a window of its own. It shows the one bot tab, not a list of several bots. |
 | 13 | Model choices | After the MVP. The panel offers **Low memory**, **Fast**, and **Max reasoning**, each picked for the user's own computer, tells the user about new models, and has **Browse better models**. See "Model choices" in section 6. |
 | 14 | SplitView-Window Mode | After the MVP. A toggle in the panel: the bot tab and the first driven tab side by side in one window, or the four quadrants. It is the answer to the window placement bug. See "Open issue: window placement" in section 1. |
+| 15 | Look-ups run by themselves | Next, if the owner says yes to open question 7. A search or other look-up no longer waits for the user. See "Saving the user's time" in section 5. |
+| 16 | Fill a whole form in one pass | Next. Values are typed exactly as the bot wrote them. Exact label matches need no model call, and one `fill` action covers the rest. |
+| 17 | Carry on after the user's own click | Next. The task continues when the user clicks the website's own button or signs in. |
+| 18 | One keypress to report back | Next. The cursor is put in the bot's chat box after the result is drafted. |
+| 19 | Bot setup message for forms | Next. The bot lists values as `Label: value`. |
 | Later | Chrome port | Chrome extension in its own subfolder. |
 
-Each phase is built when the owner hands it off. The MVP is phases 1 to 6.
+Each phase is built when the owner hands it off. The MVP is phases 1 to 6. Phases 15 to 19 serve the owner's main goal, saving the user's time, and come before phases 13 and 14.
 
 ## 9. Decisions made
 
 | Question | Decision |
 | --- | --- |
 | How does the extension know what in the bot tab is an instruction? | Only marked `ranger` blocks in the bot's replies. |
+| Should a setting let submit buttons run without the user's click? | No. Decided 2026-12-29. Steps that send, save, buy, or sign in always wait for the user. Time is saved in other ways: see "Saving the user's time" in section 5. |
 | Does the extension report back to the bot? | Yes, as a draft in the chat box. The user presses send. |
 | Which assistant platforms? | Any, through adapters. Grok first, Meta AI second. |
 | How many driving tabs? | One driven at a time for the MVP. All driven tabs live in the summons container and the summons window. |
@@ -327,3 +371,4 @@ Each phase is built when the owner hands it off. The MVP is phases 1 to 6.
 4. Which license will the listing use? The repository currently carries the Apache-2.0 license file.
 5. Does reading replies work on the real Grok page? The chat box selector was checked against the live site. Reading replies needs a signed-in conversation, so the owner tests it. Meta AI needs the same test.
 6. Answered: on desktops that do not let programs place windows, the layout will be SplitView-Window Mode (phase 14). Still open: does Firefox in X11 mode let **Arrange windows** work on such a desktop? It needs a try on a real desktop.
+7. Should look-ups run without the user's click (phase 15)? A search box is a form, so today a search waits for **Confirm to submit**. The proposal is to let a step run by itself when it only looks something up: a GET form to the same website with no password field, or Enter in a search box.
