@@ -17,15 +17,17 @@ The workflow file is `.github/workflows/qa.yml`. It runs:
 - `web-ext build`, to prove the extension packages cleanly.
 - On pull requests into `sanctuary` only, a **Release check**: the version has not been released before, and a major release has its copy of the how-to-use guide (see step 1).
 
-A second workflow, `.github/workflows/release.yml`, runs when you push a release tag. It is described in step 6.
+The CI workflow, `.github/workflows/ci.yml`, also runs on every pull request into a development branch or `sanctuary`. It checks that the pull request follows the branch model, that the manifest is valid, and that `web-ext lint` passes.
+
+A third workflow, `.github/workflows/release.yml`, runs when you push a release tag. It is described in step 6.
 
 Do these steps once, after the workflow file has been merged to `development`:
 
 1. On GitHub, open **Settings**, then **Actions**, then **General**. Make sure Actions are allowed to run.
-2. Open any pull request and confirm the **QA** check appears and finishes.
-3. Open **Settings**, then **Rules**, then **Rulesets**. In the rules for `sanctuary` and for the development branches, turn on **Require status checks to pass** and add the **QA** check. A check can only be chosen after it has run at least once, which is why step 2 comes first.
+2. Open any pull request and confirm the **QA** and **Manifest and web-ext lint** checks appear and finish.
+3. Open **Settings**, then **Rules**, then **Rulesets**. In the rules for `sanctuary` and for the development branches, turn on **Require status checks to pass** and add both checks. A check can only be chosen after it has run at least once, which is why step 2 comes first.
 
-From then on, a pull request cannot merge until QA passes.
+From then on, a pull request cannot merge until both pass.
 
 ## For each release
 
@@ -75,7 +77,7 @@ In the description, list what is in the release and paste your manual test resul
 
 ### 4. Check both gates
 
-- [ ] The **QA** check on the pull request is green.
+- [ ] The **QA** and **Manifest and web-ext lint** checks on the pull request are green.
 - [ ] The **Release check** on the pull request is green. If it fails, its message says what to fix: a version that was already released, or a missing or out-of-date copy of the guide for a major release.
 - [ ] Your manual test results are in the pull request, and every item passed.
 
@@ -96,17 +98,13 @@ git push origin v0.1.0
 
 Check the tag before you push it. Release tags are protected and cannot be moved or deleted afterward.
 
-Pushing the tag starts the **Release** workflow. It checks that the tag is on `sanctuary` and matches the manifest version, builds the extension package, and creates the release on GitHub with two files attached: the package (`.zip`) and the how-to-use guide for this version (`HOW_TO_USE_v0.1.0.md`). Open the **Actions** tab to watch it, then check the release under **Releases**.
+Pushing the tag starts the **Release** workflow. It checks that you pushed the tag, that the tag is annotated and on `sanctuary`, and that it matches the manifest version. Then it runs the tests, builds the extension package, and creates a **draft** release on GitHub with the package (`.zip`), the how-to-use guide for this version (`HOW_TO_USE_v0.1.0.md`), and their checksums (`SHA256SUMS`). Open the **Actions** tab to watch it.
 
-One-time setup for this workflow: on GitHub, open **Settings**, then **Actions**, then **General**, and under **Workflow permissions** choose **Read and write permissions**. Without it the workflow cannot create the release.
+The release is not public until you check the draft under **Releases** and click **Publish release**. The steps are in [docs/github-setup/README.md](../docs/github-setup/README.md), under "Verify and publish the draft".
 
 ### 7. If the Release workflow failed
 
-Read its error on the **Actions** tab. If the tag itself is right and only the workflow went wrong, create the release by hand:
-
-```
-gh release create v0.1.0 --title "v0.1.0" --generate-notes docs/HOW_TO_USE_LATEST.md
-```
+Read its error on the **Actions** tab, then follow "If something goes wrong" in [docs/github-setup/README.md](../docs/github-setup/README.md).
 
 ### 8. Bring development up to date
 

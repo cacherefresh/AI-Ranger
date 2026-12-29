@@ -23,7 +23,8 @@ The rules are recorded in [docs/github-setup/branch-rules.json](docs/github-setu
 - `HUMAN_DEVELOPER_INSTRUCTIONS/` holds the steps the owner performs by hand. Keep these files current when a change affects installing, testing, merging, releasing, or listing the extension.
 - `CacheRefresh-AI-Ranger-Fenrir/` is the Firefox extension (Fenrir). It is plain JavaScript, HTML, and CSS with no build step. Its unit tests are in `tests/` and run with `node --test` from that folder.
 - `.github/workflows/qa.yml` runs the unit tests, the linter, and a package build on every pull request, plus a release check on pull requests into `sanctuary`.
-- `.github/workflows/release.yml` runs when the owner pushes a release tag. It creates the GitHub release with the extension package and the how-to-use guide attached.
+- `.github/workflows/ci.yml` checks the branch flow of a pull request, the manifest, and the linter.
+- `.github/workflows/release.yml` runs when the owner pushes a release tag. It creates a draft GitHub release with the extension package and the how-to-use guide attached.
 - A future Chrome extension will live in its own subfolder.
 
 ## Keep the how-to-use guide current

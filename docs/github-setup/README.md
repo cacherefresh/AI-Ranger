@@ -70,7 +70,7 @@ These files do not require status checks yet, because GitHub lists a check only 
 
 1. Merge the workflows and open a pull request so CI runs once.
 2. Edit the `sanctuary` and `development` rulesets.
-3. Turn on **Require status checks to pass** and add **Manifest and web-ext lint**.
+3. Turn on **Require status checks to pass** and add **Manifest and web-ext lint** and **QA**.
 
 ### Other repository settings
 
@@ -92,7 +92,7 @@ The release workflow uses the workflow file stored in the tagged commit. It must
 
 Neither workflow signs the extension or publishes to addons.mozilla.org or the Chrome Web Store. Neither needs a stored secret. CI and the release build job have only `contents: read`. Only the final release job has `contents: write`, using the temporary `GITHUB_TOKEN`, to create the draft release and attach files.
 
-The later QA workflow described in the project plan (unit tests and submit guard tests) is separate and is not part of these files.
+The [QA](../../.github/workflows/qa.yml) workflow is separate. It runs the unit tests, including the submit guard tests, and a package build on every pull request, plus a release check on pull requests into `sanctuary`.
 
 ### Run the checks locally
 
@@ -149,7 +149,7 @@ The commands below use `0.1.0` as an example. Replace it with your version.
 
 1. Bring `development` up to date. If `sanctuary` has commits that `development` lacks, open a pull request from `sanctuary` into `development` and merge it first.
 2. Create a feature branch from `development`, for example `feature/version-0-1-0`.
-3. Edit `"version"` in `CacheRefresh-AI-Ranger-Fenrir/manifest.json`. For the first release, keep the existing version if it already has the version you want and has never been tagged.
+3. Edit `"version"` in `CacheRefresh-AI-Ranger-Fenrir/manifest.json`, and the version named in `docs/HOW_TO_USE_LATEST.md`. A major release also needs a copy of the guide in `docs/versions/` (see [docs/versions/README.md](../versions/README.md)). For the first release, keep the existing version if it already has the version you want and has never been tagged.
 4. The owner tests locally. Claude Code never pushes.
 5. Push the branch, open a pull request into `development`, review it, and merge it.
 
@@ -190,12 +190,14 @@ The **Release** workflow fails without creating a release unless all of these ar
 - The tag is annotated and has the form `vX.Y.Z`.
 - The tagged commit is on `sanctuary`.
 - The tag equals `v` plus the manifest version.
+- The unit tests pass.
 - `web-ext lint` reports no errors.
 
 It then builds the extension with `web-ext build` and creates a **draft** GitHub Release containing:
 
 - `cacherefresh-ai-ranger-fenrir-v0.1.0.zip`: the unsigned extension, with `manifest.json` at the top level of the zip.
-- `SHA256SUMS`: the SHA-256 checksum of the zip.
+- `HOW_TO_USE_v0.1.0.md`: the how-to-use guide for this version.
+- `SHA256SUMS`: the SHA-256 checksums of the zip and the guide.
 - Release notes generated from the changes since the previous release.
 
 The workflow also keeps the files as a temporary workflow artifact for 7 days. The draft release is visible only to people with write access.
