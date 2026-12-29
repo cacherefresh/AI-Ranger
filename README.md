@@ -52,7 +52,9 @@ Windows and Linux are both supported.
 
 ## Setup
 
-These are planned steps for the finished product. They will be updated as the extension is built and tested.
+For a step-by-step guide to what works today, see [SETUP_INSTRUCTIONS_FOR_NEW_LAPTOP.md](SETUP_INSTRUCTIONS_FOR_NEW_LAPTOP.md).
+
+The steps below are the planned steps for the finished product.
 
 1. **Install Firefox** (current release).
 2. **Install AMD Lemonade Server** and start it so its local OpenAI-compatible endpoint is available.
@@ -69,6 +71,7 @@ Recommended: run AI-Ranger under a dedicated local user account.
 ```
 AI-Ranger/
   README.md                          This file
+  SETUP_INSTRUCTIONS_FOR_NEW_LAPTOP.md  Step-by-step setup and use on a new laptop
   AGENTS.md                          Conventions for agents working in this repo
   CLAUDE.md                          Pointer to AGENTS.md for Claude Code
   LICENSE                            License

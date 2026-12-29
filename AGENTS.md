@@ -18,6 +18,7 @@ The rules are recorded in [docs/github-setup/branch-rules.json](docs/github-setu
 
 - README and documentation live at the repo root and in `docs/`.
 - `docs/handoffs/` holds handoffs between agents. See "Agent handoffs" below.
+- `SETUP_INSTRUCTIONS_FOR_NEW_LAPTOP.md` is the user's guide to installing and using the system. Keep it current when a change affects setup, the panel's controls, or what the user sees.
 - `HUMAN_DEVELOPER_INSTRUCTIONS/` holds the steps the owner performs by hand. Keep these files current when a change affects installing, testing, merging, releasing, or listing the extension.
 - `CacheRefresh-AI-Ranger-Fenrir/` is the Firefox extension (Fenrir). It is plain JavaScript, HTML, and CSS with no build step. Its unit tests are in `tests/` and run with `node --test` from that folder.
 - `.github/workflows/qa.yml` runs the unit tests, the linter, and a package build on every pull request.
