@@ -1,0 +1,44 @@
+/* Drawn on every page in the summons container, so the user can see which
+   tabs the extension drives. It uses the page's two root pseudo-elements, so
+   it adds no elements to the page and does not block clicks. */
+
+html::before {
+  content: '' !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  pointer-events: none !important;
+  border: 3px solid #2fa32f !important;
+  box-shadow: inset 0 0 22px 4px #2fa32fb0 !important;
+  animation: ai-ranger-summons-glow 2.4s ease-in-out infinite !important;
+}
+
+html::after {
+  content: 'AI-RANGER SUMMONS' !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 2147483647 !important;
+  pointer-events: none !important;
+  padding: 3px 12px !important;
+  border-radius: 0 0 8px 8px !important;
+  background: #195905 !important;
+  color: #eaffdf !important;
+  font: 700 11px/1.4 system-ui, sans-serif !important;
+  letter-spacing: 0.12em !important;
+  box-shadow: 0 0 14px 2px #2fa32fb0 !important;
+}
+
+@keyframes ai-ranger-summons-glow {
+  50% {
+    border-color: #7ed35f;
+    box-shadow: inset 0 0 44px 10px #2fa32f;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html::before {
+    animation: none !important;
+  }
+}

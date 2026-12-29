@@ -1,0 +1,30 @@
+:root {
+  color-scheme: dark;
+}
+
+body {
+  display: grid;
+  min-height: 100vh;
+  margin: 0;
+  place-items: center;
+  background: #0c140c;
+  color: #e9f7e4;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 34em;
+  padding: 24px;
+  text-align: center;
+}
+
+h1 {
+  color: #7ed35f;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hint {
+  color: #9bb894;
+  font-size: 14px;
+}

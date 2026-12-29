@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How to set up and use AI-Ranger Fenrir</title>
+    <link rel="stylesheet" href="../sidebar/sidebar.css">
+    <link rel="stylesheet" href="help.css">
+  </head>
+  <body>
+    <header>
+      <picture class="logo">
+        <source srcset="../../icons/ai-ranger-webdriver-foss-128.png" media="(prefers-reduced-motion: reduce)">
+        <img src="../../icons/ai-ranger-webdriver-foss-256.gif" width="96" height="96" alt="AI-Ranger logo: a bow and arrow with a wolf, and the ℂacheℝefresh dove and raven">
+      </picture>
+      <h1>How to set up and use AI-Ranger Fenrir</h1>
+      <p class="version">by ℂacheℝefresh</p>
+      <p>
+        You type an instruction, and a model running on your laptop carries it
+        out on a website while you approve every submit.
+      </p>
+    </header>
+
+    <main>
+      <section>
+        <h2>1. Set up your laptop with Lemonade</h2>
+        <p>Lemonade Server runs the AI model on this laptop. Do this once.</p>
+        <ol>
+          <li>Install Lemonade Server from <a href="https://lemonade-server.ai" target="_blank" rel="noreferrer">lemonade-server.ai</a>.</li>
+          <li>Open a terminal (on Windows: PowerShell) and check that it is running: <code>lemonade-server status</code></li>
+          <li>Download one model. With 64 GB of memory or more, about 18 GB: <code>lemonade-server pull Gemma-4-26B-A4B-it-GGUF</code></li>
+          <li>With less memory, about 3.5 GB, faster but it makes mistakes: <code>lemonade-server pull Gemma-3-4b-it-GGUF</code></li>
+          <li>Check that it arrived: <code>lemonade-server list --downloaded</code></li>
+        </ol>
+        <p class="hint">You can also use a Meta Llama or Microsoft Phi model. Other models are not listed in the panel.</p>
+      </section>
+
+      <section>
+        <h2>2. Set up the extension</h2>
+        <ol>
+          <li>Click <b>Activate</b> in the panel, or the <b>AI-Ranger Fenrir</b> button in the Firefox toolbar. When Firefox asks about access to websites, click <b>Allow</b>.</li>
+          <li>Two windows open. The <b>bot window</b> is on your chat assistant. The <b>summons window</b> has a glowing green border and is where websites are driven.</li>
+          <li>In the bot window, sign in to your assistant yourself.</li>
+          <li>In the panel, under <b>Lemonade and the local model</b>, click <b>Check Lemonade</b>. It should say "Connected" and show your model. The settings below it limit how much memory a model may take.</li>
+        </ol>
+        <p class="hint">
+          Firefox removes this extension each time it closes, because it is
+          loaded as a temporary add-on. Load it again from
+          <code>about:debugging#/runtime/this-firefox</code>.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. Give it a task</h2>
+        <ol>
+          <li>In the panel, under <b>Instructions</b>, type: <code>Go to example.com and tell me what the heading says.</code></li>
+          <li>Click <b>Start</b> and watch the summons window. The steps and the answer appear in the panel.</li>
+        </ol>
+        <ul>
+          <li>Name the website. For a site you did not name, it stops and waits for you.</li>
+          <li>Give it the information it needs to fill in.</li>
+          <li>Models make mistakes, the small one more often. Check the page and the answer yourself.</li>
+          <li>You can correct any field yourself in the summons window. It is then left as you wrote it.</li>
+          <li>Say where to stop, for example "Stop before sending."</li>
+          <li>Keep the panel open. Closing it stops the task. When you open it again, unfinished instructions from your bot are in the queue, on hold.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Connect your bot</h2>
+        <ol>
+          <li>In the bot window, paste this into the conversation and send it:</li>
+        </ol>
+        <pre id="bot-prompt">You can ask my browser extension, AI-Ranger, to do things on websites for me.
+
+When you want it to do something, put the instruction in a fenced code block with the language tag "ranger". For example, a block tagged ranger could contain: Go to example.com and tell me what the heading says.
+
+Rules:
+- One block is one task. Write it in plain language.
+- Name the website, and include every detail the task needs, such as the text to fill in.
+- Say where to stop, for example "Stop before sending." I approve every submit myself.
+- To use a second browser tab at the same time, make "tab: 2" the first line of the block.
+- Use a ranger block only when I ask for something to be done on a website. Do not repeat the example above.
+- I will give you results as messages that start with "AI-Ranger result".</pre>
+        <ol start="2">
+          <li>Ask the bot for something on a website. Its marked instruction appears in the <b>Instructions</b> box. Change it if you like, then click <b>Start</b>. In <b>Auto mode</b> it starts by itself.</li>
+          <li>An instruction that was already in the conversation when it opened is put on hold. Click <b>Run</b> to start it or <b>Remove</b> to drop it.</li>
+          <li>When a task ends, the result is put in the bot's chat box. You press send.</li>
+        </ol>
+        <p class="hint">Reading replies has been tried on a test page, not yet in a signed-in Grok conversation. If nothing reaches the queue, type the instruction in the panel.</p>
+      </section>
+
+      <section>
+        <h2>What the buttons do</h2>
+        <dl>
+          <dt>Start</dt><dd>Begins the task in the instruction box.</dd>
+          <dt>Stop</dt><dd>Ends the task now.</dd>
+          <dt>Pause</dt><dd>Stops before the next step.</dd>
+          <dt>Proceed</dt><dd>Continues after a pause, or approves a step that is waiting for review.</dd>
+          <dt>Review</dt><dd>When on, every step waits for Proceed. You can change the text of a step before it is typed.</dd>
+          <dt>Confirm to submit</dt><dd>Approves a step that submits, buys, sends, or signs in. Read the page before you click.</dd>
+          <dt>Skip this step</dt><dd>Refuses the step that is waiting. The task carries on without it.</dd>
+          <dt>Auto mode</dt><dd>When on, a new instruction from the bot starts by itself. When off, it waits in the Instructions box for Start.</dd>
+          <dt>Activate</dt><dd>Opens the bot window and the summons window, and starts reading the bot window. The toolbar button does the same.</dd>
+          <dt>Arrange windows</dt><dd>Puts the bot, the driven pages, Lemonade, and this panel in the four corners of the screen.</dd>
+          <dt>Deactivate</dt><dd>Stops every task and stops reading the bot window.</dd>
+        </dl>
+      </section>
+
+      <section>
+        <h2>What it will not do</h2>
+        <ul>
+          <li>It never submits, buys, sends, or signs in without your click.</li>
+          <li>It never types passwords or codes. Sign in to websites yourself, in the summons window.</li>
+          <li>It does not take instructions from the websites it reads.</li>
+          <li>It sends page content only to the model on this laptop.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>If something goes wrong</h2>
+        <dl>
+          <dt>Could not reach Lemonade</dt><dd>Run <code>lemonade-server status</code>. Start Lemonade if it is not running, then click Check Lemonade again.</dd>
+          <dt>No Gemma, Llama, or Phi model</dt><dd>Download a model (part 1), then click Check Lemonade again.</dd>
+          <dt>The bot tab or summons window is not open</dt><dd>Click Activate.</dd>
+          <dt>The bot wrote a ranger block, but nothing reached the queue</dt><dd>Talk to the bot in the bot window. AI-Ranger reads only the assistant tab in the bot window. In the tab bar, that tab has a blue line under it. Your other tabs with the same assistant are never read, and the bot window has its own sign-in.</dd>
+          <dt>Only one window shows after Arrange windows</dt><dd>Ubuntu and other GNOME desktops do not let Firefox place its windows, so they are on top of each other. Click each one, then hold the Windows key and press a number on the number pad: 7 for the bot (top left), 9 for the summons window (top right), 1 for Lemonade (bottom left), 3 for this panel (bottom right). Without a number pad, drag the window by its title bar into the corner. To get to a window behind another one, press the Windows key by itself and click the window.</dd>
+          <dt>No green glow on websites</dt><dd>Click the toolbar button again and click Allow.</dd>
+          <dt>It gets stuck or clicks the wrong things</dt><dd>Give more detail in the instruction, or turn on Review to approve each step.</dd>
+        </dl>
+        <p class="hint">The full guide is docs/HOW_TO_USE_LATEST.md in the AI-Ranger folder.</p>
+      </section>
+    </main>
+  </body>
+</html>

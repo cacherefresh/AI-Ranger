@@ -7,50 +7,157 @@
     <link rel="stylesheet" href="sidebar.css">
   </head>
   <body>
-    <header>
-      <h1>AI-Ranger Fenrir</h1>
-      <p id="status" class="status">
-        Phase 1 skeleton: not connected to a model, not driving any page.
-      </p>
-      <p id="version" class="version"></p>
-    </header>
+    <p id="elsewhere" class="pending" hidden>
+      AI-Ranger is being controlled from another panel or window. Close that
+      one to use this one.
+    </p>
 
-    <main>
-      <section aria-labelledby="instructions-heading">
-        <h2 id="instructions-heading">Instructions</h2>
-        <label for="instructions">What should the webrunner bot do?</label>
-        <textarea
-          id="instructions"
-          rows="5"
-          placeholder="Not available yet. Nothing typed here is sent anywhere."
-          disabled
-        ></textarea>
-        <button id="start" type="button" disabled>Start</button>
-      </section>
+    <div id="app" hidden>
+      <header>
+        <picture class="logo">
+          <source srcset="../../icons/ai-ranger-webdriver-foss-128.png" media="(prefers-reduced-motion: reduce)">
+          <img src="../../icons/ai-ranger-webdriver-foss-256.gif" width="96" height="96" alt="AI-Ranger logo: a bow and arrow with a wolf, and the ℂacheℝefresh dove and raven">
+        </picture>
+        <h1>AI-Ranger Fenrir</h1>
+        <p class="version">by ℂacheℝefresh</p>
+        <p id="status" class="status" role="status">Idle</p>
+        <p id="version" class="version"></p>
+        <p><a id="help" href="../help/help.html" target="_blank">How to set up and use</a></p>
+        <button id="activate" type="button">Activate</button>
+        <button id="deactivate" type="button">Deactivate</button>
+        <button id="arrange" type="button">Arrange windows</button>
+        <p id="notice" class="pending" hidden></p>
+      </header>
 
-      <section aria-labelledby="controls-heading">
-        <h2 id="controls-heading">Manual controls</h2>
-        <div class="controls">
-          <button id="pause" type="button" disabled>Pause</button>
-          <button id="review" type="button" disabled>Review</button>
-          <button id="proceed" type="button" disabled>Proceed</button>
-          <button id="confirm-submit" type="button" class="confirm" disabled>
-            Confirm to submit
-          </button>
-        </div>
-        <p class="hint">These controls are placeholders until a later phase.</p>
-      </section>
+      <main>
+        <svg id="beams" aria-hidden="true"></svg>
 
-      <section class="safety" aria-labelledby="safety-heading">
-        <h2 id="safety-heading">You stay in control</h2>
-        <p>
-          The bot never presses submit. Any submit, purchase, send, or sign-in
-          step needs your explicit click. You do every sign-in yourself.
-        </p>
-      </section>
-    </main>
+        <section id="bots" aria-labelledby="bots-heading">
+          <h2 id="bots-heading">Bots</h2>
+          <dl>
+            <dt>Bot tab</dt>
+            <dd id="bot-status">Checking</dd>
+          </dl>
+          <p class="hint">
+            Activate opens the bot window and the summons window. Instructions
+            the bot marks as a "ranger" block join the queue.
+          </p>
 
-    <script src="../lib/browser-api.js"></script>
-    <script src="sidebar.js"></script>
+          <h3>Queue</h3>
+          <ol id="queue"></ol>
+          <p id="queue-empty" class="hint">Nothing is waiting.</p>
+
+          <label for="bot-message">Message for the bot</label>
+          <textarea id="bot-message" rows="2"></textarea>
+          <button id="draft-bot" type="button">Put in chat box</button>
+          <p id="bot-note" class="hint"></p>
+          <p class="hint">The extension only fills in the chat box. You press send.</p>
+
+          <label for="platform">Assistant</label>
+          <select id="platform" autocomplete="off"></select>
+          <div id="custom" hidden>
+            <label for="custom-url">Web address of the assistant</label>
+            <input id="custom-url" autocomplete="off" type="url" placeholder="https://">
+            <label for="custom-input">Chat box (CSS selector)</label>
+            <input id="custom-input" autocomplete="off" type="text">
+            <label for="custom-reply">Bot replies (CSS selector, optional)</label>
+            <input id="custom-reply" autocomplete="off" type="text">
+          </div>
+          <p class="hint">A change here applies the next time you activate.</p>
+        </section>
+
+        <section id="pages" aria-labelledby="pages-heading">
+          <h2 id="pages-heading">Pages</h2>
+          <dl>
+            <dt>Summons window</dt>
+            <dd id="summons-status">Checking</dd>
+          </dl>
+          <div id="slots" class="controls"></div>
+          <p class="hint">
+            Each driving tab runs one task at a time. Choose a tab to see its
+            steps and use its controls.
+          </p>
+        </section>
+
+        <section aria-labelledby="instructions-heading">
+          <h2 id="instructions-heading">Instructions</h2>
+          <label for="instructions">What should the webrunner bot do in this tab?</label>
+          <textarea id="instructions" rows="5"></textarea>
+          <button id="start" type="button">Start</button>
+          <button id="stop" type="button">Stop</button>
+          <button id="auto" type="button" aria-pressed="false">Auto mode</button>
+          <p class="hint">
+            A new instruction from the bot appears here. Change it if you like,
+            then click Start. In auto mode it starts by itself.
+          </p>
+        </section>
+
+        <section aria-labelledby="controls-heading">
+          <h2 id="controls-heading">Manual controls</h2>
+          <p id="pending" class="pending" hidden></p>
+          <div id="edit" hidden>
+            <label for="edit-text">Text to type. You can change it before you click Proceed.</label>
+            <textarea id="edit-text" rows="3"></textarea>
+          </div>
+          <div id="question" hidden>
+            <label for="answer">Your answer</label>
+            <textarea id="answer" rows="2"></textarea>
+            <button id="send-answer" type="button">Answer</button>
+            <button id="ask-bot" type="button">Ask the bot</button>
+          </div>
+          <div class="controls">
+            <button id="pause" type="button">Pause</button>
+            <button id="review" type="button" aria-pressed="false">Review</button>
+            <button id="proceed" type="button">Proceed</button>
+            <button id="confirm-submit" type="button" class="confirm">Confirm to submit</button>
+            <button id="skip" type="button" class="wide">Skip this step</button>
+          </div>
+          <p class="hint">
+            Review makes every step wait for Proceed. Pause stops before the
+            next step. A step that submits waits for Confirm to submit.
+          </p>
+        </section>
+
+        <section aria-labelledby="log-heading">
+          <h2 id="log-heading">Steps</h2>
+          <ol id="log"></ol>
+          <p id="result" class="result"></p>
+        </section>
+
+        <section id="lemonade" aria-labelledby="settings-heading">
+          <h2 id="settings-heading">Lemonade and the local model</h2>
+          <label for="endpoint">Lemonade address (this computer only)</label>
+          <input id="endpoint" autocomplete="off" type="url">
+          <button id="check-model" type="button">Check Lemonade</button>
+          <p id="model-status" class="hint"></p>
+          <label for="model">Model</label>
+          <select id="model" autocomplete="off"></select>
+          <label for="share">Memory a model may take</label>
+          <select id="share" autocomplete="off">
+            <option value="0.1">A tenth of this computer's memory</option>
+            <option value="0.25">A quarter of this computer's memory</option>
+            <option value="0.5">Half of this computer's memory</option>
+          </select>
+          <label for="ctx">How much page text the model can hold</label>
+          <select id="ctx" autocomplete="off">
+            <option value="8192">Small (less memory)</option>
+            <option value="16384">Medium</option>
+            <option value="32768">Large (more memory)</option>
+          </select>
+          <p id="system" class="hint"></p>
+        </section>
+
+        <section class="safety" aria-labelledby="safety-heading">
+          <h2 id="safety-heading">You stay in control</h2>
+          <p>
+            The bot never presses submit. Any submit, purchase, send, or sign-in
+            step needs your explicit click. You do every sign-in yourself.
+            Closing this panel stops every task.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="sidebar.js"></script>
   </body>
 </html>
