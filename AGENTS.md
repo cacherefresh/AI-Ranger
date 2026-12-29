@@ -105,6 +105,28 @@ The publisher's name is written the same way as in the owner's AI-Paladin projec
 - In copyright and legal notices, write both: `ℂacheℝefresh (CacheRefresh)`.
 - Where a display name or listing uses ℂacheℝefresh, also give "Cache Refresh" in plain letters nearby, such as in the listing's summary, so a search in plain letters still finds it.
 
+## Logo and icons: made in the branding repository
+
+The pictures in `CacheRefresh-AI-Ranger-Fenrir/icons/` are finished copies. They come from the owner's branding repository, https://github.com/cacherefresh/cacherefresh-branding, which holds the original art, the drawings, and the scripts for all of the owner's logos. Do not edit or redraw the copies here: change them there, rebuild, and copy the results back.
+
+| In the branding repository | What it is |
+| --- | --- |
+| `source/ai-ranger-badge/make_ai_ranger_gifs.py` | Builds the AI-Ranger logo and icons. The title, side words (`CHOSEN`), colors, and sizes are at the top. |
+| `source/src/ai-ranger-bow.svg`, `source/src/ai-ranger-wolf.svg` | The drawings of the bow and the wolf. |
+| `source/ai-paladin-badge/make_ai_paladin_gifs.py` | AI-Paladin's logo. The AI-Ranger script imports its drawing code, so a change there changes both logos. |
+| `assets/logo/ai-ranger-*` | The finished pictures. The ones used here are copied from this folder with the same names. |
+| `README.md` | What the scripts need, and the order of the steps. |
+
+To change the logo:
+
+1. Ask the owner where their copy of the branding repository is. It is a separate repository, with its own branch and commits.
+2. Edit the script or the drawings there, then run `python3 make_ai_ranger_gifs.py` in `source/ai-ranger-badge/`. Look at `preview-sheet.png` in that folder, and check the smallest sizes.
+3. Copy the changed files from `assets/logo/` into `CacheRefresh-AI-Ranger-Fenrir/icons/`. Only copy the sizes the extension uses.
+4. If the side words change, the file names change too. Update `manifest.json`, `src/sidebar/sidebar.html`, `src/help/help.html`, both README files, the listing steps in `docs/HUMAN_DEVELOPER_INSTRUCTIONS/D_list_on_firefox_addons.md`, and this section.
+5. Run the unit tests and the linter. They catch a missing icon and a wrong icon size.
+
+The green of the glow (`src/summons/glow.css`, `src/content/driver.js`) matches the bow, so change them together. The reasons behind the design are in "Look and branding" in [docs/AI_DOCS_INSTRUCTIONS/PLAN.md](docs/AI_DOCS_INSTRUCTIONS/PLAN.md).
+
 ## Secrets and private information
 
 - Never commit secrets, passwords, tokens, keys, or `.env` files.
