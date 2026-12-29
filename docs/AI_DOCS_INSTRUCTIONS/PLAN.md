@@ -292,7 +292,7 @@ What changes:
 | Top left | "AI-Paladin", glowing teal | "AI-Ranger", glowing forest green |
 | Top right | A glowing shield with bricks and a gold edge | A glowing green bow and arrow, with a dark shadow wolf like Fenrir in front of it, ringed by a purple glow |
 | Bottom left | The ℂacheℝefresh logo: the gold peace dove between the ℂ and the ℝ, the raven sitting on the ℝ, and "ℂACHE ℝEFRESH" below | The same, unchanged |
-| Right side, one letter per line | "SECURITY FOSS", in green | "DRIVES WEBSITES", in green. The owner chose it on 2026-12-29. It has 14 letters against AI-Paladin's 12, so the letters are slightly smaller. |
+| Right side, one letter per line | "SECURITY FOSS", in green | One or two words and then "FOSS", in green, written down the side exactly as AI-Paladin does it. The owner asked for this on 2026-12-29. The words before "FOSS" are not chosen yet: see open question 9. |
 
 - **Slightly animated GIF**, like AI-Paladin's: the dove flaps its wings and the wolf's purple glow pulses with the wingbeat. The bow and arrow stay still.
 - **Colors.** The greens come from phase 20. The purple matches the ℂ and ℝ in the company logo. A gold edge on the bow, like the gold edge on AI-Paladin's shield, ties the two logos together.
@@ -400,8 +400,9 @@ Each phase is built when the owner hands it off. The MVP is phases 1 to 6. Phase
 | Should a search run without the user's click? | No. Decided 2026-12-29. A search is a submit. The extension fills in the search box and the user clicks. |
 | Should a setting let submit buttons run without the user's click? | No. Decided 2026-12-29. Steps that send, save, buy, or sign in always wait for the user. Time is saved in other ways: see "Saving the user's time" in section 5. |
 | What color is the summons glow? | Green, the forest green of Robin Hood's band, in place of orange. Decided 2026-12-29. Phase 20. |
-| What does the logo look like? | AI-Paladin's design in green: a green bow and arrow with a Fenrir-like wolf in a purple glow, the company's dove and raven, and "DRIVES WEBSITES" down the right side. Slightly animated. Decided 2026-12-29. Phase 21. |
+| What does the logo look like? | AI-Paladin's design in green: a green bow and arrow with a Fenrir-like wolf in a purple glow, the company's dove and raven, and a phrase ending in "FOSS" down the right side, as on AI-Paladin's logo. Slightly animated. Decided 2026-12-29. Phase 21. |
 | What does the toolbar button show? | The bow, arrow, and wolf alone. The whole logo is used where there is room for it. Decided 2026-12-29. |
+| Which license? | Apache-2.0. Decided 2026-12-29. The logo says "FOSS", so the license stays open source. |
 | How is the company name written? | ℂacheℝefresh in text people read, plain `cacherefresh` in names, addresses, and code, as in AI-Paladin. Decided 2026-12-29. |
 | Does the extension report back to the bot? | Yes, as a draft in the chat box. The user presses send. |
 | Which assistant platforms? | Any, through adapters. Grok first, Meta AI second. |
@@ -432,11 +433,11 @@ Each phase is built when the owner hands it off. The MVP is phases 1 to 6. Phase
 1. When the user talks to the bot from their phone, does the bot tab on the laptop show the new replies without a reload? If it does not, the options are to reload the bot tab on a timer or to talk to the bot in the laptop tab. This needs a test with Grok before phase 6.
 2. Which model suits a computer with 32 GB of memory? Gemma 3 4B makes mistakes: it can skip a field, try to submit too early, or miss that it already has the answer. Gemma 4 26B A4B carried out every test task correctly but takes about 18 GB. Gemma 4 E4B and 12B were slower and no better than it.
 3. What Lemonade port should the extension use by default? Lemonade's default port differs between versions (13305 in newer ones, 8000 in older ones). The plan is to try both and keep the address as a setting. This needs a check against the installed Lemonade in phase 4.
-4. Which license will the listing use? The repository currently carries the Apache-2.0 license file.
+4. Answered: Apache-2.0, the license file the repository already carries. The owner settled it on 2026-12-29. The logo says "FOSS", so the license must stay open source.
 5. Does reading replies work on the real Grok page? The chat box selector was checked against the live site. Reading replies needs a signed-in conversation, so the owner tests it. Meta AI needs the same test.
 6. Answered: on desktops that do not let programs place windows, the layout will be SplitView-Window Mode (phase 14). Still open: does Firefox in X11 mode let **Arrange windows** work on such a desktop? It needs a try on a real desktop.
 7. Answered: no. A search waits for the user's click like every other submit. The extension may fill in the search box.
 8. How should a button that sends through a script be stopped? The page-side guard catches every real form submit. A button that sends with a script and no form is caught only when its label says so (send, save, search, and so on). A button with an unusual label can still send without the user's click. The practice page `test-form-server/pages/tricky.html` has such a button. Options: make every button wait unless it only opens or closes part of the page, which costs clicks on home-made lists and date pickers, or hold every request that sends data from a driven tab until the user confirms, which is more work. Not decided.
-9. Answered: the right side of the AI-Ranger logo says "DRIVES WEBSITES". The word "FOSS" is left off.
+9. Which words come before "FOSS" on the right side of the logo? The owner wants "FOSS" there, written the way AI-Paladin does it. A draft picture compared four: "DRIVES WEBSITES FOSS" (18 letters, about 3.5 px tall at 128 px), "WEB DRIVER FOSS" (13 letters, 4.8 px), "BROWSING FOSS" (12 letters, 5.2 px, the same fit as AI-Paladin's "SECURITY FOSS"), and "FENRIR FOSS" (10 letters, 6.2 px). Not chosen yet.
 10. Answered: the toolbar button shows the bow, arrow, and wolf alone. The whole square is used on the listing, in `about:addons`, in the panel header, and in the README.
 11. Answered: yes. AI-Ranger follows AI-Paladin's rule for the company name. Still to check in phase 21: do Firefox and Firefox Add-ons accept ℂ and ℝ in an extension's name?
