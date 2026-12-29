@@ -15,5 +15,6 @@ Together they take about 30 minutes, most of it waiting for the model to downloa
 
 ## Use it
 
+- The quick steps for each time you use it are in [HUMAN_USE_INSTRUCTIONS](HUMAN_USE_INSTRUCTIONS/README.md).
 - The controls, day-to-day use, fixing problems, updating, and removing it are in [docs/HOW_TO_USE_LATEST.md](../docs/HOW_TO_USE_LATEST.md).
 - The same instructions are inside the extension. Click **How to set up and use** at the top of the AI-Ranger Fenrir panel.

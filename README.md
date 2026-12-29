@@ -83,6 +83,7 @@ AI-Ranger/
       branch-rules.json              Branch and tag rules
   HUMAN_USER_INSTRUCTIONS/           Start here to set up and use AI-Ranger
     HUMAN_SETUP_INSTRUCTIONS/        1. Laptop with Lemonade, 2. Firefox extension
+    HUMAN_USE_INSTRUCTIONS/          Quick steps for each use
   HUMAN_DEVELOPER_INSTRUCTIONS/      Steps the human developer performs by hand
   CacheRefresh-AI-Ranger-Fenrir/     Firefox extension (Fenrir)
   (future)                           Chrome extension, in its own subfolder

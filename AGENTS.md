@@ -28,22 +28,23 @@ The rules are recorded in [docs/github-setup/branch-rules.json](docs/github-setu
 
 ## Keep the how-to-use guide current
 
-User instructions live in three places, each with its own job:
+User instructions live in four places, each with its own job:
 
 - [HUMAN_USER_INSTRUCTIONS/HUMAN_SETUP_INSTRUCTIONS/](HUMAN_USER_INSTRUCTIONS/HUMAN_SETUP_INSTRUCTIONS/): setup only, in numbered files.
 - [docs/HOW_TO_USE_LATEST.md](docs/HOW_TO_USE_LATEST.md): everything after setup, such as the controls, troubleshooting, updating, and removing. This is "the guide" below.
-- `src/help/help.html` in the extension: a short version of both, opened from the top of the panel.
+- [HUMAN_USER_INSTRUCTIONS/HUMAN_USE_INSTRUCTIONS/](HUMAN_USER_INSTRUCTIONS/HUMAN_USE_INSTRUCTIONS/README.md): the quick steps for each use. Keep it to one short list.
+- `src/help/help.html` in the extension: a short version of the setup files and the guide, opened from the top of the panel.
 
 They must always describe the extension as it is built right now. Update them as part of the work, not afterward.
 
-- Do not add a new document for each change. Change these, and keep each instruction in the file whose job it is. Only the help page repeats the others, so when one changes, check the help page too.
-- Every time you build or change something, check whether the guide, the setup files, and the help page are still true. If one is not, fix it in the same commit as the change.
+- Do not add a new document for each change. Change these, and keep each instruction in the file whose job it is. Only the quick steps and the help page repeat the others, so when one changes, check those two as well.
+- Every time you build or change something, check whether the guide, the setup files, the quick steps, and the help page are still true. If one is not, fix it in the same commit as the change.
 - This covers anything a user would notice: setup steps, what Activate does, the panel's buttons and messages, permissions Firefox asks for, error messages in the troubleshooting table, limits such as the step limit, and the "What works today" and "Not built yet" lists.
 - The guide names the version it describes, and that must equal `version` in the extension's `manifest.json`. A unit test checks it. When you raise the version, read the whole guide against the build before you change the version it names.
 - When a phase is finished, read the whole guide once more against the finished build before you report the phase as done.
 - Write it for a person who has never seen the code: plain words, numbered steps, exact button names and messages as they appear on screen.
 - Link only to websites from the guide, never to other files in the repo. The guide is copied and attached to releases, and a link to a repo file would break in the copy. A unit test checks it.
-- Say in your report whether the guide, the setup files, or the help page changed, and what changed.
+- Say in your report whether the guide, the setup files, the quick steps, or the help page changed, and what changed.
 
 ### Earlier versions
 
