@@ -1,5 +1,7 @@
 # AI-Ranger
 
+<p align="center"><img src="CacheRefresh-AI-Ranger-Fenrir/icons/ai-ranger-webdriver-foss-256.gif" width="200" alt="AI-Ranger: drives websites. A ℂacheℝefresh project."></p>
+
 AI-Ranger is a self-driving browser setup. Your chat assistant's bot says what to do, a local model served by AMD Lemonade Server works out the steps, and a browser extension carries them out on a website, while you stay in control of every submit, purchase, send, or sign-in step.
 
 The first deliverable is **Fenrir**, a Firefox WebExtension (Manifest V3) in the [`CacheRefresh-AI-Ranger-Fenrir/`](CacheRefresh-AI-Ranger-Fenrir/) folder. A Chrome extension is planned later and will live in its own subfolder.

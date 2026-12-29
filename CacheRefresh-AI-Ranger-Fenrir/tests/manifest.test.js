@@ -29,7 +29,8 @@ test('every file the manifest names exists', () => {
   const files = [
     ...manifest.background.scripts,
     manifest.sidebar_action.default_panel,
-    manifest.action.default_icon,
+    ...Object.values(manifest.action.default_icon),
+    ...Object.values(manifest.sidebar_action.default_icon),
     ...Object.values(manifest.icons),
   ];
   for (const file of files) assert.ok(existsSync(new URL(file, root)), file);

@@ -38,7 +38,7 @@ The AI-Ranger Fenrir panel opens in the sidebar, and a Fenrir button appears in 
 2. Firefox asks whether the extension may access your data for all websites. Click **Allow**. The extension needs this to read and drive the pages in the summons window. It only drives tabs in that window.
 3. Two new windows open:
    - The **bot window**, on your chat assistant.
-   - The **summons window**, dark with a glowing orange border. This is where websites are driven.
+   - The **summons window**, dark with a glowing green border. This is where websites are driven.
 4. Put them side by side.
 5. In the bot window, sign in to your assistant yourself. You have to do this even if you are signed in elsewhere in Firefox, because this window keeps its own separate logins.
 

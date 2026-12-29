@@ -37,6 +37,7 @@ Confirm `CacheRefresh-AI-Ranger-Fenrir/manifest.json` has:
 - [ ] A summary of up to 250 characters that contains the words people will search for: "AI-Ranger", "Fenrir", and "Cache Refresh". Write "Cache Refresh" in plain letters here, even though the company name is shown as ℂacheℝefresh elsewhere, because people search in plain letters. For example: "AI-Ranger Fenrir by Cache Refresh: your bot gives the steps, a local model fills in the website, and you click submit."
 - [ ] A description of what the extension does. Use "AI-Ranger" and "Cache Refresh" in it as well.
 - [ ] The homepage link: https://cacherefresh.com. It shows on the listing page so people can reach the website.
+- [ ] The listing icon: `CacheRefresh-AI-Ranger-Fenrir/icons/ai-ranger-webdriver-foss-128.png`. Firefox Add-ons asks for it separately from the package.
 - [ ] Screenshots of the panel and of a driving session.
 - [ ] A privacy policy. State that the model runs locally, that no page content leaves the computer, and that the extension does not handle credentials.
 - [ ] A support email address or support site.

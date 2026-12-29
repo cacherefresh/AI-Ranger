@@ -7,8 +7,8 @@ body {
   min-height: 100vh;
   margin: 0;
   place-items: center;
-  background: #14110c;
-  color: #fbf3e4;
+  background: #0c140c;
+  color: #e9f7e4;
   font: 16px/1.5 system-ui, sans-serif;
 }
 
@@ -19,12 +19,12 @@ main {
 }
 
 h1 {
-  color: #ff9d1f;
+  color: #7ed35f;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .hint {
-  color: #b9a98c;
+  color: #9bb894;
   font-size: 14px;
 }

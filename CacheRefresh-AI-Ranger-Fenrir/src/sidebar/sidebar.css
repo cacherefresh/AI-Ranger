@@ -5,7 +5,7 @@
   --muted: #5b5b66;
   --border: #cfcfd8;
   --panel: #f0f0f4;
-  --accent: #8a5a00;
+  --accent: #1f6f1f;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -15,7 +15,7 @@
     --muted: #b1b1bd;
     --border: #52525e;
     --panel: #2b2a33;
-    --accent: #f2b84b;
+    --accent: #7ed35f;
   }
 }
 
@@ -232,4 +232,11 @@ main {
   section {
     break-inside: avoid;
   }
+}
+
+.logo img {
+  display: block;
+  float: right;
+  margin: 0 0 8px 8px;
+  border-radius: 8px;
 }

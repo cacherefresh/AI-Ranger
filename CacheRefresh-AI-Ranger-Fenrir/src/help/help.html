@@ -9,7 +9,12 @@
   </head>
   <body>
     <header>
+      <picture class="logo">
+        <source srcset="../../icons/ai-ranger-webdriver-foss-128.png" media="(prefers-reduced-motion: reduce)">
+        <img src="../../icons/ai-ranger-webdriver-foss-256.gif" width="96" height="96" alt="AI-Ranger logo: a bow and arrow with a wolf, and the ℂacheℝefresh dove and raven">
+      </picture>
       <h1>How to set up and use AI-Ranger Fenrir</h1>
+      <p class="version">by ℂacheℝefresh</p>
       <p>
         You type an instruction, and a model running on your laptop carries it
         out on a website while you approve every submit.
@@ -34,7 +39,7 @@
         <h2>2. Set up the extension</h2>
         <ol>
           <li>Click <b>Activate</b> in the panel, or the <b>AI-Ranger Fenrir</b> button in the Firefox toolbar. When Firefox asks about access to websites, click <b>Allow</b>.</li>
-          <li>Two windows open. The <b>bot window</b> is on your chat assistant. The <b>summons window</b> has a glowing orange border and is where websites are driven.</li>
+          <li>Two windows open. The <b>bot window</b> is on your chat assistant. The <b>summons window</b> has a glowing green border and is where websites are driven.</li>
           <li>In the bot window, sign in to your assistant yourself.</li>
           <li>In the panel, under <b>Lemonade and the local model</b>, click <b>Check Lemonade</b>. It should say "Connected" and show your model. The settings below it limit how much memory a model may take.</li>
         </ol>
@@ -120,7 +125,7 @@ Rules:
           <dt>The bot tab or summons window is not open</dt><dd>Click Activate.</dd>
           <dt>The bot wrote a ranger block, but nothing reached the queue</dt><dd>Talk to the bot in the bot window. AI-Ranger reads only the assistant tab in the bot window. In the tab bar, that tab has a blue line under it. Your other tabs with the same assistant are never read, and the bot window has its own sign-in.</dd>
           <dt>Only one window shows after Arrange windows</dt><dd>Ubuntu and other GNOME desktops do not let Firefox place its windows, so they are on top of each other. Click each one, then hold the Windows key and press a number on the number pad: 7 for the bot (top left), 9 for the summons window (top right), 1 for Lemonade (bottom left), 3 for this panel (bottom right). Without a number pad, drag the window by its title bar into the corner. To get to a window behind another one, press the Windows key by itself and click the window.</dd>
-          <dt>No orange glow on websites</dt><dd>Click the toolbar button again and click Allow.</dd>
+          <dt>No green glow on websites</dt><dd>Click the toolbar button again and click Allow.</dd>
           <dt>It gets stuck or clicks the wrong things</dt><dd>Give more detail in the instruction, or turn on Review to approve each step.</dd>
         </dl>
         <p class="hint">The full guide is docs/HOW_TO_USE_LATEST.md in the AI-Ranger folder.</p>

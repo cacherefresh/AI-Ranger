@@ -6,7 +6,7 @@
 // Firefox each time, so it survives the background script being stopped.
 
 export const BOT_CONTAINER = { name: 'AI-Ranger Bot', color: 'blue', icon: 'circle' };
-export const SUMMONS_CONTAINER = { name: 'AI-Ranger Summons', color: 'orange', icon: 'fence' };
+export const SUMMONS_CONTAINER = { name: 'AI-Ranger Summons', color: 'green', icon: 'tree' };
 export const SUMMONS_PAGE = '/src/summons/summons.html';
 export const SITE_ACCESS = { origins: ['<all_urls>'] };
 
@@ -15,8 +15,13 @@ async function findContainer(api, spec) {
   return found;
 }
 
+// A container made by an earlier version keeps its old color and icon until
+// they are set again here.
 async function ensureContainer(api, spec) {
-  return (await findContainer(api, spec)) ?? api.contextualIdentities.create(spec);
+  const found = await findContainer(api, spec);
+  if (!found) return api.contextualIdentities.create(spec);
+  if (found.color === spec.color && found.icon === spec.icon) return found;
+  return api.contextualIdentities.update(found.cookieStoreId, { color: spec.color, icon: spec.icon });
 }
 
 // The tabs in one of the extension's containers.

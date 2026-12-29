@@ -4,8 +4,7 @@
   "version": "0.4.0",
   "description": "Controller for AI-Ranger. Activate opens a bot tab and a summons window in separate containers. Your bot gives instructions, a local model on Lemonade Server drives the summons tabs, and every submit waits for your click.",
   "icons": {
-    "48": "icons/icon.svg",
-    "96": "icons/icon.svg"
+    "128": "icons/ai-ranger-webdriver-foss-128.png"
   },
   "browser_specific_settings": {
     "gecko": {
@@ -24,12 +23,20 @@
   },
   "action": {
     "default_title": "Activate AI-Ranger Fenrir",
-    "default_icon": "icons/icon.svg",
+    "default_icon": {
+      "16": "icons/ai-ranger-glyph-16.png",
+      "32": "icons/ai-ranger-glyph-32.png",
+      "64": "icons/ai-ranger-glyph-64.png"
+    },
     "default_area": "navbar"
   },
   "sidebar_action": {
     "default_title": "AI-Ranger Fenrir",
     "default_panel": "src/sidebar/sidebar.html",
-    "default_icon": "icons/icon.svg"
+    "default_icon": {
+      "16": "icons/ai-ranger-glyph-16.png",
+      "32": "icons/ai-ranger-glyph-32.png",
+      "64": "icons/ai-ranger-glyph-64.png"
+    }
   }
 }

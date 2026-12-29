@@ -26,6 +26,8 @@ function fakeApi() {
         state.containers.push(container);
         return container;
       },
+      update: async (cookieStoreId, change) =>
+        Object.assign(state.containers.find((c) => c.cookieStoreId === cookieStoreId), change),
     },
     tabs: {
       query: async ({ cookieStoreId }) => state.tabs.filter((t) => t.cookieStoreId === cookieStoreId),
@@ -134,4 +136,16 @@ test('status reports what is open', async () => {
   assert.deepEqual(await getStatus(api), { botTabOpen: false, drivingTabs: 0 });
   await activate(api, options);
   assert.deepEqual(await getStatus(api), { botTabOpen: true, drivingTabs: 1 });
+});
+
+test('a summons container from an earlier version gets the new color and icon', async () => {
+  const { api, state } = fakeApi();
+  state.containers.push({ name: SUMMONS_CONTAINER.name, color: 'orange', icon: 'fence', cookieStoreId: 'firefox-container-old' });
+  await activate(api, options);
+
+  const summons = container(state, SUMMONS_CONTAINER);
+  assert.equal(state.containers.length, 2);
+  assert.equal(summons.cookieStoreId, 'firefox-container-old');
+  assert.equal(summons.color, 'green');
+  assert.equal(summons.icon, 'tree');
 });

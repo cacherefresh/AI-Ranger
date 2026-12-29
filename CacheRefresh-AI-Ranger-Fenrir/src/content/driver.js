@@ -67,7 +67,7 @@
     if (!el?.isConnected) return;
     el.scrollIntoView({ block: 'center' });
     // An animation leaves nothing behind in the page.
-    const on = { outline: '4px solid #ff9d1f', outlineOffset: '2px' };
+    const on = { outline: '4px solid #2fa32f', outlineOffset: '2px' };
     el.animate([on, { ...on, offset: 0.8 }, { outline: '4px solid transparent', outlineOffset: '2px' }], 2500);
   }
 

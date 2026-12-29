@@ -113,7 +113,7 @@ The publisher's name is written the same way as in the owner's AI-Paladin projec
 
 ## Build stage
 
-Phases 1 to 10 and 12 are built. Phase 11, listing on Firefox Add-ons, is done by the owner. Build further extension work only when the owner asks for it or hands it off through [docs/AI_DOCS_INSTRUCTIONS/handoffs/](docs/AI_DOCS_INSTRUCTIONS/handoffs/). See [docs/AI_DOCS_INSTRUCTIONS/PLAN.md](docs/AI_DOCS_INSTRUCTIONS/PLAN.md) for the phases and where each one stands.
+Phases 1 to 10, 12, 20, and 21 are built. Phase 11, listing on Firefox Add-ons, is done by the owner. Build further extension work only when the owner asks for it or hands it off through [docs/AI_DOCS_INSTRUCTIONS/handoffs/](docs/AI_DOCS_INSTRUCTIONS/handoffs/). See [docs/AI_DOCS_INSTRUCTIONS/PLAN.md](docs/AI_DOCS_INSTRUCTIONS/PLAN.md) for the phases and where each one stands.
 
 ## Agent handoffs (Grok and Claude)
 

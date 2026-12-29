@@ -1,6 +1,6 @@
 # AI-Ranger Plan
 
-Status: phases 1 to 10 and 12 are built. Phase 11, the Firefox Add-ons listing, is the owner's. Reading the bot's replies on the real Grok and Meta AI sites has not been checked yet. See section 8.
+Status: phases 1 to 10, 12, 20, and 21 are built. Phase 11, the Firefox Add-ons listing, is the owner's. Reading the bot's replies on the real Grok and Meta AI sites has not been checked yet. See section 8.
 
 ## 1. Goal
 
@@ -263,17 +263,17 @@ The practice pages in `test-form-server/` cover all three.
 2. A form with ten or more fields, filled in one pass and stopped before the submit.
 3. A task across several pages with a sign-in in the middle.
 
-### Look and branding (phases 20 and 21, not built)
+### Look and branding (phases 20 and 21, built)
 
 The owner wants AI-Ranger to look like the owner's other product, AI-Paladin (https://github.com/cacherefresh/AI-Paladin, logo files in its `assets/logo/` folder), in green.
 
-**Phase 20: a green glow.** The summons window's orange becomes green: Lincoln green, the forest green of Robin Hood's band. Suggested colors, to be checked on light and dark pages:
+**Phase 20: a green glow. Built.** The summons window's orange became green, the forest green of Robin Hood's band. The colors:
 
 | Use | Color |
 | --- | --- |
 | Deep green: the badge and dark parts | `#195905` (Lincoln green) |
-| Main green: the border and the field outline | `#228b22` (forest green) |
-| Light green: the pulse of the glow | `#7bd35f` |
+| Main green: the border, the glow, and the field outline | `#2fa32f`, the green of the bow in the logo. It is a little brighter than plain forest green (`#228b22`), so it shows on dark pages. |
+| Light green: the pulse of the glow, and the panel's accent in the dark theme | `#7ed35f` |
 
 What changes:
 
@@ -309,7 +309,7 @@ Where the logo is used:
 | Panel header and help page | Any size | The animated GIF. A picture on the extension's own page animates. |
 | README | About 200 px | The animated GIF |
 
-- **Does Firefox animate an icon?** Mozilla's documentation does not say. AI-Paladin's VS Code icon is a still of the first frame (wings up), because the VS Code Marketplace takes a still picture. Test first whether an animated GIF moves in the Firefox toolbar and in `about:addons`. If it does not, use the first frame there as a still PNG. If it does, keep the toolbar icon still while nothing runs and animate it only while a task runs, so it does not move all day.
+- **Does Firefox animate an icon?** Not tried. The toolbar button and the add-ons manager use still pictures. Mozilla's documentation does not say. AI-Paladin's VS Code icon is a still of the first frame (wings up), because the VS Code Marketplace takes a still picture. Test first whether an animated GIF moves in the Firefox toolbar and in `about:addons`. If it does not, use the first frame there as a still PNG. If it does, keep the toolbar icon still while nothing runs and animate it only while a task runs, so it does not move all day.
 - **The listing icon** is uploaded separately on Firefox Add-ons. Use the 128 px still unless the upload accepts the GIF.
 - **No remote pictures.** Every icon ships with the extension. Nothing is loaded from the internet.
 - **The company name.** AI-Ranger writes it as AI-Paladin does: ℂacheℝefresh in text people read, and plain `cacherefresh` in names, addresses, and code. The rule is in [AGENTS.md](../../AGENTS.md). In this phase the extension's display name becomes "ℂacheℝefresh's AI-Ranger Fenrir", matching "ℂacheℝefresh's AI-Paladin". First check that Firefox and Firefox Add-ons accept those two letters in a name. If they do not, the name stays "AI-Ranger Fenrir" and the company name goes in the summary.
@@ -386,8 +386,8 @@ Operating system: Windows or Linux. The extension itself does not depend on the 
 | 17 | Carry on after the user's own click | Next. The task continues when the user clicks the website's own button or signs in. |
 | 18 | One keypress to report back | Next. The cursor is put in the bot's chat box after the result is drafted. |
 | 19 | Bot setup message for forms | Next. The bot lists values as `Label: value`. |
-| 20 | Green glow | Not built. The summons window, the field outline, and the summons container change from orange to Robin Hood's forest green. See "Look and branding" in section 5. |
-| 21 | AI-Ranger logo and icons | Not built. AI-Paladin's logo design in green, with a bow and arrow and a Fenrir-like wolf with a purple glow in place of the shield, slightly animated. It becomes the extension's icon. See "Look and branding" in section 5. |
+| 20 | Green glow | Built. The summons window, the field outline, and the summons container change from orange to Robin Hood's forest green. See "Look and branding" in section 5. |
+| 21 | AI-Ranger logo and icons | Built. The logo is made in the owner's branding repository. The toolbar button shows the bow and wolf alone, the add-ons manager shows the whole logo as a still picture, and the panel, the help page, and the README show the animated logo. Not done: the display name with ℂacheℝefresh in it, which waits on a check that Firefox Add-ons accepts those letters. See "Look and branding" in section 5. |
 | Later | Chrome port | Chrome extension in its own subfolder. |
 
 Each phase is built when the owner hands it off. The MVP is phases 1 to 6. Phases 15 to 19 serve the owner's main goal, saving the user's time, and come before phases 13 and 14. Phase 20 is small and can go in at any time. Phase 21 comes before the listing (phase 11), because the listing uses the icon.
