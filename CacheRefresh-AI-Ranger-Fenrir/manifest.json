@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "AI-Ranger Fenrir",
+  "version": "0.1.0",
+  "description": "Controller panel for AI-Ranger. Phase 1 skeleton: it does not drive any page or call any model yet.",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "fenrir@cacherefresh-ai-ranger",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "background": {
+    "scripts": ["src/lib/browser-api.js", "src/background.js"]
+  },
+  "sidebar_action": {
+    "default_title": "AI-Ranger Fenrir",
+    "default_panel": "src/sidebar/sidebar.html",
+    "default_icon": "icons/icon.svg"
+  }
+}
