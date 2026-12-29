@@ -17,6 +17,10 @@ const words = (text) => String(text ?? '').replace(/([a-z])([A-Z])/g, '$1 $2').r
 
 export const isSubmitLabel = (label) => SUBMIT_LABEL.test(words(label));
 
+// Labels of buttons that often send or change something through a script,
+// without a form. Links are left out: a link opens a page.
+const SENDS_LABEL = /\b(save|update|upload|create|add|remove|search|finish|accept|approve)\b/i;
+
 function checkNavigate(url, instruction) {
   let target;
   try {
@@ -49,6 +53,7 @@ export function checkAction(action, element, instruction) {
     case 'click':
       if (element?.submits) return { verdict: 'confirm', reason: 'This button submits a form.' };
       if (isSubmitLabel(element?.name)) return { verdict: 'confirm', reason: 'This looks like a submit, buy, send, or sign-in step.' };
+      if (element?.role !== 'link' && SENDS_LABEL.test(words(element?.name))) return { verdict: 'confirm', reason: 'This button may send or change something.' };
       return { verdict: 'allow' };
     default:
       return { verdict: 'allow' };

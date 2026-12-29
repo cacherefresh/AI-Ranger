@@ -214,6 +214,7 @@ The submit guard detects submit-like actions and hands control to the user inste
 
 - Submitting a form (including `form.submit()` and `requestSubmit()`).
 - Clicking buttons or links labeled submit, buy, purchase, order, send, sign in, log in, pay, checkout, confirm, or similar.
+- Clicking buttons labeled save, update, upload, create, add, remove, search, finish, accept, or approve. Such buttons often send through a script, with no form for the page-side guard to catch.
 - Pressing Enter. The `press_enter` action always waits for the user.
 - Typing into a password field or a one-time-code field. This is always refused.
 - Any action that would start a purchase, send a message, or sign in.
@@ -376,3 +377,4 @@ Each phase is built when the owner hands it off. The MVP is phases 1 to 6. Phase
 5. Does reading replies work on the real Grok page? The chat box selector was checked against the live site. Reading replies needs a signed-in conversation, so the owner tests it. Meta AI needs the same test.
 6. Answered: on desktops that do not let programs place windows, the layout will be SplitView-Window Mode (phase 14). Still open: does Firefox in X11 mode let **Arrange windows** work on such a desktop? It needs a try on a real desktop.
 7. Answered: no. A search waits for the user's click like every other submit. The extension may fill in the search box.
+8. How should a button that sends through a script be stopped? The page-side guard catches every real form submit. A button that sends with a script and no form is caught only when its label says so (send, save, search, and so on). A button with an unusual label can still send without the user's click. The practice page `test-form-server/pages/tricky.html` has such a button. Options: make every button wait unless it only opens or closes part of the page, which costs clicks on home-made lists and date pickers, or hold every request that sends data from a driven tab until the user confirms, which is more work. Not decided.

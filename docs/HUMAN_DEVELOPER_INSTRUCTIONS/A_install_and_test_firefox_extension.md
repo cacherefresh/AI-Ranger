@@ -98,6 +98,7 @@ Run every item. The "Bot tab" section needs a signed-in assistant, and it is the
 ### Submit guard
 
 - [ ] A click on a submit, buy, send, sign in, pay, or checkout button does not run. The panel shows it for review.
+- [ ] A click on a save, update, upload, create, add, remove, search, finish, accept, or approve button does not run either. Try **Save draft** on the tricky page of the practice forms.
 - [ ] Pressing Enter does not run. The panel shows it for review.
 - [ ] Opening a site the instruction does not name waits for **Proceed**.
 - [ ] The step runs only after you click **Confirm to submit**. **Proceed** does not run it.

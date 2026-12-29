@@ -19,6 +19,14 @@ test('submit-like clicks wait for confirm', () => {
   assert.equal(verdict({ name: 'click', element: 'e1' }, { role: 'link', name: 'Proceed to checkout' }), 'confirm');
 });
 
+test('buttons that may send through a script wait for confirm, links with those words do not', () => {
+  for (const label of ['Save draft', 'Save', 'Update profile', 'Upload', 'Create entry', 'Add entry', 'Remove', 'Search', 'Finish', 'Accept all', 'Approve']) {
+    assert.equal(verdict({ name: 'click', element: 'e1' }, button(label)), 'confirm', label);
+  }
+  for (const label of ['Search tips', 'Add-ons', 'Saved items']) assert.equal(verdict({ name: 'click', element: 'e1' }, { role: 'link', name: label }), 'allow', label);
+  for (const label of ['Show more', 'Savings', 'Additional details', 'Researcher']) assert.equal(verdict({ name: 'click', element: 'e1' }, button(label)), 'allow', label);
+});
+
 test('a button that submits a form waits for confirm whatever its label', () => {
   assert.equal(verdict({ name: 'click', element: 'e1' }, button('Go', { submits: true })), 'confirm');
   assert.equal(verdict({ name: 'click', element: 'e1' }, button('', { submits: true })), 'confirm');
