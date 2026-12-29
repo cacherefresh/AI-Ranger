@@ -65,16 +65,16 @@ Good to know:
 
 Activate first, then click **Arrange windows** at the top of the panel.
 
-| Corner | What goes there |
-| --- | --- |
-| Top left | The bot window |
-| Top right | The summons window, with the pages being driven |
-| Bottom left | Lemonade |
-| Bottom right | The panel, in a window of its own |
+| Corner | What goes there | Keys to put it there yourself |
+| --- | --- | --- |
+| Top left | The bot window | Windows key + 7 |
+| Top right | The summons window, with the pages being driven | Windows key + 9 |
+| Bottom left | Lemonade | Windows key + 1 |
+| Bottom right | The panel, in a window of its own | Windows key + 3 |
 
 - The panel moves out of the sidebar into its own window. Arrange the windows before you start a task, because moving the panel ends the tasks it is running. Instructions from your bot that have not finished stay in the queue, on hold.
 - Only one panel is in control at a time. If the sidebar says AI-Ranger is being controlled from another panel or window, use that one, or close it.
-- **On Ubuntu and other GNOME desktops,** programs are usually not allowed to place their own windows. The windows then open at the right size but on top of each other, and the panel says so. Put each one in its corner yourself: drag it by its title bar into the corner of the screen, or click it and press the Windows key with a number on the number pad: 7 for top left, 9 for top right, 1 for bottom left, 3 for bottom right. This needs Ubuntu's window tiling, which is on by default in recent versions.
+- **On Ubuntu and other GNOME desktops,** programs are usually not allowed to place their own windows. The windows then open at the right size but on top of each other, and the panel says so. Put each one in its corner yourself: click it, then hold the Windows key and press its number from the table on the number pad. This needs Ubuntu's window tiling, which is on by default in recent versions. Without a number pad, drag the window by its title bar into the corner. To get to a window that is behind another one, press the Windows key by itself and click the window you want.
 
 ## Model and memory
 
