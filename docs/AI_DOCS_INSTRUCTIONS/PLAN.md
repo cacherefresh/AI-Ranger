@@ -292,7 +292,7 @@ What changes:
 | Top left | "AI-Paladin", glowing teal | "AI-Ranger", glowing forest green |
 | Top right | A glowing shield with bricks and a gold edge | A glowing green bow and arrow, with a dark shadow wolf like Fenrir in front of it, ringed by a purple glow |
 | Bottom left | The ℂacheℝefresh logo: the gold peace dove between the ℂ and the ℝ, the raven sitting on the ℝ, and "ℂACHE ℝEFRESH" below | The same, unchanged |
-| Right side, one letter per line | "SECURITY FOSS", in green | "WEBDRIVER FOSS", in green, written down the side exactly as AI-Paladin does it. The owner chose it on 2026-12-29. |
+| Right side, one letter per line | "SECURITY FOSS", in green | "WEBDRIVER FOSS", in green, in two columns side by side: "WEBDRIVER" in one and "FOSS" in the other. The owner chose this on 2026-12-29. Two columns make the letters half as tall again as one column would. |
 
 - **Slightly animated GIF**, like AI-Paladin's: the dove flaps its wings and the wolf's purple glow pulses with the wingbeat. The bow and arrow stay still.
 - **Colors.** The greens come from phase 20. The purple matches the ℂ and ℝ in the company logo. A gold edge on the bow, like the gold edge on AI-Paladin's shield, ties the two logos together.
@@ -400,7 +400,7 @@ Each phase is built when the owner hands it off. The MVP is phases 1 to 6. Phase
 | Should a search run without the user's click? | No. Decided 2026-12-29. A search is a submit. The extension fills in the search box and the user clicks. |
 | Should a setting let submit buttons run without the user's click? | No. Decided 2026-12-29. Steps that send, save, buy, or sign in always wait for the user. Time is saved in other ways: see "Saving the user's time" in section 5. |
 | What color is the summons glow? | Green, the forest green of Robin Hood's band, in place of orange. Decided 2026-12-29. Phase 20. |
-| What does the logo look like? | AI-Paladin's design in green: a green bow and arrow with a Fenrir-like wolf in a purple glow, the company's dove and raven, and "WEBDRIVER FOSS" down the right side, as on AI-Paladin's logo. Slightly animated. Decided 2026-12-29. Phase 21. |
+| What does the logo look like? | AI-Paladin's design in green: a green bow and arrow with a Fenrir-like wolf in a purple glow, the company's dove and raven, and "WEBDRIVER FOSS" down the right side in two columns. Slightly animated. Decided 2026-12-29. Phase 21. |
 | What does the toolbar button show? | The bow, arrow, and wolf alone. The whole logo is used where there is room for it. Decided 2026-12-29. |
 | Which license? | Apache-2.0. Decided 2026-12-29. The logo says "FOSS", so the license stays open source. |
 | How is the company name written? | ℂacheℝefresh in text people read, plain `cacherefresh` in names, addresses, and code, as in AI-Paladin. Decided 2026-12-29. |
@@ -438,6 +438,6 @@ Each phase is built when the owner hands it off. The MVP is phases 1 to 6. Phase
 6. Answered: on desktops that do not let programs place windows, the layout will be SplitView-Window Mode (phase 14). Still open: does Firefox in X11 mode let **Arrange windows** work on such a desktop? It needs a try on a real desktop.
 7. Answered: no. A search waits for the user's click like every other submit. The extension may fill in the search box.
 8. How should a button that sends through a script be stopped? The page-side guard catches every real form submit. A button that sends with a script and no form is caught only when its label says so (send, save, search, and so on). A button with an unusual label can still send without the user's click. The practice page `test-form-server/pages/tricky.html` has such a button. Options: make every button wait unless it only opens or closes part of the page, which costs clicks on home-made lists and date pickers, or hold every request that sends data from a driven tab until the user confirms, which is more work. Not decided.
-9. Answered: the right side of the logo says "WEBDRIVER FOSS". It has 13 letters against the 12 of AI-Paladin's "SECURITY FOSS", so it fits almost the same way.
+9. Answered: the right side of the logo says "WEBDRIVER FOSS", in two columns, one for each word.
 10. Answered: the toolbar button shows the bow, arrow, and wolf alone. The whole square is used on the listing, in `about:addons`, in the panel header, and in the README.
 11. Answered: yes. AI-Ranger follows AI-Paladin's rule for the company name. Still to check in phase 21: do Firefox and Firefox Add-ons accept ℂ and ℝ in an extension's name?
