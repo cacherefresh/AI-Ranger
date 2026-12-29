@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - development
+      - "development/**"
+      - sanctuary
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  EXTENSION_DIR: CacheRefresh-AI-Ranger-Fenrir
+  WEB_EXT_VERSION: "10.10.0"
+
+jobs:
+  extension:
+    name: Manifest and web-ext lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Check pull request branch flow
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          set -euo pipefail
+          ok=false
+          if [[ "$BASE_REF" == "sanctuary" ]]; then
+            if [[ "$HEAD_REF" == "development" || "$HEAD_REF" == development/?* ]]; then
+              ok=true
+            fi
+          else
+            if [[ "$HEAD_REF" =~ ^(feature|bugfix)/[^/]+$ || "$HEAD_REF" == "sanctuary" ]]; then
+              ok=true
+            fi
+          fi
+          if [[ "$ok" != "true" ]]; then
+            echo "::error::Pull requests into development come from feature/<name> or bugfix/<name> (or sanctuary, to sync back). Pull requests into sanctuary come from a development branch."
+            exit 1
+          fi
+
+      - name: Detect manifest
+        id: detect
+        run: |
+          if [[ -f "$EXTENSION_DIR/manifest.json" ]]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::$EXTENSION_DIR/manifest.json does not exist yet. Skipping extension checks."
+          fi
+
+      - name: Validate manifest
+        if: steps.detect.outputs.present == 'true'
+        run: node .github/scripts/validate-manifest.cjs
+
+      - name: Install web-ext
+        if: steps.detect.outputs.present == 'true'
+        run: npm install --global --ignore-scripts --no-audit --no-fund "web-ext@$WEB_EXT_VERSION"
+
+      - name: Lint extension
+        if: steps.detect.outputs.present == 'true'
+        run: npx web-ext lint --source-dir CacheRefresh-AI-Ranger-Fenrir
