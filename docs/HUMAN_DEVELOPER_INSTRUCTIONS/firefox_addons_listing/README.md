@@ -51,10 +51,10 @@ Not affiliated with Mozilla, AMD, xAI, or Meta.
 
 | Field | What to enter |
 | --- | --- |
-| This add-on is experimental | Tick it for the first listing. It can be found less easily, and you can untick it later. |
+| This add-on is experimental | Yes, tick it. It makes the listing harder to find, and you can untick it later. |
 | Requires payment | No. |
 | Categories | Up to two. Pick the closest on the page, such as one for tabs or for forms. "Other" is fine. |
-| Support email | An address you are happy to show in public. |
+| Support email | `AIRanger.Support@cacherefresh.com` |
 | Support website | `https://github.com/cacherefresh/AI-Ranger/issues` |
 | Homepage | `https://cacherefresh.com` |
 | License | Apache License 2.0 |

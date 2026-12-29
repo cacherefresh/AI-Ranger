@@ -37,7 +37,8 @@ Confirm `CacheRefresh-AI-Ranger-Fenrir/manifest.json` has:
 Everything to paste is ready in [firefox_addons_listing/](firefox_addons_listing/README.md): the name, summary, description, privacy policy, notes for the reviewer, and screenshots. Before submitting:
 
 - [ ] Read all of it. It must be true of the version you are submitting, because it goes out under your name.
-- [ ] Choose a support email address you are happy to show in public. It is not in the repository.
+- [ ] Send a test message to the support address, `AIRanger.Support@cacherefresh.com`, and check that it arrives. The listing shows this address in public.
+- [ ] The listing is marked as experimental. Untick that only when the owner decides it is ready.
 - [ ] The summary has the words people search for: "AI-Ranger", "Fenrir", and "Cache Refresh" in plain letters. It is the same text as `description` in `manifest.json`.
 
 **How people find it.** Firefox Add-ons search looks mainly at the name, summary, and description, and the name counts the most. Add-ons with more users rank higher, so a new add-on sits below the big ones for broad words such as "AI". The add-on ID and the homepage link are not searched, so "cacherefresh.com" finds the listing only if those words are in the summary or description. Mozilla describes its search here, though the live site may differ: https://mozilla.github.io/addons-server/topics/development/search.html

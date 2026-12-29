@@ -34,4 +34,4 @@ Removing the extension removes all of it. The two Firefox containers it made may
 
 ## Changes and questions
 
-Changes to this policy are published with the extension and in its public repository. Ask questions at https://github.com/cacherefresh/AI-Ranger/issues.
+Changes to this policy are published with the extension and in its public repository. Ask questions at AIRanger.Support@cacherefresh.com or https://github.com/cacherefresh/AI-Ranger/issues.
