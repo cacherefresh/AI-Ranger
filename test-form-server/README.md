@@ -8,17 +8,21 @@ Practice pages for trying AI-Ranger. It is a small website that runs on your own
 
 ## Start it
 
-1. Open a terminal in this folder.
+1. Open a terminal in this folder. In VS Code: **Terminal > New Terminal**, then type `cd test-form-server`.
 2. Run:
 
    ```
-   node server.mjs
+   ./start-test-server.sh
    ```
 
-3. Open http://localhost:8765/ in any browser to look around.
+3. Leave the terminal open while you test. Open http://localhost:8765/ in any browser to look around.
 4. Press **Ctrl+C** in the terminal to stop it.
 
-To use another port: `PORT=9000 node server.mjs`.
+The script only starts `node server.mjs` for you. A `.mjs` file is a plain JavaScript file that Node runs. Double-clicking it does not start it.
+
+To use another port: `PORT=9000 ./start-test-server.sh`.
+
+If it says the port is already in use, the server is probably already running in another terminal.
 
 ## The pages
 
@@ -72,6 +76,7 @@ Stop before Send application.
 
 ```
 test-form-server/
-  server.mjs     The server
-  pages/         One file for each page, plus the shared layout and the stylesheet
+  start-test-server.sh   Starts the server
+  server.mjs             The server
+  pages/                 One file for each page, plus the shared layout and the stylesheet
 ```

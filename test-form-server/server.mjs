@@ -101,4 +101,7 @@ createServer(async (req, res) => {
   } catch (error) {
     reply(400, safe(error.message));
   }
+}).on('error', (error) => {
+  console.error(error.code === 'EADDRINUSE' ? `Port ${PORT} is already in use. The server may already be running: open http://localhost:${PORT}/` : error.message);
+  process.exit(1);
 }).listen(PORT, '127.0.0.1', () => console.log(`Test forms: http://localhost:${PORT}/   (Ctrl+C stops it)`));
