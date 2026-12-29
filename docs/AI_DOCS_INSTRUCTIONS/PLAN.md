@@ -263,6 +263,58 @@ The practice pages in `test-form-server/` cover all three.
 2. A form with ten or more fields, filled in one pass and stopped before the submit.
 3. A task across several pages with a sign-in in the middle.
 
+### Look and branding (phases 20 and 21, not built)
+
+The owner wants AI-Ranger to look like the owner's other product, AI-Paladin (https://github.com/cacherefresh/AI-Paladin, logo files in its `assets/logo/` folder), in green.
+
+**Phase 20: a green glow.** The summons window's orange becomes green: Lincoln green, the forest green of Robin Hood's band. Suggested colors, to be checked on light and dark pages:
+
+| Use | Color |
+| --- | --- |
+| Deep green: the badge and dark parts | `#195905` (Lincoln green) |
+| Main green: the border and the field outline | `#228b22` (forest green) |
+| Light green: the pulse of the glow | `#7bd35f` |
+
+What changes:
+
+- `src/summons/glow.css`: the border, the "AI-RANGER SUMMONS" badge, and the pulse. Today these are `#ff9d1f` and `#ffd28a`.
+- `src/content/driver.js`: the outline that flashes on the field being worked on.
+- `src/summons/summons.css`: the summons start page.
+- `src/sidebar/sidebar.css`: the panel's accent in the dark theme, amber `#f2b84b` today, so the panel matches.
+- The summons container's color in Firefox, `orange` today, becomes `green`. Firefox offers only named container colors, and `green` is one. A container made by an earlier version stays orange, so Activate sets the color when it differs (`contextualIdentities.update`). The bot container stays blue, so the two still look different. The container icon may change from `fence` to `tree`, which suits a forest.
+- The guide, the help page, and the setup steps say "orange" in several places. They change in the same commit.
+- The field outline must stay easy to see on white pages and on green websites. Check it on the practice pages.
+
+**Phase 21: the AI-Ranger logo and icons.** AI-Paladin's logo design, in green:
+
+| Part of the square | AI-Paladin | AI-Ranger |
+| --- | --- | --- |
+| Top left | "AI-Paladin", glowing teal | "AI-Ranger", glowing forest green |
+| Top right | A glowing shield with bricks and a gold edge | A glowing green bow and arrow, with a dark shadow wolf like Fenrir in front of it, ringed by a purple glow |
+| Bottom left | The ℂacheℝefresh logo: the gold peace dove between the ℂ and the ℝ, the raven sitting on the ℝ, and "ℂACHE ℝEFRESH" below | The same, unchanged |
+| Right side, one letter per line | "SECURITY FOSS", in green | A phrase for AI-Ranger: see open question 9 |
+
+- **Slightly animated GIF**, like AI-Paladin's: the dove flaps its wings and the wolf's purple glow pulses with the wingbeat. The bow and arrow stay still.
+- **Colors.** The greens come from phase 20. The purple matches the ℂ and ℝ in the company logo. A gold edge on the bow, like the gold edge on AI-Paladin's shield, ties the two logos together.
+- **Sizes.** 128, 256, and 512 px, as in AI-Paladin.
+- **How to make it.** AI-Paladin builds its GIFs with a script, `assets/logo/make_ai_paladin_gifs.py` (Pillow and ImageMagick), from the company logo art and a shield drawn as SVG. Do the same here: draw the bow, arrow, and wolf as SVG, and reuse the company logo art and its flapping-wing frames. The script and the source art go in a new `assets/logo/` folder at the repo root, as in AI-Paladin, so they are not shipped with the extension. Only the finished icons are copied into `CacheRefresh-AI-Ranger-Fenrir/icons/`.
+- **An original wolf.** Draw our own wolf from the old Norse tales. It must not copy a wolf from a game, film, or other brand.
+
+Where the logo is used:
+
+| Place | How big Firefox shows it | What to show |
+| --- | --- | --- |
+| Firefox Add-ons listing and `about:addons` | 48 to 128 px | The whole square, as on AI-Paladin's VS Code extension |
+| Toolbar button and panel title | 16 to 32 px | Recommended: the bow, arrow, and wolf alone, because the whole square cannot be read that small. See open question 10. |
+| Panel header and help page | Any size | The animated GIF. A picture on the extension's own page animates. |
+| README | About 200 px | The animated GIF |
+
+- **Does Firefox animate an icon?** Mozilla's documentation does not say. AI-Paladin's VS Code icon is a still of the first frame (wings up), because the VS Code Marketplace takes a still picture. Test first whether an animated GIF moves in the Firefox toolbar and in `about:addons`. If it does not, use the first frame there as a still PNG. If it does, keep the toolbar icon still while nothing runs and animate it only while a task runs, so it does not move all day.
+- **The listing icon** is uploaded separately on Firefox Add-ons. Use the 128 px still unless the upload accepts the GIF.
+- **No remote pictures.** Every icon ships with the extension. Nothing is loaded from the internet.
+- **Names and logos.** The Apache-2.0 license does not give others the right to use the owner's names or logos (section 6 of the license). Decide whether to say so in a `NOTICE` file.
+- **Docs in the same commit:** README (logo at the top), `AGENTS.md` and section 2 of this plan (the new `assets/logo/` folder), the help page, and the listing steps in `docs/HUMAN_DEVELOPER_INSTRUCTIONS/D_list_on_firefox_addons.md` (which icon to upload).
+
 ## 6. Models
 
 - American models only.
@@ -333,9 +385,11 @@ Operating system: Windows or Linux. The extension itself does not depend on the 
 | 17 | Carry on after the user's own click | Next. The task continues when the user clicks the website's own button or signs in. |
 | 18 | One keypress to report back | Next. The cursor is put in the bot's chat box after the result is drafted. |
 | 19 | Bot setup message for forms | Next. The bot lists values as `Label: value`. |
+| 20 | Green glow | Not built. The summons window, the field outline, and the summons container change from orange to Robin Hood's forest green. See "Look and branding" in section 5. |
+| 21 | AI-Ranger logo and icons | Not built. AI-Paladin's logo design in green, with a bow and arrow and a Fenrir-like wolf with a purple glow in place of the shield, slightly animated. It becomes the extension's icon. See "Look and branding" in section 5. |
 | Later | Chrome port | Chrome extension in its own subfolder. |
 
-Each phase is built when the owner hands it off. The MVP is phases 1 to 6. Phases 15 to 19 serve the owner's main goal, saving the user's time, and come before phases 13 and 14.
+Each phase is built when the owner hands it off. The MVP is phases 1 to 6. Phases 15 to 19 serve the owner's main goal, saving the user's time, and come before phases 13 and 14. Phase 20 is small and can go in at any time. Phase 21 comes before the listing (phase 11), because the listing uses the icon.
 
 ## 9. Decisions made
 
@@ -378,3 +432,6 @@ Each phase is built when the owner hands it off. The MVP is phases 1 to 6. Phase
 6. Answered: on desktops that do not let programs place windows, the layout will be SplitView-Window Mode (phase 14). Still open: does Firefox in X11 mode let **Arrange windows** work on such a desktop? It needs a try on a real desktop.
 7. Answered: no. A search waits for the user's click like every other submit. The extension may fill in the search box.
 8. How should a button that sends through a script be stopped? The page-side guard catches every real form submit. A button that sends with a script and no form is caught only when its label says so (send, save, search, and so on). A button with an unusual label can still send without the user's click. The practice page `test-form-server/pages/tricky.html` has such a button. Options: make every button wait unless it only opens or closes part of the page, which costs clicks on home-made lists and date pickers, or hold every request that sends data from a driven tab until the user confirms, which is more work. Not decided.
+9. What phrase runs down the right side of the AI-Ranger logo? AI-Paladin's says "SECURITY FOSS". "AUTOFILL FOSS" or "BROWSING FOSS" have the same number of letters, so the column fits the same way. "FOSS" fits only if the license stays open source: see question 4.
+10. What does the toolbar button show? The owner asked for the whole logo as the extension's icon. Recommended: the whole square on the listing and in `about:addons`, and the bow, arrow, and wolf alone on the 16 to 32 px toolbar button, where the whole square cannot be read.
+11. Does AI-Ranger follow AI-Paladin's rule for the company name: ℂacheℝefresh in text people read, and `cacherefresh` in names, addresses, and code? If so, the listing name could be "ℂacheℝefresh's AI-Ranger Fenrir", and the summary must still say "Cache Refresh" in plain letters so searches find it.
