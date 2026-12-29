@@ -4,7 +4,7 @@
 // closing the panel stops every task.
 
 import { api } from '../lib/browser-api.js';
-import { getStatus } from '../background/activate.js';
+import { SITE_ACCESS, getStatus } from '../background/activate.js';
 import { PLATFORMS, platformOf } from '../adapters/platforms.js';
 import { createBot } from '../controller/bot.js';
 import { checkAction } from '../controller/guard.js';
@@ -22,9 +22,16 @@ const make = (tag, props, ...children) => {
 };
 
 // Only one panel is in control at a time: the sidebar, or the control panel
-// in its own window. The other one waits here.
+// in its own window. The control panel takes over when it opens. The panel that
+// loses control reloads and waits here, and never takes it back by itself, so
+// two control panels cannot fight over it.
+const takeOver = location.href.endsWith(PANEL_WINDOW) && performance.getEntriesByType('navigation')[0].type !== 'reload';
 const waiting = setTimeout(() => ($('elsewhere').hidden = false), 300);
-await new Promise((resolve) => navigator.locks.request('fenrir-controller', () => (resolve(), new Promise(() => {}))));
+await new Promise((resolve) => {
+  navigator.locks
+    .request('fenrir-controller', { steal: takeOver }, () => (resolve(), new Promise(() => {})))
+    .catch(() => location.reload());
+});
 clearTimeout(waiting);
 $('elsewhere').hidden = true;
 $('app').hidden = false;
@@ -36,7 +43,7 @@ async function save(change) {
   await api.storage.local.set(change);
 }
 
-let active = (await api.storage.session.get({ active: false })).active;
+let { active, notice } = await api.storage.session.get({ active: false, notice: '' });
 let review = false;
 let selected = 1;
 let driving = 0;
@@ -115,9 +122,13 @@ function render() {
   $('skip').disabled = !task?.pending || status === 'question';
   $('review').setAttribute('aria-pressed', review);
   $('question').hidden = status !== 'question';
-  $('deactivate').disabled = !active;
+  // Activate also brings back a window the user closed.
+  $('activate').hidden = active && botState !== 'closed' && driving > 0;
+  $('deactivate').hidden = !active;
   // Moving the panel to its own window ends the tasks running in this one.
-  $('arrange').disabled = [...runs.keys()].some(busy) && !location.search;
+  $('arrange').disabled = !active || ([...runs.keys()].some(busy) && !location.search);
+  $('notice').hidden = !notice;
+  $('notice').textContent = notice;
 
   const pending = status === 'idle' ? null : task?.pending;
   $('pending').hidden = !pending;
@@ -206,6 +217,12 @@ $('send-answer').addEventListener('click', () => {
 $('ask-bot').addEventListener('click', () => draftToBot(`Question from AI-Ranger: ${current()?.task?.pending?.text.replace(/^ask: /, '')}`));
 $('draft-bot').addEventListener('click', () => $('bot-message').value.trim() && draftToBot($('bot-message').value));
 
+// Activate, the same as the toolbar button. Firefox only shows its question
+// about websites straight from the click.
+$('activate').addEventListener('click', () => {
+  api.permissions.request(SITE_ACCESS).then(() => api.runtime.sendMessage({ type: 'activate' }));
+});
+
 // Deactivate: stop everything and stop listening to the bot tab.
 $('deactivate').addEventListener('click', async () => {
   await api.storage.session.set({ active: false });
@@ -214,7 +231,10 @@ $('deactivate').addEventListener('click', async () => {
   render();
 });
 api.storage.onChanged.addListener((changes, area) => {
-  if (area === 'session' && changes.active) ((active = changes.active.newValue), tick());
+  if (area !== 'session') return;
+  if (changes.notice) notice = changes.notice.newValue;
+  if (changes.active) active = changes.active.newValue;
+  tick();
 });
 
 // The quadrant layout. The background script does it, because the sidebar

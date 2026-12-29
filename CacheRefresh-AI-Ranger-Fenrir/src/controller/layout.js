@@ -17,6 +17,11 @@ export function quadrants({ left, top, width, height }) {
   };
 }
 
+// Whether windows are roughly where the layout wants them. Window frames make
+// small differences.
+export const inPlace = (wanted, actual) =>
+  Object.entries(actual).every(([name, w]) => !w || (Math.abs(w.left - wanted[name].left) < 100 && Math.abs(w.top - wanted[name].top) < 100));
+
 // A window the extension opened earlier, or a new one.
 async function ownWindow(api, name, create) {
   const { [name]: id } = await api.storage.session.get(name);
@@ -30,7 +35,9 @@ async function ownWindow(api, name, create) {
 }
 
 // Move the four windows into place. Windows that are not open yet are opened,
-// except the bot and summons windows, which only Activate opens.
+// except the bot and summons windows, which only Activate opens. Returns
+// whether the windows really are where they were put: some desktops, such as
+// GNOME on Wayland, let a program choose the size of a window but not its place.
 export async function arrange(api, area, lemonadeUrl) {
   const [[bot], [summons]] = await Promise.all([findTabs(api, BOT_CONTAINER), findTabs(api, SUMMONS_CONTAINER)]);
   const ids = {
@@ -43,4 +50,9 @@ export async function arrange(api, area, lemonadeUrl) {
     if (ids[name] != null) await api.windows.update(ids[name], { state: 'normal', ...rect });
   }
   await api.windows.update(ids.panel, { focused: true });
+  await new Promise((resolve) => setTimeout(resolve, 500));
+  return inPlace(quadrants(area), {
+    bot: ids.bot && (await api.windows.get(ids.bot)),
+    panel: await api.windows.get(ids.panel),
+  });
 }

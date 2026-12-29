@@ -35,7 +35,7 @@ Do this once for each new conversation. The same text is on the extension's help
 
 Reading the bot's replies has not been checked in a signed-in Grok conversation yet, so this step may not work. You can still type instructions in the panel yourself.
 
-- Check that **Bot tab** in the panel says "Open, listening". If it does not, click the **AI-Ranger Fenrir** toolbar button.
+- Check that **Bot tab** in the panel says "Open, listening". If it does not, click **Activate**.
 - Look for the instruction in the queue marked "on hold", and click **Run**. Instructions that were already in the conversation when it opened wait for you.
 - If your assistant does not show code blocks, tell the bot to put `[[RANGER]]` on the line before the instruction and `[[/RANGER]]` on the line after it. These markers are read only when you chose **Another assistant** in the panel and filled in **Bot replies**.
 

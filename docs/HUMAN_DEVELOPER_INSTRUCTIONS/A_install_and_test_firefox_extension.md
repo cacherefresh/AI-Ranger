@@ -84,7 +84,7 @@ Run every item. The "Bot tab" section needs a signed-in assistant, and it is the
 - [ ] The same website in a normal tab has no glow.
 - [ ] **Deactivate** stops every running task, and new bot instructions no longer join the queue.
 - [ ] An instruction that starts with `tab: 2` opens a second driving tab and runs there while tab 1 runs another.
-- [ ] **Arrange windows** opens the panel in its own window and puts the four windows in the four corners. Note whether your desktop let Firefox place them.
+- [ ] **Arrange windows** opens the panel in its own window and puts the four windows in the four corners. On a desktop that does not let Firefox place windows, such as GNOME on Wayland, the panel says so. Before activating, the button is off.
 - [ ] With the panel open in its own window, the sidebar says it is controlled from another window.
 - [ ] A site you are signed into in normal tabs shows as signed out in the driving tab.
 - [ ] An instruction typed in the panel is carried out on the driving tab, one visible step at a time.

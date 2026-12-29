@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { addBlocks, nextFor, parseBlock } from '../src/controller/queue.js';
-import { quadrants } from '../src/controller/layout.js';
+import { inPlace, quadrants } from '../src/controller/layout.js';
 import { onPlatform, platformOf, PLATFORMS } from '../src/adapters/platforms.js';
 
 test('a block can name its driving tab on the first line', () => {
@@ -38,6 +38,12 @@ test('the four windows tile the screen', () => {
     lemonade: { left: 0, top: 555, width: 960, height: 525 },
     panel: { left: 960, top: 555, width: 961, height: 525 },
   });
+});
+
+test('a desktop that does not place windows is noticed', () => {
+  const wanted = quadrants({ left: 0, top: 30, width: 1920, height: 1050 });
+  assert.ok(inPlace(wanted, { bot: { left: 0, top: 58 }, panel: { left: 960, top: 560 } }), 'window frames make small differences');
+  assert.ok(!inPlace(wanted, { bot: { left: 0, top: 0 }, panel: { left: 0, top: 0 } }));
 });
 
 test('the bot tab counts only on the chosen assistant site', () => {

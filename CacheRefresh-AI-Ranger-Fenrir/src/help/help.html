@@ -33,7 +33,7 @@
       <section>
         <h2>2. Set up the extension</h2>
         <ol>
-          <li>Click the <b>AI-Ranger Fenrir</b> button in the Firefox toolbar. When Firefox asks about access to websites, click <b>Allow</b>.</li>
+          <li>Click <b>Activate</b> in the panel, or the <b>AI-Ranger Fenrir</b> button in the Firefox toolbar. When Firefox asks about access to websites, click <b>Allow</b>.</li>
           <li>Two windows open. The <b>bot window</b> is on your chat assistant. The <b>summons window</b> has a glowing orange border and is where websites are driven.</li>
           <li>In the bot window, sign in to your assistant yourself.</li>
           <li>In the panel, under <b>Lemonade and the local model</b>, click <b>Check Lemonade</b>. It should say "Connected" and show your model. The settings below it limit how much memory a model may take.</li>
@@ -57,7 +57,7 @@
           <li>Models make mistakes, the small one more often. Check the page and the answer yourself.</li>
           <li>You can correct any field yourself in the summons window. It is then left as you wrote it.</li>
           <li>Say where to stop, for example "Stop before sending."</li>
-          <li>Keep the panel open. Closing it stops the task.</li>
+          <li>Keep the panel open. Closing it stops the task. When you open it again, unfinished instructions from your bot are in the queue, on hold.</li>
         </ul>
       </section>
 
@@ -95,6 +95,7 @@ Rules:
           <dt>Review</dt><dd>When on, every step waits for Proceed. You can change the text of a step before it is typed.</dd>
           <dt>Confirm to submit</dt><dd>Approves a step that submits, buys, sends, or signs in. Read the page before you click.</dd>
           <dt>Skip this step</dt><dd>Refuses the step that is waiting. The task carries on without it.</dd>
+          <dt>Activate</dt><dd>Opens the bot window and the summons window, and starts reading the bot window. The toolbar button does the same.</dd>
           <dt>Arrange windows</dt><dd>Puts the bot, the driven pages, Lemonade, and this panel in the four corners of the screen.</dd>
           <dt>Deactivate</dt><dd>Stops every task and stops reading the bot window.</dd>
         </dl>
@@ -115,7 +116,8 @@ Rules:
         <dl>
           <dt>Could not reach Lemonade</dt><dd>Run <code>lemonade-server status</code>. Start Lemonade if it is not running, then click Check Lemonade again.</dd>
           <dt>No Gemma, Llama, or Phi model</dt><dd>Download a model (part 1), then click Check Lemonade again.</dd>
-          <dt>The summons window is not open</dt><dd>Click the toolbar button.</dd>
+          <dt>The bot tab or summons window is not open</dt><dd>Click Activate.</dd>
+          <dt>Only one window shows after Arrange windows</dt><dd>Ubuntu and other GNOME desktops do not let Firefox place its windows, so they are on top of each other. Drag each one by its title bar into a corner of the screen. Or click it and press the Windows key with a number on the number pad: 7 top left, 9 top right, 1 bottom left, 3 bottom right.</dd>
           <dt>No orange glow on websites</dt><dd>Click the toolbar button again and click Allow.</dd>
           <dt>It gets stuck or clicks the wrong things</dt><dd>Give more detail in the instruction, or turn on Review to approve each step.</dd>
         </dl>

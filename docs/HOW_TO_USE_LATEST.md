@@ -63,7 +63,7 @@ Good to know:
 
 ## The four-window layout
 
-Click **Arrange windows** at the top of the panel.
+Activate first, then click **Arrange windows** at the top of the panel.
 
 | Corner | What goes there |
 | --- | --- |
@@ -72,9 +72,9 @@ Click **Arrange windows** at the top of the panel.
 | Bottom left | Lemonade |
 | Bottom right | The panel, in a window of its own |
 
-- The panel moves out of the sidebar into its own window. Arrange the windows before you start a task, because moving the panel ends the tasks it is running.
+- The panel moves out of the sidebar into its own window. Arrange the windows before you start a task, because moving the panel ends the tasks it is running. Instructions from your bot that have not finished stay in the queue, on hold.
 - Only one panel is in control at a time. If the sidebar says AI-Ranger is being controlled from another panel or window, use that one, or close it.
-- On some Linux desktops, programs are not allowed to place their own windows. The windows then open at the right size, and you move them yourself.
+- **On Ubuntu and other GNOME desktops,** programs are usually not allowed to place their own windows. The windows then open at the right size but on top of each other, and the panel says so. Put each one in its corner yourself: drag it by its title bar into the corner of the screen, or click it and press the Windows key with a number on the number pad: 7 for top left, 9 for top right, 1 for bottom left, 3 for bottom right. This needs Ubuntu's window tiling, which is on by default in recent versions.
 
 ## Model and memory
 
@@ -98,7 +98,7 @@ The panel tells Lemonade to load the model with these settings when a task start
 
 1. Check that Lemonade is running: `lemonade-server status` in a terminal.
 2. Open Firefox and load the extension: on `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and select `manifest.json` in the `CacheRefresh-AI-Ranger-Fenrir` folder. Firefox removes it each time it closes.
-3. Click the **AI-Ranger Fenrir** toolbar button to activate. The two windows come back.
+3. Click **Activate** in the panel, or the **AI-Ranger Fenrir** toolbar button. The two windows come back.
 4. Type an instruction and click **Start**.
 
 ### The controls
@@ -112,8 +112,9 @@ The panel tells Lemonade to load the model with these settings when a task start
 | **Review** | When on, every step waits for **Proceed**. Use it when you want to watch closely. |
 | **Confirm to submit** | Approves a step that submits, buys, sends, or signs in. |
 | **Skip this step** | Refuses the step that is waiting. The task carries on without it. |
+| **Activate** | Opens the bot window and the summons window, and starts reading the bot window. The toolbar button does the same. |
 | **Arrange windows** | Puts the bot, the driven pages, Lemonade, and the panel in the four corners of the screen. |
-| **Deactivate** | Stops every task and stops reading the bot window. Click the toolbar button to activate again. |
+| **Deactivate** | Stops every task and stops reading the bot window. Click **Activate** to start again. |
 
 The task buttons act on the driving tab chosen under **Pages**.
 
@@ -124,7 +125,7 @@ The task buttons act on the driving tab chosen under **Pages**.
 - **To change a field afterward:** edit it yourself in the summons window. The extension leaves a field alone once you have changed it by hand.
 - Before a submit, you can still change anything on the page. Then click **Confirm to submit**.
 
-Keep the panel open while tasks run. Closing the panel stops every task.
+Keep the panel open while tasks run. Closing the panel stops every task. When you open it again, instructions from your bot that did not finish are in the queue, on hold.
 
 ### What the extension will not do
 
@@ -148,7 +149,8 @@ The summons window keeps its own logins, separate from the bot window and from y
 | The panel says it is being controlled from another panel or window | The panel is also open in its own window. Use that one, or close it. |
 | The bot's instruction does not reach the queue | Check that **Bot tab** says "Open, listening". Send the setup prompt again. If it still does not arrive, type the instruction in the panel. |
 | **Bot tab** says "Open, but not on" your assistant | The bot window is on another website. Go back to your assistant in that window. |
-| "The summons window is not open" | Click the toolbar button to activate. |
+| "The summons window is not open", or **Bot tab** says "Not open" | Click **Activate** in the panel. |
+| I only see one window after **Arrange windows** | The others are behind it. See "The four-window layout". |
 | No orange glow in the summons window | You did not allow access to websites. Click the toolbar button again and click **Allow**. |
 | The task says a page "cannot be read or driven" | Firefox protects some pages, such as its own settings and the Add-ons store. Use a normal website. |
 | The task stops with "the same step repeated" | The model got stuck. Rewrite the instruction with more detail, or try a larger model. |

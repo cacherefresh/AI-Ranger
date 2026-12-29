@@ -40,7 +40,7 @@ test('the help page gives the same Lemonade commands as the setup files', () => 
 
 test('the help page and the guide explain every task button in the panel', () => {
   const buttons = [...panel.matchAll(/<button id="(?!send-answer|check-model|ask-bot|draft-bot)[^>]*>([^<]+)</g)].map((match) => match[1]);
-  assert.equal(buttons.length, 9);
+  assert.equal(buttons.length, 10);
   for (const name of buttons) {
     assert.ok(help.includes(`<dt>${name}</dt>`), `help page: ${name}`);
     assert.ok(guide.includes(`| **${name}** |`), `guide: ${name}`);

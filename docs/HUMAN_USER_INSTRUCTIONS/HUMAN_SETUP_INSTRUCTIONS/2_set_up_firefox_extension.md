@@ -34,7 +34,7 @@ The AI-Ranger Fenrir panel opens in the sidebar, and a Fenrir button appears in 
 
 ## Step 4: Activate
 
-1. Click the **AI-Ranger Fenrir** button in the toolbar.
+1. Click **Activate** at the top of the panel, or the **AI-Ranger Fenrir** button in the toolbar. They do the same.
 2. Firefox asks whether the extension may access your data for all websites. Click **Allow**. The extension needs this to read and drive the pages in the summons window. It only drives tabs in that window.
 3. Two new windows open:
    - The **bot window**, on your chat assistant.

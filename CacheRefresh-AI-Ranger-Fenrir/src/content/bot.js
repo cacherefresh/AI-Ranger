@@ -10,7 +10,7 @@
   // was already in the conversation, however slowly the page drew it.
   const SETTLE_MS = 10000;
 
-  const known = new Set();
+  const known = new Map(); // block in this conversation -> the key it was reported with
   let seenOnce = new Set();
   let lastPath = null;
   let openedAt = 0;
@@ -57,8 +57,9 @@
     return found.filter(Boolean);
   }
 
-  // Blocks not reported before. `held` marks one that was already in the
-  // conversation, which must wait for the user's click.
+  // The blocks in the conversation. `held` marks one that was there already or
+  // was reported before, which must wait for the user's click. The panel leaves
+  // out the ones it has. A panel that was opened later gets them on hold.
   function scan(adapter) {
     let found;
     try {
@@ -68,7 +69,10 @@
     }
     const path = location.pathname;
     // Going from the start page into a new conversation is not a reload.
-    if (lastPath === null || (path !== lastPath && lastPath !== adapter.homePath)) openedAt = Date.now();
+    if (lastPath === null || (path !== lastPath && lastPath !== adapter.homePath)) {
+      openedAt = Date.now();
+      known.clear();
+    }
     lastPath = path;
     const settling = Date.now() - openedAt < SETTLE_MS;
 
@@ -82,12 +86,12 @@
     const blocks = [];
     const once = new Set();
     keys.forEach((key, i) => {
-      if (known.has(key)) return;
+      const reported = known.has(key);
       // A reply that is still being written changes between two looks.
-      if (!settling && !seenOnce.has(key)) return void once.add(key);
-      known.add(key);
+      if (!reported && !settling && !seenOnce.has(key)) return void once.add(key);
+      if (!reported) known.set(key, `${path}#${key}`);
       // A block above one already known was loaded by scrolling back.
-      blocks.push({ key: `${path}#${key}`, text: found[i], held: settling || i < lastKnown });
+      blocks.push({ key: known.get(key), text: found[i], held: reported || settling || i < lastKnown });
     });
     seenOnce = once;
     return { blocks };
