@@ -297,7 +297,7 @@ What changes:
 - **Slightly animated GIF**, like AI-Paladin's: the dove flaps its wings and the wolf's purple glow pulses with the wingbeat. The bow and arrow stay still.
 - **Colors.** The greens come from phase 20. The purple matches the ℂ and ℝ in the company logo. A gold edge on the bow, like the gold edge on AI-Paladin's shield, ties the two logos together.
 - **Sizes.** 128, 256, and 512 px, as in AI-Paladin.
-- **How to make it.** AI-Paladin builds its GIFs with a script, `assets/logo/make_ai_paladin_gifs.py` (Pillow and ImageMagick), from the company logo art and a shield drawn as SVG. Do the same here: draw the bow, arrow, and wolf as SVG, and reuse the company logo art and its flapping-wing frames. The script and the source art go in a new `assets/logo/` folder at the repo root, as in AI-Paladin, so they are not shipped with the extension. Only the finished icons are copied into `CacheRefresh-AI-Ranger-Fenrir/icons/`.
+- **How to make it.** The logo is made in the owner's branding repository (https://github.com/cacherefresh/cacherefresh-branding), the same way as AI-Paladin's: the script `source/ai-ranger-badge/make_ai_ranger_gifs.py` there draws it from the company logo art, with the bow and the wolf as two SVG files. A first draft exists there, with draft pictures of the four side phrases. The script and the source art stay in that repository. Only the finished pictures are copied into `CacheRefresh-AI-Ranger-Fenrir/icons/`, and the README shows the logo from this repository's own copy.
 - **An original wolf.** Draw our own wolf from the old Norse tales. It must not copy a wolf from a game, film, or other brand.
 
 Where the logo is used:
@@ -314,7 +314,7 @@ Where the logo is used:
 - **No remote pictures.** Every icon ships with the extension. Nothing is loaded from the internet.
 - **The company name.** AI-Ranger writes it as AI-Paladin does: ℂacheℝefresh in text people read, and plain `cacherefresh` in names, addresses, and code. The rule is in [AGENTS.md](../../AGENTS.md). In this phase the extension's display name becomes "ℂacheℝefresh's AI-Ranger Fenrir", matching "ℂacheℝefresh's AI-Paladin". First check that Firefox and Firefox Add-ons accept those two letters in a name. If they do not, the name stays "AI-Ranger Fenrir" and the company name goes in the summary.
 - **Names and logos.** The Apache-2.0 license does not give others the right to use the owner's names or logos (section 6 of the license). Decide whether to say so in a `NOTICE` file.
-- **Docs in the same commit:** README (logo at the top), `AGENTS.md` and section 2 of this plan (the new `assets/logo/` folder), the help page, and the listing steps in `docs/HUMAN_DEVELOPER_INSTRUCTIONS/D_list_on_firefox_addons.md` (which icon to upload).
+- **Docs in the same commit:** README (logo at the top), the help page, and the listing steps in `docs/HUMAN_DEVELOPER_INSTRUCTIONS/D_list_on_firefox_addons.md` (which icon to upload).
 
 ## 6. Models
 
