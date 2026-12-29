@@ -52,13 +52,16 @@ AI-Ranger is the whole project. **Fenrir** is only its Firefox extension. Each p
 
 The planned Chrome extension would get its own name in the same way. The names of later summons are not chosen yet.
 
-## Minimum hardware
+## Hardware
 
-Suggested minimum:
+| | Minimum | Recommended for speed |
+| --- | --- | --- |
+| Processor | A recent AMD Ryzen with built-in graphics | The same |
+| Memory (RAM) | 32 GB | 32 GB or more. More memory fits larger models, but does not make them faster. |
+| Graphics | Built-in graphics | A graphics card with 8 GB of its own memory (VRAM), AMD Radeon or NVIDIA. The default model fits in it completely. |
+| NPU | Not needed | Optional. Handy mostly for using less power, such as on battery, rather than for speed. |
 
-- An AMD Ryzen AI processor with an NPU.
-- 32 GB of RAM.
-- A graphics processor with 8 GB of VRAM, either AMD Radeon or NVIDIA.
+The setup steps do not use the NPU. Lemonade needs its separate NPU engine, and a model made for it, before it can run a model there.
 
 Windows and Linux are both supported.
 

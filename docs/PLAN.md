@@ -201,13 +201,16 @@ The guard also checks `navigate`. Only `http` and `https` addresses are allowed.
 - Fallbacks: Meta Llama or Microsoft Phi.
 - Never use Chinese models such as Qwen or DeepSeek, even if Lemonade lists them as defaults.
 
-## 7. Minimum hardware and operating system
+## 7. Hardware and operating system
 
-Suggested minimum hardware:
+| | Minimum | Recommended for speed |
+| --- | --- | --- |
+| Processor | A recent AMD Ryzen with built-in graphics | The same |
+| Memory (RAM) | 32 GB | 32 GB or more. More memory fits larger models, but does not make them faster. |
+| Graphics | Built-in graphics | A graphics card with 8 GB of its own memory (VRAM), AMD Radeon or NVIDIA. The default model fits in it completely. |
+| NPU | Not needed | Optional. Handy mostly for using less power, such as on battery, rather than for speed. |
 
-- An AMD Ryzen AI processor with an NPU.
-- 32 GB of RAM.
-- A graphics processor with 8 GB of VRAM, either AMD Radeon or NVIDIA.
+The setup steps do not use the NPU. Lemonade needs its separate NPU engine, and a model made for it, before it can run a model there.
 
 Operating system: Windows or Linux. The extension itself does not depend on the operating system. Running AI-Ranger under a dedicated local user account is recommended on either one.
 

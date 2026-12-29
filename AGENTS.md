@@ -98,7 +98,7 @@ If it does, use it. Write new code only for what none of these provide, and do n
 
 - Never commit secrets, passwords, tokens, keys, or `.env` files.
 - Never commit anything describing the owner's network topology.
-- Do not list the owner's computer hardware. The only hardware in this repo is the suggested minimum in [docs/PLAN.md](docs/PLAN.md).
+- Do not list the owner's computer hardware. The only hardware in this repo is the suggested minimum and recommended hardware in [docs/PLAN.md](docs/PLAN.md).
 
 ## Build stage
 

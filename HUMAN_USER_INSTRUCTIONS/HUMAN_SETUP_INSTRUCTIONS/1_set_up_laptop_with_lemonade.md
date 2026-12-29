@@ -8,7 +8,10 @@ When you finish this file, Lemonade is running and has a model. Then do [2_set_u
 
 You need:
 
-- A laptop with Windows or Linux. Suggested minimum: an AMD Ryzen AI processor, 32 GB of memory, and a graphics processor with 8 GB of memory. A smaller laptop can work with a smaller model, but more slowly.
+- A laptop with Windows or Linux.
+- **Minimum:** a recent AMD Ryzen processor with built-in graphics, and 32 GB of memory.
+- **Recommended for speed:** also a graphics card with 8 GB of its own memory, AMD Radeon or NVIDIA.
+- **Optional:** an NPU. It is handy mostly for using less power, such as on battery, rather than for speed. These steps do not use it.
 - About 10 GB of free disk space.
 - An internet connection for the downloads.
 
