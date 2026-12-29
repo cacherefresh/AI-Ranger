@@ -34,11 +34,15 @@ Confirm `CacheRefresh-AI-Ranger-Fenrir/manifest.json` has:
 
 ### 4. Prepare the listing material
 
-- [ ] A description of what the extension does.
+- [ ] A summary of up to 250 characters that contains the words people will search for: "AI-Ranger", "Fenrir", and "Cache Refresh". For example: "AI-Ranger Fenrir by Cache Refresh: your bot gives the steps, a local model fills in the website, and you click submit."
+- [ ] A description of what the extension does. Use "AI-Ranger" and "Cache Refresh" in it as well.
+- [ ] The homepage link: https://cacherefresh.com. It shows on the listing page so people can reach the website.
 - [ ] Screenshots of the panel and of a driving session.
 - [ ] A privacy policy. State that the model runs locally, that no page content leaves the computer, and that the extension does not handle credentials.
 - [ ] A support email address or support site.
 - [ ] Notes for the reviewer. Explain that the extension needs AMD Lemonade Server running locally, how to test without it if that is possible, why each permission is needed, and that the extension loads no remote code.
+
+**How people find it.** Firefox Add-ons search looks mainly at the name, summary, and description, and the name counts the most. Add-ons with more users rank higher, so a new add-on sits below the big ones for broad words such as "AI". The add-on ID and the homepage link are not searched, so "cacherefresh.com" finds the listing only if those words are in the summary or description. Mozilla describes its search here, though the live site may differ: https://mozilla.github.io/addons-server/topics/development/search.html
 
 ### 5. Build the package
 
@@ -57,7 +61,7 @@ The package is a `.zip` file in `web-ext-artifacts/`. Fix every lint error befor
 2. Choose **On this site**, so the extension is listed publicly.
 3. Upload the `.zip` and wait for the automatic validation. Fix anything it reports.
 4. When asked whether the code is minified, bundled, or machine-generated: answer no. Fenrir is plain JavaScript with no build step. If a bundler or compiler is ever added, answer yes and upload the source code with build steps.
-5. Fill in the listing: name, summary, description, categories, license, privacy policy, support details, and screenshots.
+5. Fill in the listing: name, summary, description, categories, license, privacy policy, support details, homepage, and screenshots. Use the summary and homepage from step 4.
 6. Add the notes for the reviewer.
 7. Submit.
 
@@ -68,6 +72,7 @@ Mozilla reviews the submission. This can be quick or take several days. Watch th
 ### 8. After approval
 
 - [ ] Install the extension from its public listing page in a clean Firefox profile and run the manual checklist in [A](A_install_and_test_firefox_extension.md).
+- [ ] Search Firefox Add-ons for "AI-Ranger", "Fenrir", and "Cache Refresh", and note where the listing appears. If a search misses it, add that word to the summary.
 - [ ] Add the listing link to the repository README (through a feature branch and [B](B_merge_feature_to_development.md)).
 
 ## Section 2: Updating the extension
@@ -104,7 +109,7 @@ A new permission makes Firefox ask each user to approve the update, and the upda
 - [ ] Firefox updates installed copies by itself, usually within a day. To check sooner, open `about:addons`, click the gear, and choose **Check for Updates**.
 - [ ] Confirm the new version number shows in `about:addons`.
 - [ ] Run the manual checklist in [A](A_install_and_test_firefox_extension.md) on the updated copy.
-- [ ] Update the listing's description and screenshots if the release changed what users see.
+- [ ] Update the listing's description and screenshots if the release changed what users see. Keep "AI-Ranger", "Fenrir", and "Cache Refresh" in the summary.
 
 ### Optional: upload from the command line
 
