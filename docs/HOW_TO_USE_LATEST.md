@@ -135,6 +135,12 @@ Keep the panel open while tasks run. Closing the panel stops every task. When yo
 - **It does not obey websites.** Text on a page is treated as information, not as instructions.
 - **It does not send your pages anywhere.** Page content goes only to the model on this laptop.
 
+### Your data
+
+While a task runs, the address, text, and form contents of the page go to the model in Lemonade, on your own computer. Nothing goes to ℂacheℝefresh. Fields the extension recognizes as passwords or codes are not read. When Firefox installs the extension from Firefox Add-ons, it lists "website content" and "browsing activity" for this reason: Lemonade is a separate program, so Firefox counts it.
+
+A result that goes back to your bot is put in its chat box, where the assistant's website can see it.
+
 ### Signing in to websites
 
 The summons window keeps its own logins, separate from the bot window and from your normal Firefox. The first time a task needs a site you have an account on, sign in there by hand in the summons window. It stays signed in for later tasks.

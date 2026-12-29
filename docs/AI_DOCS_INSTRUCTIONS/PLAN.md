@@ -377,7 +377,7 @@ Operating system: Windows or Linux. The extension itself does not depend on the 
 | 8 | Second adapter | Built, not checked on the live site. A Meta AI entry, and "Another assistant", which the user describes with a web address and selectors. |
 | 9 | Several driving tabs | Built. Up to four tabs in the summons container, one task each. A block names its tab with a first line such as `tab: 2`. |
 | 10 | Quadrant layout | Built. **Arrange windows** tiles the four windows. Known bug: desktops that do not let programs place windows, such as GNOME on Wayland, only get the sizes. See "Open issue: window placement" in section 1. |
-| 11 | Listing on Firefox Add-ons | See [docs/HUMAN_DEVELOPER_INSTRUCTIONS/D_list_on_firefox_addons.md](../HUMAN_DEVELOPER_INSTRUCTIONS/D_list_on_firefox_addons.md). |
+| 11 | Listing on Firefox Add-ons | Prepared, not submitted. The text, privacy policy, notes for reviewers, and screenshots are in [firefox_addons_listing/](../HUMAN_DEVELOPER_INSTRUCTIONS/firefox_addons_listing/README.md). The owner submits it with [D_list_on_firefox_addons.md](../HUMAN_DEVELOPER_INSTRUCTIONS/D_list_on_firefox_addons.md), after the release to `sanctuary`. |
 | 12 | Control panel | Built, first version. The panel shows the bot, the queue, the driven tabs, and Lemonade with its model and memory settings, and it draws a moving beam from the bots to each tab a bot task drives. In the quadrant layout it has a window of its own. It shows the one bot tab, not a list of several bots. |
 | 13 | Model choices | After the MVP. The panel offers **Low memory**, **Fast**, and **Max reasoning**, each picked for the user's own computer, tells the user about new models, and has **Browse better models**. See "Model choices" in section 6. |
 | 14 | SplitView-Window Mode | After the MVP. A toggle in the panel: the bot tab and the first driven tab side by side in one window, or the four quadrants. It is the answer to the window placement bug. See "Open issue: window placement" in section 1. |
@@ -402,6 +402,7 @@ Each phase is built when the owner hands it off. The MVP is phases 1 to 6. Phase
 | What color is the summons glow? | Green, the forest green of Robin Hood's band, in place of orange. Decided 2026-12-29. Phase 20. |
 | What does the logo look like? | AI-Paladin's design in green: a green bow and arrow with a Fenrir-like wolf in a purple glow, the company's dove and raven, and "WEBDRIVER FOSS" down the right side in two columns. Slightly animated. Decided 2026-12-29. Phase 21. |
 | What does the toolbar button show? | The bow, arrow, and wolf alone. The whole logo is used where there is room for it. Decided 2026-12-29. |
+| What data does the extension declare to Mozilla? | `websiteContent` and `browsingActivity`. Page text and addresses go to Lemonade, which is outside the browser, and Mozilla's definition of sharing data covers that. |
 | Which license? | Apache-2.0. Decided 2026-12-29. The logo says "FOSS", so the license stays open source. |
 | How is the company name written? | ℂacheℝefresh in text people read, plain `cacherefresh` in names, addresses, and code, as in AI-Paladin. Decided 2026-12-29. |
 | Does the extension report back to the bot? | Yes, as a draft in the chat box. The user presses send. |

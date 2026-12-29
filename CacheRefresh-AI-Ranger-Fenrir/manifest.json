@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "AI-Ranger Fenrir",
   "version": "0.4.0",
-  "description": "Controller for AI-Ranger. Activate opens a bot tab and a summons window in separate containers. Your bot gives instructions, a local model on Lemonade Server drives the summons tabs, and every submit waits for your click.",
+  "description": "AI-Ranger Fenrir by Cache Refresh: your chat assistant gives the steps, an AI model on your own computer fills in the website, and you click submit. Needs AMD Lemonade Server, which is free.",
   "icons": {
     "128": "icons/ai-ranger-webdriver-foss-128.png"
   },
@@ -11,7 +11,7 @@
       "id": "ai-ranger-summon-fenrir@cacherefresh.com",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
-        "required": ["none"]
+        "required": ["websiteContent", "browsingActivity"]
       }
     }
   },

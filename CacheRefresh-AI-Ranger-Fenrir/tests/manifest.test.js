@@ -35,3 +35,15 @@ test('every file the manifest names exists', () => {
   ];
   for (const file of files) assert.ok(existsSync(new URL(file, root)), file);
 });
+
+// Mozilla counts data that leaves the browser, even for a program on the same
+// computer, and Firefox shows this list to the user at install.
+test('the manifest says what data goes to Lemonade', () => {
+  assert.deepEqual(manifest.browser_specific_settings.gecko.data_collection_permissions, { required: ['websiteContent', 'browsingActivity'] });
+});
+
+test('the listing summary is the manifest description and fits the limit', () => {
+  const listing = readFileSync(new URL('../docs/HUMAN_DEVELOPER_INSTRUCTIONS/firefox_addons_listing/README.md', root), 'utf8');
+  assert.ok(listing.includes(manifest.description));
+  assert.ok(manifest.description.length <= 250);
+});
