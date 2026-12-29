@@ -36,7 +36,7 @@ clearTimeout(waiting);
 $('elsewhere').hidden = true;
 $('app').hidden = false;
 
-const settings = await api.storage.local.get({ ...DEFAULTS, platform: PLATFORMS[0].id, custom: { homeUrl: '', input: '', reply: '' }, handled: [] });
+const settings = await api.storage.local.get({ ...DEFAULTS, platform: PLATFORMS[0].id, custom: { homeUrl: '', input: '', reply: '' }, handled: [], autoRun: false });
 // Write only what changed, so nothing else in storage is overwritten.
 async function save(change) {
   Object.assign(settings, change);
@@ -48,6 +48,7 @@ let review = false;
 let selected = 1;
 let driving = 0;
 let botState = 'closed';
+let loaded = null; // the bot instruction shown in the instruction box
 const queue = [];
 const runs = new Map(); // driving tab number -> { loop, item }
 const handled = new Set(settings.handled); // blocks from the bot tab that must not run again
@@ -121,6 +122,7 @@ function render() {
   $('confirm-submit').disabled = status !== 'confirm';
   $('skip').disabled = !task?.pending || status === 'question';
   $('review').setAttribute('aria-pressed', review);
+  $('auto').setAttribute('aria-pressed', settings.autoRun);
   $('question').hidden = status !== 'question';
   // Activate also brings back a window the user closed.
   $('activate').hidden = active && botState !== 'closed' && driving > 0;
@@ -153,7 +155,12 @@ function render() {
       const run = make('button', { type: 'button', textContent: 'Run', hidden: item.state !== 'held' });
       const remove = make('button', { type: 'button', textContent: 'Remove', hidden: item.state === 'running' });
       run.addEventListener('click', () => ((item.state = 'queued'), pump(), render()));
-      remove.addEventListener('click', () => (queue.splice(queue.indexOf(item), 1), remember(item.key), render()));
+      remove.addEventListener('click', () => {
+        queue.splice(queue.indexOf(item), 1);
+        remember(item.key);
+        if (item === loaded && $('instructions').value === item.instruction) $('instructions').value = '';
+        render();
+      });
       return make('li', {}, `Tab ${item.tab}, ${state}: ${item.instruction} `, run, remove);
     })
   );
@@ -192,10 +199,25 @@ function drawBeams() {
 
 // Task controls. They act on the chosen driving tab.
 const current = () => runs.get(selected)?.loop;
+// Show a new bot instruction in the instruction box, unless the user has
+// typed something of their own there.
+function load(item) {
+  const box = $('instructions');
+  if (box.value.trim() && box.value !== loaded?.instruction) return;
+  box.value = item.instruction;
+  loaded = item;
+  selected = item.tab;
+}
+
 $('start').addEventListener('click', () => {
   const { tab, instruction } = parseBlock($('instructions').value);
   if (!instruction) return;
-  queue.push({ key: null, instruction, tab: tab ?? selected, state: 'queued', source: 'panel' });
+  // A bot instruction waiting here runs as it now reads, and its result
+  // still goes back to the bot.
+  const from = loaded?.state === 'held' && queue.includes(loaded) ? loaded : null;
+  if (from) queue.splice(queue.indexOf(from), 1);
+  loaded = null;
+  queue.push({ key: from?.key ?? null, instruction, tab: tab ?? selected, state: 'queued', source: from ? 'bot' : 'panel' });
   selected = tab ?? selected;
   pump();
   render();
@@ -205,6 +227,8 @@ $('pause').addEventListener('click', () => current()?.pause());
 $('proceed').addEventListener('click', () => current()?.proceed($('edit').hidden ? undefined : $('edit-text').value));
 $('confirm-submit').addEventListener('click', () => current()?.confirm());
 $('skip').addEventListener('click', () => current()?.skip());
+// Auto mode: new bot instructions start by themselves.
+$('auto').addEventListener('click', () => save({ autoRun: !settings.autoRun }).then(render));
 $('review').addEventListener('click', () => {
   review = !review;
   for (const { loop } of runs.values()) loop.reviewEachStep = review;
@@ -307,7 +331,14 @@ async function tick() {
       const { state, blocks = [], error } = await bot.scan();
       botState = state;
       if (error) $('bot-note').textContent = error;
-      if (addBlocks(queue, blocks, handled)) pump();
+      for (const item of addBlocks(queue, blocks, handled)) {
+        // Old blocks stay on hold. A new one is shown in the instruction box,
+        // and starts by itself only in auto mode.
+        if (item.state !== 'queued') continue;
+        load(item);
+        if (!settings.autoRun) item.state = 'held';
+      }
+      pump();
     } else {
       botState = (await getStatus(api)).botTabOpen ? 'open' : 'closed';
     }

@@ -21,8 +21,8 @@ test('blocks from the bot join the queue once, and old ones are held', () => {
     { key: '/c/1#old.1', text: 'Was there at load', held: true },
     { key: '/c/1#new.1', text: 'tab: 2\nJust arrived', held: false },
   ];
-  assert.equal(addBlocks(queue, blocks, handled), 2);
-  assert.equal(addBlocks(queue, blocks, handled), 0, 'reading the same blocks again adds nothing');
+  assert.equal(addBlocks(queue, blocks, handled).length, 2);
+  assert.equal(addBlocks(queue, blocks, handled).length, 0, 'reading the same blocks again adds nothing');
   assert.deepEqual(queue.map(({ instruction, tab, state, source }) => [instruction, tab, state, source]), [
     ['Was there at load', 1, 'held', 'bot'],
     ['Just arrived', 2, 'queued', 'bot'],

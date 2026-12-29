@@ -17,15 +17,16 @@ export function parseBlock(text) {
 }
 
 // Add blocks read from the bot tab. Blocks already handled or already in the
-// queue are left out. Returns how many were added.
+// queue are left out. Returns the items added.
 export function addBlocks(queue, blocks, handled) {
-  let added = 0;
+  const added = [];
   for (const { key, text, held } of blocks) {
     if (handled.has(key) || queue.some((item) => item.key === key)) continue;
     const { tab, instruction } = parseBlock(text);
     if (!instruction) continue;
-    queue.push({ key, instruction, tab: tab ?? 1, state: held ? 'held' : 'queued', source: 'bot' });
-    added++;
+    const item = { key, instruction, tab: tab ?? 1, state: held ? 'held' : 'queued', source: 'bot' };
+    queue.push(item);
+    added.push(item);
   }
   return added;
 }

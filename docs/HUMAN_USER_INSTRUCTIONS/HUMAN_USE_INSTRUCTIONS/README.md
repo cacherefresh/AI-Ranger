@@ -9,7 +9,7 @@ Do the [setup](../README.md) first. Then, each time you want to use AI-Ranger:
 3. Click **Activate** in the panel, or the **AI-Ranger Fenrir** button in the toolbar. If Firefox asks about access to websites, click **Allow**. The bot window and the glowing summons window open. Sign in to your bot in its window if it asks.
 4. If you want to see everything at once, [put the windows in the four corners](#put-the-windows-in-the-four-corners).
 5. Ask your bot for something on a website, or type it in the panel yourself. Name the website. For example: "Go to example.com and tell me what the heading says."
-6. A bot instruction starts by itself. For a typed one, click **Start**. Watch the summons window. Keep the panel open, because closing it stops the task.
+6. A bot instruction appears in the **Instructions** box. Change it if you like, then click **Start**. Turn on **Auto mode** if you want bot instructions to start by themselves. Watch the summons window. Keep the panel open, because closing it stops the task.
 7. When a step submits, buys, sends, or signs in, it waits for you. Read the page, then click **Confirm to submit** to allow it or **Skip this step** to refuse it.
 8. Click **Stop** to end the task at any time.
 

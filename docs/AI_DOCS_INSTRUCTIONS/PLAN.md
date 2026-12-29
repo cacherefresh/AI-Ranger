@@ -177,7 +177,7 @@ Rules:
 - Only blocks in the bot's replies count. Blocks in the user's own messages are ignored.
 - A block is acted on once. The extension remembers which blocks it has already handled.
 - New blocks join a queue. The panel shows the queue, and the user can remove items.
-- A block that appears while the bot tab is open starts by itself when its turn comes. A block that was already in the conversation when the bot tab loaded joins the queue on hold, and runs only after the user clicks to run it. This stops old instructions from running when a conversation is opened or reloaded.
+- A block that appears while the bot tab is open is shown in the panel's instruction box, where the user can change it and click Start. With the panel's **Auto mode** on, it starts by itself when its turn comes instead. Auto mode is off until the user turns it on. A block that was already in the conversation when the bot tab loaded joins the queue on hold, and runs only after the user clicks to run it. This stops old instructions from running when a conversation is opened or reloaded.
 - For platforms that do not show code blocks, the fallback markers are a line containing `[[RANGER]]` before the instruction and `[[/RANGER]]` after it.
 
 The user teaches their bot this format once, by pasting a short setup prompt into the conversation. The prompt is in [3_connect_your_bot.md](../HUMAN_USER_INSTRUCTIONS/HUMAN_SETUP_INSTRUCTIONS/3_connect_your_bot.md), and the help page repeats it.

@@ -28,7 +28,7 @@ Do this once for each new conversation. The same text is on the extension's help
 ## Step 2: Try it
 
 1. Ask the bot: "Use AI-Ranger to go to example.com and tell me what the heading says."
-2. The bot replies with a block labeled "ranger". The instruction appears under **Queue** in the panel and starts by itself.
+2. The bot replies with a block labeled "ranger". The instruction appears in the **Instructions** box in the panel. Click **Start**. If you turn on **Auto mode**, the bot's instructions start by themselves.
 3. When the task ends, the result is put in the bot's chat box. Read it, then press send yourself.
 
 ## If nothing reaches the queue

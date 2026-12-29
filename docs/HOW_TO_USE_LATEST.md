@@ -42,7 +42,7 @@ Not checked yet on the real sites:
 
 1. In the bot window, paste the setup prompt into the conversation and send it. The prompt is on the help page (**How to set up and use** at the top of the panel) and in the setup file `3_connect_your_bot.md`.
 2. Ask the bot for something on a website. It replies with an instruction in a block labeled "ranger".
-3. The instruction appears under **Queue** in the panel and starts by itself when its tab is free. A moving dotted line runs from **Bots** to the tab it is driving.
+3. The instruction appears in the **Instructions** box and under **Queue**. Read it, change it if you like, and click **Start**. With **Auto mode** on, it starts by itself when its tab is free instead. A moving dotted line runs from **Bots** to the tab it is driving.
 4. When the task ends, the result is put in the bot's chat box, starting with "AI-Ranger result". Read it and press send yourself.
 
 Good to know:
@@ -113,6 +113,7 @@ The panel tells Lemonade to load the model with these settings when a task start
 | **Confirm to submit** | Approves a step that submits, buys, sends, or signs in. |
 | **Skip this step** | Refuses the step that is waiting. The task carries on without it. |
 | **Activate** | Opens the bot window and the summons window, and starts reading the bot window. The toolbar button does the same. |
+| **Auto mode** | When on, a new instruction from the bot starts by itself. When off, it waits in the **Instructions** box for you to click **Start**, and you can change it first. It stays as you set it. |
 | **Arrange windows** | Puts the bot, the driven pages, Lemonade, and the panel in the four corners of the screen. |
 | **Deactivate** | Stops every task and stops reading the bot window. Click **Activate** to start again. |
 
