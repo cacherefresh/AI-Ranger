@@ -18,11 +18,21 @@ The rules are recorded in [docs/github-setup/branch-rules.json](docs/github-setu
 
 - README and documentation live at the repo root and in `docs/`.
 - `docs/handoffs/` holds handoffs between agents. See "Agent handoffs" below.
-- `SETUP_INSTRUCTIONS_FOR_NEW_LAPTOP.md` is the user's guide to installing and using the system. Keep it current when a change affects setup, the panel's controls, or what the user sees.
+- `SETUP_INSTRUCTIONS_FOR_NEW_LAPTOP.md` is the user's guide to installing and using the system. See "Keep the setup guide current" below.
 - `HUMAN_DEVELOPER_INSTRUCTIONS/` holds the steps the owner performs by hand. Keep these files current when a change affects installing, testing, merging, releasing, or listing the extension.
 - `CacheRefresh-AI-Ranger-Fenrir/` is the Firefox extension (Fenrir). It is plain JavaScript, HTML, and CSS with no build step. Its unit tests are in `tests/` and run with `node --test` from that folder.
 - `.github/workflows/qa.yml` runs the unit tests, the linter, and a package build on every pull request.
 - A future Chrome extension will live in its own subfolder.
+
+## Keep the setup guide current
+
+[SETUP_INSTRUCTIONS_FOR_NEW_LAPTOP.md](SETUP_INSTRUCTIONS_FOR_NEW_LAPTOP.md) must always describe the extension as it is built right now. Update it as part of the work, not afterward.
+
+- Every time you build or change something, check whether the guide is still true. If it is not, fix it in the same commit as the change.
+- This covers anything a user would notice: setup steps, what Activate does, the panel's buttons and messages, permissions Firefox asks for, error messages in the troubleshooting table, limits such as the step limit, and the "What works today" and "Not built yet" lists.
+- When a phase is finished, read the whole guide once more against the finished build before you report the phase as done.
+- Write it for a person who has never seen the code: plain words, numbered steps, exact button names and messages as they appear on screen.
+- Say in your report whether the guide changed, and what changed.
 
 ## Write less code
 
