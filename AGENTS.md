@@ -111,9 +111,10 @@ The pictures in `CacheRefresh-AI-Ranger-Fenrir/icons/` are finished copies. They
 
 | In the branding repository | What it is |
 | --- | --- |
-| `source/ai-ranger-badge/make_ai_ranger_gifs.py` | Builds the AI-Ranger logo and icons. The title, side words (`CHOSEN`), colors, and sizes are at the top. |
+| `source/ai-ranger-badge/make_ai_ranger_gifs.py` | Builds the AI-Ranger logo and icons. The title, side words (`CHOSEN`), colors, and layout are at the top. A change here affects AI-Ranger only. |
 | `source/src/ai-ranger-bow.svg`, `source/src/ai-ranger-wolf.svg` | The drawings of the bow and the wolf. |
-| `source/ai-paladin-badge/make_ai_paladin_gifs.py` | AI-Paladin's logo. The AI-Ranger script imports its drawing code, so a change there changes both logos. |
+| `source/badge-common/badge_common.py` | Drawing code shared by the owner's badges: fonts, output sizes, glow, and fitting the dove. A change here reaches every badge the next time its script is run, so rebuild and check each one. |
+| `source/ai-paladin-badge/` | AI-Paladin's own badge. It is separate: leave it alone when changing AI-Ranger's. |
 | `assets/logo/ai-ranger-*` | The finished pictures. The ones used here are copied from this folder with the same names. |
 | `README.md` | What the scripts need, and the order of the steps. |
 
